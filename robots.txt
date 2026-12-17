@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hidetakadayo0530-pixel.github.io/SV-data/sitemap.xml
