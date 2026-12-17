@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://sv-league-data.github.io/sitemap.xml
+Sitemap: https://svdataleague.com/sitemap.xml
