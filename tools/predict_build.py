@@ -15,6 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'predict')
 JST = datetime.timezone(datetime.timedelta(hours=9))
 MIN_FOR_RATE = 10  # 的中率順に載る最低予想数(ページ側と合わせる)
+# 公開前の動作確認で作ったテスト用アカウント(集計に入れない)
+EXCLUDE = {'XIw331529taDo34VrpC33PCUhpx2', '1Ff8JsX0DqZBN0gXT6qLWbnxyWP2'}
 
 
 def nf(s):
@@ -107,13 +109,15 @@ def ts(s):
 pid, key = config()
 ranking = None
 if pid:
-    names = {u['_id']: u.get('name', '')[:16] for u in docs(pid, key, 'users')}
+    names = {u['_id']: u.get('name', '')[:16] for u in docs(pid, key, 'users') if u['_id'] not in EXCLUDE}
     preds = docs(pid, key, 'predictions')
     votes = {}
     stat = {}
     valid = 0
     for p in preds:
         gm = games.get(p.get('game'))
+        if p.get('uid') in EXCLUDE:
+            continue
         if not gm or p.get('pick') not in ('h', 'a') or p['_id'] != '%s_%s' % (p.get('uid'), p.get('game')):
             continue
         # 試合開始以降に出された(変えられた)予想は数えない
