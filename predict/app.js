@@ -1,7 +1,6 @@
 // 勝敗予想ページ。試合と集計は毎日の更新で作る静的JSON、予想の保存は Firebase(Firestore)。
 import { firebaseConfig } from './config.js';
 
-const FB = 'https://www.gstatic.com/firebasejs/13.5.1/';
 const $ = (s) => document.querySelector(s);
 const WD = '日月火水木金土';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -95,9 +94,9 @@ async function start() {
   renderAll();
   if (!ready) { status('予想の受付は準備中です。もうしばらくお待ちください。'); return; }
 
-  const [{ initializeApp }, auth, store] = await Promise.all([
-    import(FB + 'firebase-app.js'), import(FB + 'firebase-auth.js'), import(FB + 'firebase-firestore.js')]);
-  const app = initializeApp(firebaseConfig);
+  // Firebase JS SDK 13.5.1 の必要な部分だけを predict/firebase.js にまとめてある(README 参照)
+  const store = await import('./firebase.js'), auth = store;
+  const app = store.initializeApp(firebaseConfig);
   fs = store; db = store.getFirestore(app);
   const a = auth.getAuth(app);
   auth.onAuthStateChanged(a, async (u) => {

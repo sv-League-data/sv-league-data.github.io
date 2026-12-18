@@ -111,6 +111,7 @@ if pid:
     preds = docs(pid, key, 'predictions')
     votes = {}
     stat = {}
+    valid = 0
     for p in preds:
         gm = games.get(p.get('game'))
         if not gm or p.get('pick') not in ('h', 'a') or p['_id'] != '%s_%s' % (p.get('uid'), p.get('game')):
@@ -118,6 +119,7 @@ if pid:
         # 試合開始以降に出された(変えられた)予想は数えない
         if ts(p['at']) >= datetime.datetime.fromisoformat(gm['start']):
             continue
+        valid += 1
         v = votes.setdefault(gm['id'], {'h': 0, 'a': 0})
         v[p['pick']] += 1
         if gm['res']:
@@ -132,7 +134,7 @@ if pid:
     rows = [dict(uid=u, name=names.get(u) or '名無しさん', **s) for u, s in stat.items()]
     rows.sort(key=lambda r: (-r['hit'], -r['hit'] / r['n'], r['name']))
     ranking = dict(min_for_rate=MIN_FOR_RATE,
-                   players=len(names), predictions=len(preds), rows=rows)
+                   players=len(names), predictions=valid, rows=rows)
 
 lst = sorted(games.values(), key=lambda x: (x['start'], x['g'], x['id']))
 os.makedirs(OUT, exist_ok=True)

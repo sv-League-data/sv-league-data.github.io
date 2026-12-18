@@ -23,3 +23,12 @@ fetch.py のあと、リポジトリのルートで:
     python3 tools/predict_build.py /tmp/svd/data.json
 
 試合の追加・結果の反映・採点をして、`predict/games.json` と `predict/ranking.json` を書き換える（変化がなければ書かない）。
+
+## Firebase SDK（predict/firebase.js）
+
+Firebase JS SDK から使う関数だけを1ファイルにまとめたもの。作り直すときは:
+
+    npm i firebase@13.5.1 esbuild
+    # entry.js: predict/app.js で使う関数(initializeApp, getAuth, onAuthStateChanged, signInAnonymously,
+    #           getFirestore, doc, getDoc, setDoc, getDocs, collection, query, where, serverTimestamp)を export する
+    npx esbuild entry.js --bundle --format=esm --minify --legal-comments=eof --outfile=predict/firebase.js
