@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>勝敗予想 | SVリーグ ファンデータ</title>
+<meta name="description" content="SVリーグ2026-27の試合の勝敗を予想して、的中数と的中率をファン同士で競うページ。登録不要、ニックネームだけで参加できます。">
+<link rel="canonical" href="https://svdataleague.com/predict.html">
+<meta property="og:type" content="website"><meta property="og:title" content="勝敗予想 | SVリーグ ファンデータ">
+<meta property="og:description" content="SVリーグの試合の勝敗を予想して、的中数と的中率をファン同士で競おう。"><meta property="og:url" content="https://svdataleague.com/predict.html">
+<meta property="og:site_name" content="SVリーグ ファンデータ"><meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="predict/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">SV<span>DATA</span></a><nav class="scroll" aria-label="メニュー"><a href="index.html">ホーム</a><a href="men.html">男子</a><a href="women.html">女子</a><a href="men-stats.html">男子スタッツ</a><a href="women-stats.html">女子スタッツ</a><a href="players.html">選手名鑑</a><a href="predict.html" aria-current=page>勝敗予想</a></nav></div></header>
+<main>
+
+<section class="band"><div class="wrap"><h1>勝敗予想</h1>
+<p>勝つと思うチームを選ぶだけ。試合開始まで何度でも変えられます。結果は毎日の更新で採点し、的中数でランキングします。</p></div></section>
+
+<section><div class="wrap">
+<div id="pd-status" class="pd-note" role="status">読み込み中…</div>
+<form id="pd-name" class="pd-name" hidden>
+<label for="pd-nick">ニックネーム</label>
+<input id="pd-nick" maxlength="16" required autocomplete="nickname" placeholder="ランキングに出る名前（16文字まで）">
+<button class="btn y" type="submit">保存</button>
+<small id="pd-name-msg" class="mute"></small>
+</form>
+
+<h2>これからの試合</h2>
+<p class="lead">勝つと思うチームをタップ。「みんなの予想」は毎日の更新時点の集計です。</p>
+<div class="seg" role="group" aria-label="男子・女子"><button type="button" data-g="men" aria-pressed="true">男子</button><button type="button" data-g="women" aria-pressed="false">女子</button></div>
+<div id="pd-open"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>あなたの最近の予想</h2>
+<p class="lead">終わった試合の結果と、あなたの予想の当たり外れ。</p>
+<div id="pd-past"><p class="mute">まだありません。</p></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>的中ランキング</h2>
+<p class="lead">試合開始前に出された予想だけを数えます。毎日の更新で集計。</p>
+<div class="seg" role="group" aria-label="並び順"><button type="button" data-sort="hit" aria-pressed="true">的中数順</button><button type="button" data-sort="rate" aria-pressed="false">的中率順</button></div>
+<p id="pd-rank-note" class="note"></p>
+<div class="scroll"><table class="tbl pd-rank"><thead><tr><th>順位</th><th>ニックネーム</th><th class="n">的中</th><th class="n">予想</th><th class="n">的中率</th><th class="n hide">男子</th><th class="n hide">女子</th></tr></thead><tbody id="pd-rank"><tr><td colspan="7" class="mute">集計はまだありません。</td></tr></tbody></table></div>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+<p class="logo">SV<span>DATA</span></p>
+<p>非公式のファンサイトです。SV.LEAGUE・各クラブとは関係ありません。予想は匿名のログインで保存され、ニックネームと予想はランキングで公開されます。景品などはありません。</p>
+<p><a href="about.html">このサイトについて・プライバシーポリシー</a></p>
+</div></footer>
+</body>
+</html>
