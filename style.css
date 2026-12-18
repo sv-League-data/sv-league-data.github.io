@@ -216,3 +216,6 @@ html:has(.filt){scroll-padding-top:150px}
 .mr::after{content:"▾";margin-inline-start:8px}.mr[aria-expanded=true]::after{content:"▴"}
 .mr[hidden]{display:none}
 .bars .bar.first .pos{font-size:15px}
+
+.bgrp{font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--org);margin:22px 0 8px;padding-left:10px;border-left:3px solid var(--yel)}
+.bgrp:first-of-type{margin-top:6px}

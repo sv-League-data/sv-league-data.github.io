@@ -1,0 +1,9 @@
+# SVリーグ ファンデータ（https://svdataleague.com/）
+
+静的HTMLのサイト。GitHub Pages で main ブランチのルートを公開している。
+
+- `CNAME` と `google-site-verification` の meta タグは消さない。
+- デザイン（style.css、黒白金）と HTML 構造は変えず、データだけを更新する。
+- 選手ページ（players/*.html）の「スタッツ」欄は、公式の個人ランキング全18項目の順位を載せている。
+  手で書き換えず、リポジトリのルートで `python3 tools/player_ranks.py` を実行して更新する
+  （公式サイト www.svleague.jp から全項目を取得し、全選手ページを書き換える）。
