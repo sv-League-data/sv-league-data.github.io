@@ -36,5 +36,7 @@
   試合中の試合は fetch.py が `live`（例 "1-1"）に入れて hs/as_ を空にするので、結果としては扱われず「試合中」と表示される。
 - 順位シミュレーター（sim.html、sim/app.js）は、現在の順位 `sim/standings.json`（match_build.py が毎回作る）と今後の試合 `predict/games.json` を読み、
   選んだ結果で順位を出し直す（並び順は勝利数 → 勝点 → セット率。選んだ結果は端末の localStorage にだけ保存）。
+- 順位シミュレーターの「チャンピオンシップ進出確率」（sim/odds.js）は、同じ sim/standings.json と predict/games.json をブラウザで読み、残り試合を1万回シミュレーションする（男子は上位6、女子は地区1位の確率）。
+  1チームの試合数は odds.js 先頭の `TOTAL`（男子44・女子38）。毎日の更新は不要。
 - 選手比較（compare.html、compare/app.js）は players.html と players/<id>.html をブラウザで読んで並べるだけ（専用データなし、毎日の更新は不要）。
   選手ページの `.stat-row` と `.bar`（`.pos` / `.who b` / `.val`）の形を変えると比較が壊れるので注意。`?a=<ID>&b=<ID>` で共有できる。
