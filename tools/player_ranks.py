@@ -104,7 +104,7 @@ def main():
                '棒は各項目の1位を100%とした比較で、金色はトップ10。率の項目は規定の本数に達した選手だけが対象。</p>'
                f'{inner}</div></section>')
         if '<h2>スタッツ</h2>' in s:
-            s2, c = re.subn(r'<section><div class="wrap"><h2>スタッツ</h2>.*?</div></section>(?=\s*<section|\s*</main>|\s*<footer)',
+            s2, c = re.subn(r'<section><div class="wrap"><h2>スタッツ</h2>.*?</div></section>(?=\s*<section|\s*<aside|\s*</main>|\s*<footer)',
                             lambda m: sec, s, count=1, flags=re.S)
         else:
             s2, c = re.subn(r'(<section class="band">.*?</section>)', lambda m: m.group(1) + '\n' + sec, s, count=1, flags=re.S)
