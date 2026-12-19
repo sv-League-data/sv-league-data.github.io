@@ -29,3 +29,5 @@
   男子・女子・チームページの結果のスコアは試合ページへのリンクになる（update.py が作り直しても match_build.py が付け直す）。手で書き換えない。
 - 順位シミュレーター（sim.html、sim/app.js）は、現在の順位 `sim/standings.json`（match_build.py が毎回作る）と今後の試合 `predict/games.json` を読み、
   選んだ結果で順位を出し直す（並び順は勝利数 → 勝点 → セット率。選んだ結果は端末の localStorage にだけ保存）。
+- 選手比較（compare.html、compare/app.js）は players.html と players/<id>.html をブラウザで読んで並べるだけ（専用データなし、毎日の更新は不要）。
+  選手ページの `.stat-row` と `.bar`（`.pos` / `.who b` / `.val`）の形を変えると比較が壊れるので注意。`?a=<ID>&b=<ID>` で共有できる。

@@ -276,3 +276,10 @@ aside.ad:empty{display:none}
 .sm-pick button{font:700 16px/1 "Barlow Condensed","Noto Sans JP",sans-serif;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--alt);color:var(--ink);cursor:pointer}
 .sm-pick button[aria-pressed=true]{background:var(--yel);color:#111;border-color:var(--yel)}
 .sm-mv{font-size:12px;font-weight:700;margin-inline-start:6px}.sm-mv.up{color:#2e9e5b}.sm-mv.dn{color:#d0473d}
+/* 選手比較 */
+.cp-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 8px}
+.cp-pick label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.cp-pick input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+.cp td.n small{display:block;font-size:11px;color:var(--mute);font-weight:400}
+.cp td.win{background:var(--hi)!important}.cp td.win b{color:var(--org)}
+@media(max-width:600px){.cp-pick{grid-template-columns:1fr}}
