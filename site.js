@@ -55,6 +55,66 @@
   addShare();
   addFooterX();
 
+  // 推しチーム：チームページで登録（端末の localStorage にだけ保存）すると、トップに次の試合と最新の結果を出す
+  function addOshi() {
+    var KEY = 'svd_oshi', path = location.pathname, oshi = '';
+    try { oshi = localStorage.getItem(KEY) || ''; } catch (e) { return; }
+    var m = path.match(/\/teams\/([a-z0-9]+)(\.html)?$/);
+    if (m) {
+      var h1 = document.querySelector('main h1');
+      if (!h1) return;
+      var p = document.createElement('p');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn o';
+      var label = function () { b.textContent = oshi === m[1] ? '★ 推しチームに登録中（押すと解除）' : '☆ 推しチームに登録'; };
+      label();
+      b.onclick = function () {
+        oshi = oshi === m[1] ? '' : m[1];
+        try { if (oshi) localStorage.setItem(KEY, oshi); else localStorage.removeItem(KEY); } catch (e) {}
+        label();
+      };
+      p.appendChild(b);
+      var s = document.createElement('small');
+      s.className = 'mute';
+      s.style.display = 'block';
+      s.style.marginTop = '8px';
+      s.textContent = '登録するとトップページにこのチームの次の試合と結果が出ます';
+      p.appendChild(s);
+      h1.parentNode.insertBefore(p, h1.nextSibling);
+      return;
+    }
+    if (!/^\/(index\.html)?$/.test(path)) return;
+    var hero = document.querySelector('main > section.hero') || document.querySelector('section.hero');
+    if (!hero) return;
+    var sec = document.createElement('section');
+    sec.id = 'oshi';
+    if (!oshi) {
+      sec.innerHTML = '<div class="wrap"><p class="mute">チームページの「推しチームに登録」を押すと、ここに推しチームの次の試合と最新の結果が出ます。</p></div>';
+      hero.parentNode.insertBefore(sec, hero.nextSibling);
+      return;
+    }
+    fetch('/teams/' + encodeURIComponent(oshi) + '.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      if (!t) return;
+      var d = new DOMParser().parseFromString(t, 'text/html');
+      var name = d.querySelector('main h1');
+      var pick = function (title, show) {  // 見出しの後ろにある最初の日付と試合
+        var h = [].filter.call(d.querySelectorAll('h2'), function (x) { return x.textContent.indexOf(title) === 0; })[0];
+        if (!h) return '';
+        var day = h.parentNode.querySelector('h3.day'), ul = h.parentNode.querySelector('ul.games');
+        return day && ul ? '<h3>' + show + '</h3>' + day.outerHTML + ul.outerHTML.replace(/<ul class="games">((?:.|\n)*?<\/li>)(?:.|\n)*<\/ul>/, '<ul class="games">$1</ul>') : '';
+      };
+      var rec = [].filter.call(d.querySelectorAll('h2'), function (x) { return x.textContent === '直近5試合'; })[0];
+      var lead = rec && rec.parentNode.querySelector('p.lead');
+      var html = '<div class="wrap"><h2>推しチーム：<a href="/teams/' + oshi + '.html">' + (name ? name.textContent : oshi) + '</a></h2>' +
+        (lead ? '<p class="lead">直近5試合 ' + lead.textContent.split('(')[0] + '（左が新しい）</p>' : '') +
+        '<div class="cols"><div>' + pick('次の試合', '次の試合') + '</div><div>' + pick('直近5試合', '最新の結果') + '</div></div></div>';
+      sec.innerHTML = html.replace(/href="\.\.\//g, 'href="/');
+      hero.parentNode.insertBefore(sec, hero.nextSibling);
+    }).catch(function () {});
+  }
+  addOshi();
+
   // 本文の途中に広告枠を足す（ページ下の広告枠があるページだけ。about / contact / privacy は対象外）
   function addMidSlots(n) {
     var main = document.querySelector('main');
