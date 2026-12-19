@@ -15,3 +15,7 @@
   毎日の更新はこの欄に触らない。JSONを直したときや選手ページを作り直したときは `python3 tools/player_sns.py` を実行する（何度実行しても同じ結果）。
 - お問い合わせ（contact.html、contact/app.js）は同じ Firebase の `contacts` コレクションに保存する（書き込みのみ、読むのは Firebase コンソール）。
   全ページのフッターに「お問い合わせ」リンクがある。
+- アクセス解析（GA4）と広告（アドセンス）は `site.js` の先頭の `SITE` に ID を書くだけで有効になる（空なら何も読み込まない）。
+  全ページの `</head>` 直前に `<script src="/site.js" defer>`、`</main>` 直前に広告枠 `<aside class="ad" aria-label="広告"></aside>` がある
+  （about / contact / privacy には広告枠を置かない）。新しいページを作るときも同じ2行を入れる。広告は1ページ1枠まで。
+- プライバシーポリシーは `privacy.html`。外部サービスを増やしたら「外部送信について」の表にも足す。

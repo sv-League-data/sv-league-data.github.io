@@ -261,3 +261,7 @@ html:has(.filt){scroll-padding-top:150px}
 .ct-form .btn{border:0;cursor:pointer;font:inherit;font-weight:900;justify-self:start;margin-top:14px}
 .ct-form .btn:disabled{opacity:.6;cursor:default}
 .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* 広告枠（site.js でIDを設定したときだけ中身が入る） */
+aside.ad{padding:20px 0 28px;border-top:1px solid var(--line)}
+aside.ad:empty{display:none}
+.ad-label{margin:0 0 6px;font-size:11px;letter-spacing:.08em;color:var(--mute)}
