@@ -210,6 +210,48 @@ def jdate(x):
     return d, '%d年%d月%d日(%s)' % (d.year, d.month, d.day, WD[d.weekday()])
 
 
+def game_image(g, x, det, T):
+    """ogp/games/<id>.png（スコア入りの共有画像）。結果は変わらないので一度だけ作る。作れなければ None"""
+    rel = 'ogp/games/%s.png' % x['id']
+    if os.path.exists(os.path.join(ROOT, rel)):
+        return rel
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import seo_build as sb
+        from PIL import Image, ImageDraw
+    except Exception as e:
+        print('game image skipped:', e)
+        return None
+    d0, jd = jdate(x)
+    W, H = sb.W, sb.H
+    im = Image.new('RGB', (W, H), sb.BG)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 10], fill=sb.GOLD)
+    d.text((64, 50), 'SV', font=sb.F(56, num=True), fill=sb.INK)
+    xx = 64 + d.textlength('SV', font=sb.F(56, num=True)) + 6
+    d.text((xx, 50), 'DATA', font=sb.F(56, num=True), fill=sb.GOLD)
+    d.text((W - 64, 66), 'SVリーグ%s 試合結果' % GJ[g], font=sb.F(30, 700), fill=sb.MUTE, anchor='ra')
+    hs, as_ = int(x['hs']), int(x['as_'])
+    cy = 300
+    d.text((W // 2, cy), '%d - %d' % (hs, as_), font=sb.F(150, num=True), fill=sb.GOLD2, anchor='mm')
+    for name, sx, win in ((x['home'], W // 4 - 20, hs > as_), (x['away'], W * 3 // 4 + 20, as_ > hs)):
+        f = sb.fit(d, name, 330, 64)
+        d.text((sx, cy), name, font=f, fill=sb.INK if win else sb.MUTE, anchor='mm')
+        if win:
+            d.text((sx, cy + 62), 'WIN', font=sb.F(34, num=True), fill=sb.GOLD, anchor='mm')
+    sets = '   '.join(det['sets'])
+    d.text((W // 2, cy + 130), sets, font=sb.fit(d, sets, W - 128, 40, 700), fill=sb.INK, anchor='mm')
+    sub = '%s ・ %s' % (jd, x['venue'])
+    d.text((W // 2, cy + 190), sub, font=sb.fit(d, sub, W - 128, 28, 400), fill=sb.MUTE, anchor='mm')
+    d.line([64, H - 92, W - 64, H - 92], fill=sb.LINE, width=2)
+    d.text((64, H - 70), SITE.replace('https://', '').rstrip('/'), font=sb.F(30, 700), fill=sb.GOLD2)
+    d.text((W - 64, H - 64), '非公式ファンサイト｜データ：SV.LEAGUE公式記録より', font=sb.F(22, 400), fill=sb.MUTE, anchor='ra')
+    os.makedirs(os.path.join(ROOT, 'ogp', 'games'), exist_ok=True)
+    im.quantize(64, method=Image.Quantize.MEDIANCUT).save(os.path.join(ROOT, rel))
+    print('wrote', rel)
+    return rel
+
+
 def game_page(g, x, det, T, P):
     short, full, _ = T
     hc, ac = short[x['home']], short[x['away']]
@@ -236,7 +278,7 @@ def game_page(g, x, det, T, P):
          'awayTeam': {'@type': 'SportsTeam', 'name': A, 'url': SITE + 'teams/%s.html' % ac},
          'url': SITE + rel},
         crumbs_ld([('ホーム', 'index.html'), (GJ[g], g + '.html'), ('試合結果一覧', g + '-results.html'), ('%s vs %s' % (x['home'], x['away']), rel)])]}
-    out = head(title, desc, rel, OG[g], ld)
+    out = head(title, desc, rel, game_image(g, x, det, T) or OG[g], ld)
     out += '<section class="band"><div class="wrap"><p class="crumb"><a href="../%s.html">%s</a> / <a href="../%s-results.html">試合結果一覧</a></p>\n' % (g, GJ[g], g)
     out += '<h1>%s %d-%d %s</h1><p>%s ・ %s%s ・ %s</p>\n' % (
         esc(x['home']), hs, as_, esc(x['away']), jd, (det['time'] + ' ・ ') if det.get('time') else '', esc(x['label']), esc(x['venue']))
@@ -334,6 +376,49 @@ def link_scores(by_key):
     return n
 
 
+def team_recent(data, T, ok_ids):
+    """チームページに「直近5試合」の欄（<!--recent-->…<!--/recent-->）を入れる"""
+    short, full, league = T
+    n = 0
+    for p in sorted(glob.glob(os.path.join(ROOT, 'teams', '*.html'))):
+        code = os.path.splitext(os.path.basename(p))[0]
+        g = league.get(code)
+        if not g:
+            continue
+        mine = [x for x in data[g]['games'] if x.get('id') in ok_ids and code in (short.get(x['home']), short.get(x['away']))]
+        mine.sort(key=lambda x: (x['y'], x['m'], x['d']))
+        last = mine[-5:][::-1]
+        rel = 'teams/%s.html' % code
+        t = rd(rel)
+        t = re.sub(r'\n?<!--recent-->.*?<!--/recent-->', '', t, flags=re.S)
+        if last:
+            res = []
+            for x in last:
+                home = short.get(x['home']) == code
+                me, op = (int(x['hs']), int(x['as_'])) if home else (int(x['as_']), int(x['hs']))
+                res.append('○' if me > op else '●')
+            w = res.count('○')
+            body = '<section><div class="wrap"><h2>直近5試合</h2><p class="lead">%s(新しい順) ・ %d勝%d敗。スコアを押すと試合の詳細へ。</p>' % (''.join(res), w, len(res) - w)
+            day = None
+            for x in last:
+                dd, _ = jdate(x)
+                if dd != day:
+                    if day:
+                        body += '</ul>'
+                    day = dd
+                    body += '<h3 class="day">%d月%d日(%s)</h3><ul class="games">' % (dd.month, dd.day, WD[dd.weekday()])
+                body += game_li(x, T, '../')
+            body += '</ul><p><a class="more" href="../%s-results.html">%sの全試合結果へ</a></p></div></section>' % (g, GJ[g])
+            block = '\n<!--recent-->' + body + '<!--/recent-->'
+            k = '\n\n<aside class="ad" aria-label="広告"></aside>'
+            if k not in t:
+                continue
+            t = t.replace(k, block + k, 1)
+        if wr(rel, t):
+            n += 1
+    return n
+
+
 def sitemap(rels):
     p = 'sitemap.xml'
     t = rd(p)
@@ -400,6 +485,7 @@ def main():
         if 'href="%s-results.html"' % g not in t and k in t:
             wr(g + '.html', t.replace(k, '<p><a class="more" href="%s-results.html">%sの全試合結果へ</a> <a class="more" href="%s-stats.html">' % (g, GJ[g], g), 1))
     standings_json(data, T)
+    team_recent(data, T, set(by_key.values()))
     linked = link_scores(by_key)
     sitemap(rels)
     print('match: %d games, fetched %d, skipped %d, pages linked %d' % (len(by_key), fetched, failed, linked))
