@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お問い合わせ | SVリーグ ファンデータ</title>
+<meta name="description" content="SVリーグ ファンデータへのお問い合わせ。データの誤りの報告、ご意見・ご要望、掲載に関するご連絡はこちらのフォームから。">
+<link rel="canonical" href="https://svdataleague.com/contact.html">
+<meta property="og:type" content="website"><meta property="og:title" content="お問い合わせ | SVリーグ ファンデータ">
+<meta property="og:description" content="データの誤りの報告、ご意見・ご要望、掲載に関するご連絡はこちらから。"><meta property="og:url" content="https://svdataleague.com/contact.html">
+<meta property="og:site_name" content="SVリーグ ファンデータ"><meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="contact/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">SV<span>DATA</span></a><nav class="scroll" aria-label="メニュー"><a href="index.html">ホーム</a><a href="men.html">男子</a><a href="women.html">女子</a><a href="men-stats.html">男子スタッツ</a><a href="women-stats.html">女子スタッツ</a><a href="players.html">選手名鑑</a><a href="predict.html">勝敗予想</a></nav></div></header>
+<main>
+
+<section class="band"><div class="wrap"><h1>お問い合わせ</h1>
+<p>データの誤りのご報告、ご意見・ご要望、掲載に関するご連絡はこちらのフォームからお送りください。</p></div></section>
+
+<section><div class="wrap prose">
+<div id="ct-status" class="pd-note" role="status" hidden></div>
+<form id="ct-form" class="ct-form" novalidate>
+<label for="ct-kind">お問い合わせの種類</label>
+<select id="ct-kind" required>
+<option value="data">データの誤り・更新漏れ</option>
+<option value="idea">ご意見・ご要望</option>
+<option value="rights">掲載内容・権利に関するご連絡</option>
+<option value="ad">広告・取材・協業のご相談</option>
+<option value="other">その他</option>
+</select>
+<label for="ct-name">お名前・ニックネーム <small class="mute">（任意）</small></label>
+<input id="ct-name" maxlength="40" autocomplete="nickname">
+<label for="ct-reply">返信先 <small class="mute">（任意・返信が必要な場合のみ。メールアドレスやXのアカウントなど）</small></label>
+<input id="ct-reply" maxlength="200" autocomplete="email">
+<label for="ct-body">内容 <small class="mute">（2000文字まで）</small></label>
+<textarea id="ct-body" maxlength="2000" rows="8" required placeholder="データの誤りの場合は、ページ名・選手名・正しい値がわかると助かります。"></textarea>
+<div class="ct-hp" aria-hidden="true"><label for="ct-url">URL</label><input id="ct-url" tabindex="-1" autocomplete="off"></div>
+<button id="ct-send" class="btn y" type="submit">送信する</button>
+<small id="ct-msg" class="mute" role="alert"></small>
+</form>
+<p class="note">X（<a href="https://x.com/SVfandata" rel="noopener">@SVfandata</a>）のDMでも受け付けています。</p>
+<p class="note">送信された内容は運営者だけが読みます。返信先は返信のためだけに使い、公開や第三者への提供はしません（<a href="about.html">プライバシーポリシー</a>）。すべてのお問い合わせへの返信はお約束できません。</p>
+<p class="note">SV.LEAGUE・各クラブ・選手へのお問い合わせは受け付けていません。それぞれの公式サイトへお願いします。</p>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+<p class="logo">SV<span>DATA</span></p>
+<p>非公式のファンサイトです。SV.LEAGUE・各クラブとは関係ありません。最新・正式な記録は<a href="https://www.svleague.jp/" rel="noopener">SV.LEAGUE公式サイト</a>で確認してください。</p>
+<p><a href="about.html">このサイトについて・プライバシーポリシー</a> ・ <a href="contact.html">お問い合わせ</a></p>
+</div></footer>
+</body>
+</html>

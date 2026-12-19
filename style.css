@@ -242,3 +242,12 @@ html:has(.filt){scroll-padding-top:150px}
 .pd-vote span:first-of-type{color:var(--bg)}
 .pd-ok{color:var(--org)}.game small .pd-ng{color:var(--mute)}
 .tbl tr.pd-me td{background:var(--hi)}
+.ct-form{display:grid;gap:8px;max-width:640px;margin-bottom:24px}
+.ct-form[hidden]{display:none}
+.ct-form label{font-weight:900;margin-top:10px}
+.ct-form input,.ct-form select,.ct-form textarea{font:inherit;font-size:16px;min-height:50px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.ct-form textarea{resize:vertical;min-height:180px;line-height:1.6}
+.ct-form input:focus,.ct-form select:focus,.ct-form textarea:focus{border-color:var(--yel);outline:none}
+.ct-form .btn{border:0;cursor:pointer;font:inherit;font-weight:900;justify-self:start;margin-top:14px}
+.ct-form .btn:disabled{opacity:.6;cursor:default}
+.ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

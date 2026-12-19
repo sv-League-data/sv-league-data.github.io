@@ -10,3 +10,5 @@
 - 勝敗予想（predict.html、predict/）は Firebase で予想を保存し、毎日の更新で
   `python3 tools/predict_build.py /tmp/svd/data.json` を実行して predict/games.json と predict/ranking.json を作る。
   手順と初回セットアップは predict/README.md、Firestore のルールは firestore.rules。
+- お問い合わせ（contact.html、contact/app.js）は同じ Firebase の `contacts` コレクションに保存する（書き込みのみ、読むのは Firebase コンソール）。
+  全ページのフッターに「お問い合わせ」リンクがある。
