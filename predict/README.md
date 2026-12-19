@@ -32,3 +32,8 @@ Firebase JS SDK から使う関数だけを1ファイルにまとめたもの。
     # entry.js: predict/app.js で使う関数(initializeApp, getAuth, onAuthStateChanged, signInAnonymously,
     #           getFirestore, doc, getDoc, setDoc, getDocs, collection, query, where, serverTimestamp)を export する
     npx esbuild entry.js --bundle --format=esm --minify --legal-comments=eof --outfile=predict/firebase.js
+
+## お問い合わせフォーム（contact.html）
+
+同じ Firebase プロジェクトの `contacts` コレクションに保存する。`firestore.rules` を更新したら、Firestore の「ルール」タブに貼り直して「公開」する。
+届いた内容は Firebase コンソール →「Firestore Database」→「データ」→ `contacts` で読む（サイトからは誰も読めない）。
