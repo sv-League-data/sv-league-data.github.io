@@ -410,6 +410,7 @@ def previews(data, T, P):
             wr('games/%s.html' % x['id'], PV.page(x, g, codes, T, st, team, ply, games, votes.get(x['id']), recent, H))
             rels.append('games/%s.html' % x['id'])
             by_key[((d.month, d.day), codes[0], codes[1])] = x['id']
+    PV.team_style(rd, wr, T, team)
     n = PV.link_upcoming(rd, wr, by_key)
     print('preview: %d pages, linked on %d pages' % (len(rels), n))
     return rels

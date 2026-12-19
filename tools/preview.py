@@ -25,7 +25,9 @@ def season(rd, rate_fn, pos, P, norm):
         games.append((det['date'], det['hc'], det['ac'], hs, as_, os.path.splitext(os.path.basename(f))[0]))
         for i, c in enumerate((det['hc'], det['ac'])):
             lst = det['players'][i]['list']
-            t = team.setdefault(c, {'att': 0, 'ok': 0, 'rcv': 0, 'rg': 0.0, 'blk': 0, 'sets': 0, 'so': [0, 0], 'br': [0, 0]})
+            t = team.setdefault(c, {'att': 0, 'ok': 0, 'rcv': 0, 'rg': 0.0, 'blk': 0, 'ace': 0, 'sets': 0, 'gp': 0, 'so': [0, 0], 'br': [0, 0]})
+            t['gp'] += 1
+            t['ace'] += sum(p.get('ace', 0) for p in lst)
             t['att'] += sum(p.get('att', 0) for p in lst)
             t['ok'] += sum(p.get('att_ok', 0) for p in lst)
             t['rcv'] += sum(p.get('rcv', 0) for p in lst)
@@ -177,5 +179,80 @@ def link_upcoming(rd, wr, by_key):
         if out:
             out.append(t[pos:])
             if wr(f, ''.join(out)):
+                n += 1
+    return n
+
+
+AXES = [('アタック決定率', lambda t: t['ok'] / t['att'] if t['att'] else None, '%.1f%%', 100),
+        ('ブロック', lambda t: t['blk'] / t['sets'] if t['sets'] else None, '%.2f/セット', 1),
+        ('サーブ得点', lambda t: t['ace'] / t['sets'] if t['sets'] else None, '%.2f/セット', 1),
+        ('サーブレシーブ', lambda t: t['rg'] / t['rcv'] if t['rcv'] else None, '%.1f%%', 100),
+        ('サイドアウト率', lambda t: t['so'][0] / t['so'][1] if t['so'][1] else None, '%.1f%%', 100),
+        ('ブレイク率', lambda t: t['br'][0] / t['br'][1] if t['br'][1] else None, '%.1f%%', 100)]
+
+
+def radar_svg(dev, label):
+    """偏差値(20〜80)の6角形レーダー。中心=20、外周=80、点線=50"""
+    import math as m
+    cx, cy, R = 200, 140, 95
+    n = len(dev)
+
+    def pt(i, v):
+        a = -m.pi / 2 + 2 * m.pi * i / n
+        r = R * (v - 20) / 60.0
+        return cx + r * m.cos(a), cy + r * m.sin(a)
+    svg = '<svg viewBox="0 0 400 280" width="100%%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="%s">' % label
+    for lv, dash in ((80, ''), (50, ' stroke-dasharray="4 4"')):
+        svg += '<polygon points="%s" fill="none" stroke="#bbb"%s/>' % (' '.join('%.1f,%.1f' % pt(i, lv) for i in range(n)), dash)
+    for i in range(n):
+        x, y = pt(i, 80)
+        svg += '<line x1="%d" y1="%d" x2="%.1f" y2="%.1f" stroke="#ddd"/>' % (cx, cy, x, y)
+    svg += '<polygon points="%s" fill="rgba(201,168,92,.45)" stroke="#a8862e" stroke-width="2"/>' % ' '.join('%.1f,%.1f' % pt(i, max(20, min(80, d))) for i, (_, d) in enumerate(dev))
+    for i, (lab, d) in enumerate(dev):
+        x, y = pt(i, 93)
+        anchor = 'middle' if abs(x - cx) < 10 else ('start' if x > cx else 'end')
+        svg += '<text x="%.1f" y="%.1f" font-size="12" text-anchor="%s" font-weight="700">%s</text>' % (x, y + 4, anchor, lab)
+    return svg + '</svg>'
+
+
+def team_style(rd, wr, T, team):
+    """チームページに「チームの特徴」（6項目の偏差値レーダー、<!--style-->…<!--/style-->）を入れる。男女別に偏差値を出す"""
+    short, full, league = T
+    n = 0
+    for g in ('men', 'women'):
+        codes = [c for c in team if league.get(c) == g and team[c]['gp'] >= 3]
+        vals = {c: [f(team[c]) for _, f, _, _ in AXES] for c in codes}
+        stats = []
+        for k in range(len(AXES)):
+            xs = [vals[c][k] for c in codes if vals[c][k] is not None]
+            mu = sum(xs) / len(xs) if xs else 0
+            sd = (sum((v - mu) ** 2 for v in xs) / len(xs)) ** 0.5 if xs else 0
+            stats.append((mu, sd))
+        for c in codes:
+            rel = 'teams/%s.html' % c
+            if not os.path.exists(os.path.join(ROOT, rel)):
+                continue
+            t = re.sub(r'\n?<!--style-->.*?<!--/style-->', '', rd(rel), flags=re.S)
+            dev, rows = [], ''
+            for k, (lab, _, fmt, mul) in enumerate(AXES):
+                v = vals[c][k]
+                mu, sd = stats[k]
+                d = 50 + 10 * (v - mu) / sd if v is not None and sd else 50
+                rk = 1 + sum(1 for o in codes if vals[o][k] is not None and v is not None and vals[o][k] > v)
+                dev.append((lab, d))
+                rows += '<tr><td>%s</td><td class="n">%s</td><td class="n v"><b>%d</b></td><td class="n">%d位</td></tr>' % (
+                    lab, (fmt % (v * mul)) if v is not None else '-', round(d), rk)
+            best = max(dev, key=lambda z: z[1])[0]
+            nm = full.get(c, c)
+            body = ('<section><div class="wrap"><h2>チームの特徴</h2><p class="lead">このサイトに記録がある今季%d試合から、6項目をリーグ内の偏差値(平均50)にしました。%sの一番の強みは%s。</p>' % (team[c]['gp'], nm, best) +
+                    radar_svg(dev, '%sの特徴' % nm) +
+                    '<div class="scroll"><table class="tbl"><tr><th>項目</th><th class="n">数値</th><th class="n">偏差値</th><th class="n">順位</th></tr>' + rows + '</table></div>'
+                    '<p class="mute">点線が平均(50)、外側ほど得意。サイドアウト率・ブレイク率は公式ライブスコアの1点ごとの記録から集計。</p></div></section>')
+            block = '\n<!--style-->' + body + '<!--/style-->'
+            k = '\n<!--recent-->' if '\n<!--recent-->' in t else '\n\n<aside class="ad" aria-label="広告"></aside>'
+            if k not in t:
+                continue
+            t = t.replace(k, block + k, 1)
+            if wr(rel, t):
                 n += 1
     return n
