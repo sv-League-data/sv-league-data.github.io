@@ -297,3 +297,4 @@ aside.ad:empty{display:none}
 .share-btns{display:flex;flex-wrap:wrap;gap:10px;position:relative}
 .share .btn{min-height:44px;padding:8px 20px}
 .share .btn.o{background:transparent;color:#fff}
+.band .roma{margin:6px 0 0;font-size:15px;letter-spacing:.06em;color:#cfcabe}

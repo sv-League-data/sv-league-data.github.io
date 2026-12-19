@@ -53,3 +53,6 @@
 - sim/odds.js は勝利数だけで決まる「CS確定」「消滅」も表に出す。
 - 推しチーム：チームページの見出しの下に「推しチームに登録」ボタンを `site.js` が出し（端末の localStorage `svd_oshi` にだけ保存）、
   トップのヒーローの下にそのチームの次の試合・最新の結果を、チームページの「次の試合」「直近5試合」から読んで出す。HTMLには手で足さない。
+- 選手名のローマ字表記を選手ページの名前の下（`<p class="roma">…</p><!--/roma-->`）と選手名鑑の検索語（data-q の ` |` 以降）に入れている。
+  データは `tools/player_roma.json`（Wikidata の英語ラベル。日本語版Wikipediaに記事があり、バレーボール選手で、記事に今のチーム名が出る選手だけ。推測で足さない）。
+  作り直すときは `python3 tools/player_roma_lookup.py`（ja.wikipedia.org と www.wikidata.org に接続）→ `python3 tools/player_roma.py`（何度実行しても同じ結果）。毎日の更新はこの欄に触らない。
