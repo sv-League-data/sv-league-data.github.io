@@ -21,6 +21,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I でも同じフォルダの rating.py を読む
+import rating as RT  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://svdataleague.com/'
 SITE_NAME = 'SVリーグ ファンデータ'
@@ -300,8 +303,9 @@ def game_page(g, x, det, T, P):
         code = codes[i] if i < 2 else ''
         lst = [p for p in side['list'] if p.get('sets')]
         lst.sort(key=lambda p: (-(p.get('att_ok', 0) + p.get('blk', 0) + p.get('ace', 0)), -p.get('att', 0)))
-        out += '<section><div class="wrap"><h2>%s の個人記録</h2><p class="lead">出場した選手を得点順に。得点=アタック決定+ブロック+サービスエース。</p>' % esc(side['team'])
-        out += '<div class="scroll"><table class="tbl"><tr><th>選手</th><th class="n">得点</th><th class="n">アタック</th><th class="n hide">決定率</th><th class="n">ブロック</th><th class="n">エース</th><th class="n hide">レセプション</th></tr>'
+        out += '<section><div class="wrap"><h2>%s の個人記録</h2><p class="lead">出場した選手を得点順に。得点=アタック決定+ブロック+サービスエース。評価=このサイト独自の10点満点の採点(<a href="../best7.html#rating">計算方法</a>)。</p>' % esc(side['team'])
+        out += '<div class="scroll"><table class="tbl"><tr><th>選手</th><th class="n">得点</th><th class="n">評価</th><th class="n">アタック</th><th class="n hide">決定率</th><th class="n">ブロック</th><th class="n hide">エース</th><th class="n hide">レセプション</th></tr>'
+        won = (hs > as_) if i == 0 else (as_ > hs)
         for p in lst:
             pts = p.get('att_ok', 0) + p.get('blk', 0) + p.get('ace', 0)
             pid = P.get((code, norm(p['name'])))
@@ -310,11 +314,76 @@ def game_page(g, x, det, T, P):
             att = '%d/%d' % (p.get('att_ok', 0), p.get('att', 0)) if p.get('att') else '-'
             rate = '%.1f%%' % (100.0 * p['att_ok'] / p['att']) if p.get('att') else '-'
             rcv = '%d本' % p['rcv'] if p.get('rcv') else '-'
-            out += '<tr><td class="tm">#%s %s</td><td class="n v"><b>%d</b></td><td class="n">%s</td><td class="n hide">%s</td><td class="n">%d</td><td class="n">%d</td><td class="n hide">%s</td></tr>' % (
-                esc(p['no']), nm, pts, att, rate, p.get('blk', 0), p.get('ace', 0), rcv)
+            rv = RT.rate(p, side['list'], won, pos_map().get(pid, ''), len(det['sets']))
+            out += '<tr><td class="tm">#%s %s</td><td class="n v"><b>%d</b></td><td class="n">%s</td><td class="n">%s</td><td class="n hide">%s</td><td class="n">%d</td><td class="n hide">%d</td><td class="n hide">%s</td></tr>' % (
+                esc(p['no']), nm, pts, ('<b>%.1f</b>' % rv) if rv is not None and rv >= 7.5 else ('%.1f' % rv if rv is not None else '-'), att, rate, p.get('blk', 0), p.get('ace', 0), rcv)
         out += '</table></div></div></section>\n'
     out += '<section><div class="wrap"><p class="src">出典: <a href="%s/match/detail/%s/" rel="noopener">SV.LEAGUE公式 試合詳細</a></p></div></section>' % (B, x['id'])
     return out + foot()
+
+
+_POS = None
+
+
+def pos_map():
+    global _POS
+    if _POS is None:
+        _POS = RT.positions()
+    return _POS
+
+
+def best7_page(T, P):
+    """best7.html（今週のベスト7）。男女それぞれ、結果が出ている最新の週と、その前の週まで（最大8週）"""
+    short, full, league = T
+    W = RT.weekly(P, norm, pos_map())
+    rel = 'best7.html'
+    title = 'SVリーグ 今週のベスト7(選手レーティング) | %s' % SITE_NAME
+    desc = 'SVリーグ男子・女子の今週のベスト7。試合ごとの個人記録から10点満点で採点し、ポジションごとに平均の高い選手を選出。毎日更新。'
+    ld = {'@context': 'https://schema.org', '@graph': [crumbs_ld([('ホーム', 'index.html'), ('今週のベスト7', rel)])]}
+    out = head(title, desc, rel, 'ogp/site.png', ld, prefix='')
+    out += ('<section class="band"><div class="wrap"><h1>今週のベスト7</h1><p>試合ごとの個人記録から選手を10点満点で採点し、'
+            'その週の平均が高い選手をポジションごとに選びました(セッター1・アウトサイドヒッター2・ミドルブロッカー2・オポジット1・リベロ1)。</p></div></section>\n')
+
+    def table(rows):
+        h = '<div class="scroll"><table class="tbl"><tr><th>ポジション</th><th>選手</th><th class="n">評価</th><th class="n hide">試合</th></tr>'
+        for label, e, avg in rows:
+            nm = esc(e['name'].replace(' ', ''))
+            nm = '<a href="players/%s.html">%s</a>' % (e['pid'], nm) if e['pid'] else nm
+            h += '<tr><td>%s</td><td class="tm">%s<small><a href="teams/%s.html">%s</a></small></td><td class="n v"><b>%.1f</b></td><td class="n hide">%d</td></tr>' % (
+                label, nm, e['team'], esc(full.get(e['team'], e['team'])), avg, len(e['vals']))
+        return h + '</table></div>'
+
+    for g in ('men', 'women'):
+        weeks = sorted(W.get(g, {}), reverse=True)
+        if not weeks:
+            continue
+        mon = weeks[0]
+        sun = mon + datetime.timedelta(days=6)
+        allp = sorted(W[g][mon].values(), key=lambda e: -sum(e['vals']) / len(e['vals']))
+        mvp = allp[0]
+        out += '<section id="%s"><div class="wrap"><h2>%s %d/%d〜%d/%d</h2>' % (g, GJ[g], mon.month, mon.day, sun.month, sun.day)
+        out += '<p class="lead">週間最高評価は%s(%s)の%.1f。</p>' % (esc(mvp['name'].replace(' ', '')), esc(short_name(T, mvp['team'])), sum(mvp['vals']) / len(mvp['vals']))
+        out += table(RT.best7(W[g][mon]))
+        for old in weeks[1:8]:
+            s2 = old + datetime.timedelta(days=6)
+            out += '<details class="gst"><summary>%d/%d〜%d/%d のベスト7</summary>%s</details>' % (old.month, old.day, s2.month, s2.day, table(RT.best7(W[g][old])))
+        out += '</div></section>\n'
+    out += ('<section id="rating"><div class="wrap"><h2>評価(レーティング)の計算方法</h2><p class="lead">公式の試合記録だけから計算するこのサイト独自の採点です。6.0を基準に、プレーごとに足し引きします。</p>'
+            '<ul><li>アタック: 決定 +0.08、ミス(被ブロック含む) −0.10。5本以上打った選手は、効果率((決定−ミス)÷打数)が30%より高いほど加点</li>'
+            '<li>ブロック・サービスエース: 1本 +0.18。サーブミス: 1本 −0.05</li>'
+            '<li>サーブレシーブ: Aパス +0.02、ミス −0.12。8本以上受けた選手は、成功率が35%より高いほど加点</li>'
+            '<li>セッター: トスの記録が公式にないため、出場したセットの割合に応じてチームのアタック効果率で加減点</li>'
+            '<li>勝ったチームの選手は +0.3。4.0〜10.0の間に収めます</li></ul>'
+            '<p class="mute">ディグ(スパイクレシーブ)など公式記録にないプレーは入りません。ポジションは選手名鑑の登録をもとにしています。</p></div></section>')
+    wr(rel, out + foot(prefix=''))
+    return rel
+
+
+def short_name(T, code):
+    for k, v in T[0].items():
+        if v == code:
+            return k
+    return code
 
 
 def rally_table(x, det):
@@ -602,7 +671,7 @@ def index_latest(data, T, ok_ids):
             body += ('<li class="game"><span class="t"><a href="teams/%s.html">%s</a></span><span class="sc tm">%s</span>'
                      '<span class="t"><a href="teams/%s.html">%s</a></span><small>%s</small></li>') % (
                 short[x['home']], esc(x['home']), pill, short[x['away']], esc(x['away']), esc(x['venue']))
-        body += '</ul><p><a class="more" href="%s-results.html">%sの全試合結果へ</a></p></div>' % (g, GJ[g])
+        body += '</ul><p><a class="more" href="%s-results.html">%sの全試合結果へ</a> <a class="more" href="best7.html#%s">今週のベスト7</a></p></div>' % (g, GJ[g], g)
         cols.append(body)
     head = '今日の結果' if days == {today} else '最新の結果'
     block = ('\n<!--latest--><section><div class="wrap">\n<h2>%s</h2><p class="lead">勝ったチームに「勝」の印。スコアを押すとセットごとの得点や選手の記録へ。「チームスタッツ」を開くと両チームの比較。</p>\n'
@@ -696,6 +765,7 @@ def main():
     standings_json(data, T)
     team_recent(data, T, set(by_key.values()))
     team_rally(T)
+    rels.insert(0, best7_page(T, P))
     index_latest(data, T, set(by_key.values()))
     linked = link_scores(by_key)
     sitemap(rels)
