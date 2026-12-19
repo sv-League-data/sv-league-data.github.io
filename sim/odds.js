@@ -55,8 +55,23 @@
       });
       if (g === 'women') { rest.sort(cmp); for (var u = 0; u < 2 && u < rest.length; u++) top[rest[u]]++; }  // 各地区上位3 + 残りの上位2
     }
+    // 勝利数だけで決まる「確定」「消滅」（勝利数が並んだら届かない側に数えるので、確定は控えめに出る）
+    var mx = rows.map(function (r) { return r.w + Math.max(0, TOTAL[g] - r.gp); });
+    function lock(i) {
+      var r = rows[i], conf = [], all = [];
+      rows.forEach(function (o, j) { if (j !== i) { all.push(j); if (o.conf === r.conf) conf.push(j); } });
+      var cnt = function (list, f) { return list.filter(f).length; };
+      if (g === 'men') {
+        if (cnt(all, function (j) { return mx[j] >= r.w; }) < 6) return 'in';
+        if (cnt(all, function (j) { return rows[j].w > mx[i]; }) >= 6) return 'out';
+      } else {
+        if (cnt(conf, function (j) { return mx[j] >= r.w; }) < 3) return 'in';
+        if (cnt(conf, function (j) { return rows[j].w > mx[i]; }) >= 3 && cnt(all, function (j) { return rows[j].w > mx[i]; }) >= 8) return 'out';
+      }
+      return '';
+    }
     return rows.map(function (r, i) {
-      return {r: r, top: top[i] / N, first: first[i] / N, w: wsum[i] / N, sr: (r.sw + 10) / (r.sw + r.sl + 20)};
+      return {r: r, top: top[i] / N, first: first[i] / N, w: wsum[i] / N, sr: (r.sw + 10) / (r.sw + r.sl + 20), lock: lock(i)};
     });
   }
   function pct(p) { return p >= 0.995 ? '99%+' : p > 0 && p < 0.005 ? '1%未満' : Math.round(p * 100) + '%'; }
@@ -73,7 +88,7 @@
       groups[c].forEach(function (x) {
         var bar = x.top;
         html += '<tr><td class="tm"><a href="teams/' + esc(x.r.code) + '.html">' + esc(x.r.name) + '</a></td><td class="n">' + x.r.w + '勝' + x.r.l + '敗</td>' +
-          '<td class="n v"><b>' + pct(bar) + '</b><div class="wl"><i style="width:' + (bar * 100).toFixed(1) + '%"></i></div></td>' +
+          '<td class="n v"><b>' + (x.lock === 'in' ? 'CS確定' : x.lock === 'out' ? '消滅' : pct(bar)) + '</b><div class="wl"><i style="width:' + (bar * 100).toFixed(1) + '%"></i></div></td>' +
           '<td class="n">' + pct(x.first) + '</td>' +
           '<td class="n hide">' + x.w.toFixed(1) + '</td></tr>';
       });
@@ -81,7 +96,7 @@
     });
     document.getElementById('odds-table').innerHTML = html;
     document.getElementById('odds-note').textContent = (g === 'men' ? '上位6チームに入る確率(CS進出)と1位になる確率。' : 'CS進出(各地区上位3＋残り8チームのうち上位2)の確率と、地区1位になる確率。') +
-      '1チーム' + TOTAL[g] + '試合として、残りの試合を' + N.toLocaleString() + '回シミュレーションした目安です。';
+      '1チーム' + TOTAL[g] + '試合として、残りの試合を' + N.toLocaleString() + '回シミュレーションした目安です。「CS確定」「消滅」は残り試合の勝敗に関係なく決まったチーム。';
   }
 
   document.addEventListener('click', function (e) {
