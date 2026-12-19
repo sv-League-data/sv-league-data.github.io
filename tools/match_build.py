@@ -347,6 +347,19 @@ def sitemap(rels):
         wr(p, t)
 
 
+def standings_json(data, T):
+    """順位シミュレーター(sim.html)用の現在の順位表 sim/standings.json"""
+    short, full, _ = T
+    out = {}
+    for g in ('men', 'women'):
+        out[g] = [{'code': short.get(s['team'], ''), 'name': s['team'], 'full': full.get(short.get(s['team'], ''), s['team']),
+                   'conf': s.get('conf', ''), 'gp': s['gp'], 'w': s['w'], 'l': s['l'], 'pt': s['pt'], 'sw': s['sw'], 'sl': s['sl']}
+                  for s in data[g]['standings']]
+    # 順位表に入っている(終わった)試合。predict/games.json が古くても二重に数えないように
+    out['done'] = sorted(x['id'] for g in ('men', 'women') for x in data[g]['games'] if x.get('hs') and x.get('as_') and x.get('id'))
+    wr('sim/standings.json', json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
+
+
 def main():
     data = json.load(open(sys.argv[1], encoding='utf-8'))
     T = team_maps()
@@ -386,6 +399,7 @@ def main():
         k = '<p><a class="more" href="%s-stats.html">' % g
         if 'href="%s-results.html"' % g not in t and k in t:
             wr(g + '.html', t.replace(k, '<p><a class="more" href="%s-results.html">%sの全試合結果へ</a> <a class="more" href="%s-stats.html">' % (g, GJ[g], g), 1))
+    standings_json(data, T)
     linked = link_scores(by_key)
     sitemap(rels)
     print('match: %d games, fetched %d, skipped %d, pages linked %d' % (len(by_key), fetched, failed, linked))

@@ -27,3 +27,5 @@
 - 試合ごとの結果ページ（games/<id>.html）と結果一覧（men-results.html / women-results.html）は `python3 tools/match_build.py /tmp/svd/data.json` で作る。
   update.py の最後から毎回呼ばれ、終わった試合の公式記録を取って games/data/<id>.json に保存する（一度取った試合は取り直さない）。
   男子・女子・チームページの結果のスコアは試合ページへのリンクになる（update.py が作り直しても match_build.py が付け直す）。手で書き換えない。
+- 順位シミュレーター（sim.html、sim/app.js）は、現在の順位 `sim/standings.json`（match_build.py が毎回作る）と今後の試合 `predict/games.json` を読み、
+  選んだ結果で順位を出し直す（並び順は勝利数 → 勝点 → セット率。選んだ結果は端末の localStorage にだけ保存）。

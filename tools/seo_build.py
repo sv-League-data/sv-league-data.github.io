@@ -148,6 +148,7 @@ SECTION = {
     'women-stats.html': ('women-stats', 'SVリーグ女子', '女子 スタッツランキング', '得点・アタック・サーブ・ブロック ほか'),
     'players.html': ('players', '2026-27シーズン', '選手名鑑', '全登録選手のプロフィールと成績'),
     'predict.html': ('predict', 'ファン参加', '勝敗予想', '的中率をファン同士で競おう'),
+    'sim.html': ('sim', 'ファン参加', '順位シミュレーター', '試合結果を選んで順位を予想しよう'),
 }
 
 
@@ -203,7 +204,7 @@ def build(rel, src, images):
         if rel == 'index.html':
             lds.append({'@type': 'WebSite', 'name': SITE_NAME, 'url': SITE, 'inLanguage': 'ja'})
         else:
-            lds.append(crumbs_ld([('ホーム', 'index.html'), (t if key != 'predict' else '勝敗予想', rel)]))
+            lds.append(crumbs_ld([('ホーム', 'index.html'), (t, rel)]))
     else:
         img = 'ogp/site.png'
     return img, lds

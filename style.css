@@ -267,3 +267,12 @@ aside.ad{padding:20px 0 28px;border-top:1px solid var(--line)}
 aside.ad-mid{padding:16px 0 20px;border-bottom:1px solid var(--line)}
 aside.ad:empty{display:none}
 .ad-label{margin:0 0 6px;font-size:11px;letter-spacing:.08em;color:var(--mute)}
+/* 順位シミュレーター */
+.sm-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.sm-btn{font:inherit;font-weight:900;cursor:pointer;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.sm-game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px;box-shadow:var(--shadow)}
+.sm-game .vs{display:flex;justify-content:space-between;font-weight:900;margin:0 0 8px}.sm-game .vs small{color:var(--mute);font-weight:400}
+.sm-pick{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.sm-pick button{font:700 16px/1 "Barlow Condensed","Noto Sans JP",sans-serif;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--alt);color:var(--ink);cursor:pointer}
+.sm-pick button[aria-pressed=true]{background:var(--yel);color:#111;border-color:var(--yel)}
+.sm-mv{font-size:12px;font-weight:700;margin-inline-start:6px}.sm-mv.up{color:#2e9e5b}.sm-mv.dn{color:#d0473d}
