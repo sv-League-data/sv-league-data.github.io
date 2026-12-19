@@ -5,7 +5,7 @@
    - ADSENSE_SLOT:   広告ユニットのID（数字。ディスプレイ広告・レスポンシブで作成） */
 (function () {
   var SITE = {
-    GA_ID: '',
+    GA_ID: 'G-CFSDFNSC7S',
     ADSENSE_CLIENT: '',
     ADSENSE_SLOT: ''
   };
