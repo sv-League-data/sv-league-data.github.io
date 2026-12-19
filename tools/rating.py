@@ -1,4 +1,4 @@
-"""試合ごとの選手レーティング（10点満点・6.0が基準）と「今週のベスト7」。
+"""試合ごとの選手レーティング（10点満点・6.0が基準）と「今週のベスト6」。
 
 公式の試合記録（games/data/<id>.json の players）だけから計算する。
 - アタック: 決定 +0.08、ミス(被ブロック含む) -0.10、効果率(決定−ミス)/打数 が高いほど加点
@@ -84,18 +84,33 @@ def weekly(P, norm, pos):
         mon = d - datetime.timedelta(days=d.weekday())
         wk = out.setdefault(det['g'], {}).setdefault(mon, {})
         codes = [det['hc'], det['ac']]
+        stat = {(i, p['name']): p for i, side in enumerate(det['players'][:2]) for p in side['list']}
         for i, name, pid, ps, v in game_ratings(det, hs, as_, P, codes, norm, pos):
             k = pid or (codes[i], norm(name))
-            e = wk.setdefault(k, {'name': name, 'pid': pid, 'pos': ps, 'team': codes[i], 'vals': []})
+            e = wk.setdefault(k, {'name': name, 'pid': pid, 'pos': ps, 'team': codes[i], 'vals': [], 'att': 0, 'rcv': 0, 'sets': 0})
             e['vals'].append(v)
+            p = stat.get((i, name), {})
+            for f in ('att', 'rcv', 'sets'):
+                e[f] += p.get(f, 0) or 0
     return out
 
 
+# ベスト6（リベロを含めて7人）に選ぶための最低限のプレー量（出場1試合あたり）。
+# 途中出場で数本だけ打って高評価になった選手を外すため。
+MIN_PER_GAME = {'OH': ('att', 8), 'OP': ('att', 8), 'MB': ('att', 4), 'L': ('rcv', 8), 'S': ('sets', 2)}
+
+
+def eligible(e):
+    f, n = MIN_PER_GAME.get(e['pos'], ('sets', 0))
+    return e.get(f, 0) >= n * len(e['vals'])
+
+
 def best7(players):
-    """1週間分の選手から、S1・OH2・MB2・OP1・L1 を平均レーティングの高い順に選ぶ"""
+    """1週間分の選手から、S1・OH2・MB2・OP1・L1 を平均レーティングの高い順に選ぶ（ベスト6＋リベロ）。
+    プレー量が MIN_PER_GAME に届かない選手は選ばない"""
     rows = []
     for code, label, n in SLOTS:
-        c = [e for e in players.values() if e['pos'] == code]
+        c = [e for e in players.values() if e['pos'] == code and eligible(e)]
         c.sort(key=lambda e: (-sum(e['vals']) / len(e['vals']), -len(e['vals']), e['name']))
         for e in c[:n]:
             rows.append((label, e, sum(e['vals']) / len(e['vals'])))

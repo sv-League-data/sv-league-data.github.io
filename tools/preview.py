@@ -89,6 +89,11 @@ def page(x, g, codes, T, st, team, ply, games, votes, recent, H):
         if votes and (votes.get('h', 0) + votes.get('a', 0)):
             out += '<div><small>みんなの予想(票)</small><b>%d - %d</b></div>' % (votes.get('h', 0), votes.get('a', 0))
         out += '</div>'
+    im = (H.get('impact') or {}).get(x['id'])
+    if im and all(v is not None for v in im):
+        f = lambda v: '1%未満' if 0 < v < 0.005 else ('99%以上' if 0.995 <= v < 1 else '%d%%' % round(v * 100))
+        out += '<p>チャンピオンシップ進出確率：%s は勝てば%s・負ければ%s、%s は勝てば%s・負ければ%s(<a href="../sim.html#odds">進出確率の一覧</a>)。</p>' % (
+            esc(x['home']), f(im[0]), f(im[1]), esc(x['away']), f(im[2]), f(im[3]))
     out += '<p><a class="btn y" href="../predict.html">勝敗予想に参加する</a></p></div></section>\n'
 
     def val(c, k):
