@@ -37,6 +37,9 @@
     box.innerHTML = h + '</span></div></div>';
     var ad = main.querySelector(':scope > aside.ad');
     if (ad) main.insertBefore(box, ad); else main.appendChild(box);
+  }
+  // フッターに「公式X」リンク（全ページ）
+  function addFooterX() {
     if (SITE.X_ACCOUNT) {
       var f = document.querySelector('footer .wrap p:last-child');
       if (f) {
@@ -50,6 +53,7 @@
     }
   }
   addShare();
+  addFooterX();
 
   // 本文の途中に広告枠を足す（ページ下の広告枠があるページだけ。about / contact / privacy は対象外）
   function addMidSlots(n) {
