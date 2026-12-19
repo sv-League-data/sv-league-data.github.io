@@ -263,5 +263,6 @@ html:has(.filt){scroll-padding-top:150px}
 .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* 広告枠（site.js でIDを設定したときだけ中身が入る） */
 aside.ad{padding:20px 0 28px;border-top:1px solid var(--line)}
+aside.ad-mid{padding:16px 0 20px;border-bottom:1px solid var(--line)}
 aside.ad:empty{display:none}
 .ad-label{margin:0 0 6px;font-size:11px;letter-spacing:.08em;color:var(--mute)}
