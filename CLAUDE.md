@@ -28,6 +28,8 @@
   update.py の最後から毎回呼ばれ、終わった試合の公式記録を取って games/data/<id>.json に保存する（一度取った試合は取り直さない）。
   男子・女子・チームページの結果のスコアは試合ページへのリンクになる（update.py が作り直しても match_build.py が付け直す）。手で書き換えない。
   チームページの「直近5試合」欄（`<!--recent-->…<!--/recent-->`）と、試合ごとのスコア入り共有画像（ogp/games/<id>.png、一度作ったら作り直さない）も match_build.py が作る。
+- トップページの「今日の結果」欄（`<!--latest-->…<!--/latest-->`）も match_build.py が毎回作り直す。今日（日本時間）に試合があれば今日、なければ最新の結果の日を男女別に出す。
+  試合中の試合は fetch.py が `live`（例 "1-1"）に入れて hs/as_ を空にするので、結果としては扱われず「試合中」と表示される。
 - 順位シミュレーター（sim.html、sim/app.js）は、現在の順位 `sim/standings.json`（match_build.py が毎回作る）と今後の試合 `predict/games.json` を読み、
   選んだ結果で順位を出し直す（並び順は勝利数 → 勝点 → セット率。選んだ結果は端末の localStorage にだけ保存）。
 - 選手比較（compare.html、compare/app.js）は players.html と players/<id>.html をブラウザで読んで並べるだけ（専用データなし、毎日の更新は不要）。
