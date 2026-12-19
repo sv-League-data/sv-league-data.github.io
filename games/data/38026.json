@@ -1,4 +1,8 @@
 {
+"ac": "vor",
+"date": "2026-11-21",
+"g": "men",
+"hc": "hth",
 "highlight": "https://www.youtube.com/watch?v=l_34G46sIoA",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "ヴォレアス"
 }
 ],
+"rally": {
+"away": [
+95,
+31,
+87,
+65
+],
+"home": [
+87,
+22,
+95,
+64
+]
+},
 "sets": [
 "25-21",
 "23-25",

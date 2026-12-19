@@ -1,4 +1,8 @@
 {
+"ac": "kur",
+"date": "2026-11-22",
+"g": "women",
+"hc": "omv",
 "highlight": "https://www.youtube.com/watch?v=L1jKEC67kQU",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "富山"
 }
 ],
+"rally": {
+"away": [
+74,
+28,
+61,
+47
+],
+"home": [
+61,
+14,
+74,
+46
+]
+},
 "sets": [
 "15-25",
 "23-25",

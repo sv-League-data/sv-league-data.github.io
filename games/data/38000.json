@@ -1,4 +1,8 @@
 {
+"ac": "stg",
+"date": "2026-11-07",
+"g": "men",
+"hc": "wdn",
 "highlight": "https://www.youtube.com/watch?v=H7rN6gvwOGg",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "STINGS愛知"
 }
 ],
+"rally": {
+"away": [
+67,
+18,
+73,
+47
+],
+"home": [
+73,
+26,
+67,
+49
+]
+},
 "sets": [
 "25-19",
 "25-23",

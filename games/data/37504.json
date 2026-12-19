@@ -1,4 +1,8 @@
 {
+"ac": "age",
+"date": "2026-11-21",
+"g": "women",
+"hc": "pfu",
 "highlight": "https://www.youtube.com/watch?v=VfTPJ4tl1xo",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "埼玉上尾"
 }
 ],
+"rally": {
+"away": [
+102,
+34,
+111,
+67
+],
+"home": [
+111,
+44,
+102,
+68
+]
+},
 "sets": [
 "28-26",
 "22-25",

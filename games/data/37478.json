@@ -1,4 +1,8 @@
 {
+"ac": "gun",
+"date": "2026-11-07",
+"g": "women",
+"hc": "tsh",
 "highlight": "https://www.youtube.com/watch?v=VBVZt8O0gVU",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "群馬"
 }
 ],
+"rally": {
+"away": [
+74,
+30,
+70,
+46
+],
+"home": [
+70,
+24,
+74,
+44
+]
+},
 "sets": [
 "22-25",
 "24-26",

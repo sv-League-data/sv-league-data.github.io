@@ -1,4 +1,8 @@
 {
+"ac": "age",
+"date": "2026-11-08",
+"g": "women",
+"hc": "kur",
 "highlight": "https://www.youtube.com/watch?v=6w7sRnMYDE8",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "埼玉上尾"
 }
 ],
+"rally": {
+"away": [
+75,
+23,
+96,
+51
+],
+"home": [
+96,
+45,
+75,
+52
+]
+},
 "sets": [
 "25-20",
 "22-25",

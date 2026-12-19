@@ -1,4 +1,8 @@
 {
+"ac": "tgb",
+"date": "2026-11-01",
+"g": "men",
+"hc": "hth",
 "highlight": "https://www.youtube.com/watch?v=xprRrIOonZo",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "東京GB"
 }
 ],
+"rally": {
+"away": [
+100,
+33,
+104,
+66
+],
+"home": [
+104,
+38,
+100,
+67
+]
+},
 "sets": [
 "20-25",
 "25-13",

@@ -1,4 +1,8 @@
 {
+"ac": "wdn",
+"date": "2026-11-29",
+"g": "men",
+"hc": "sun",
 "highlight": "https://www.youtube.com/watch?v=P2bjGhtP8h8",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "WD名古屋"
 }
 ],
+"rally": {
+"away": [
+68,
+16,
+76,
+50
+],
+"home": [
+76,
+26,
+68,
+52
+]
+},
 "sets": [
 "26-24",
 "27-25",

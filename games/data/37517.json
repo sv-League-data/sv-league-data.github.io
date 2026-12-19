@@ -1,4 +1,8 @@
 {
+"ac": "pfu",
+"date": "2026-11-29",
+"g": "women",
+"hc": "nec",
 "highlight": "https://www.youtube.com/watch?v=vSs_f-7Hd-Y",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "PFU"
 }
 ],
+"rally": {
+"away": [
+107,
+46,
+98,
+60
+],
+"home": [
+98,
+38,
+107,
+61
+]
+},
 "sets": [
 "25-22",
 "25-21",

@@ -1,4 +1,8 @@
 {
+"ac": "tos",
+"date": "2026-11-21",
+"g": "men",
+"hc": "skb",
 "highlight": "https://www.youtube.com/watch?v=ikkpafmwDnA",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "東レ静岡"
 }
 ],
+"rally": {
+"away": [
+101,
+29,
+104,
+72
+],
+"home": [
+104,
+32,
+101,
+72
+]
+},
 "sets": [
 "25-21",
 "25-19",

@@ -1,4 +1,8 @@
 {
+"ac": "ast",
+"date": "2026-11-29",
+"g": "women",
+"hc": "kur",
 "highlight": "https://www.youtube.com/watch?v=dz6uV1r2BIQ",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "Astemo"
 }
 ],
+"rally": {
+"away": [
+105,
+38,
+108,
+68
+],
+"home": [
+108,
+40,
+105,
+67
+]
+},
 "sets": [
 "25-21",
 "25-27",

@@ -1,4 +1,8 @@
 {
+"ac": "stg",
+"date": "2026-11-01",
+"g": "men",
+"hc": "vor",
 "highlight": "https://www.youtube.com/watch?v=8nMOgEx0gLg",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "STINGS愛知"
 }
 ],
+"rally": {
+"away": [
+98,
+33,
+94,
+66
+],
+"home": [
+94,
+28,
+98,
+65
+]
+},
 "sets": [
 "25-20",
 "27-29",

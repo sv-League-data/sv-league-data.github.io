@@ -1,4 +1,8 @@
 {
+"ac": "ara",
+"date": "2026-11-08",
+"g": "women",
+"hc": "nec",
 "highlight": "https://www.youtube.com/watch?v=SC08Xj3Lqr0",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "A秋田庄内"
 }
 ],
+"rally": {
+"away": [
+60,
+14,
+74,
+45
+],
+"home": [
+74,
+29,
+60,
+46
+]
+},
 "sets": [
 "25-21",
 "25-18",

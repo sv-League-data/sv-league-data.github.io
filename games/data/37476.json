@@ -1,4 +1,8 @@
 {
+"ac": "oka",
+"date": "2026-11-07",
+"g": "women",
+"hc": "aai",
 "highlight": "https://www.youtube.com/watch?v=iXcfHP8CzeQ",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "岡山"
 }
 ],
+"rally": {
+"away": [
+88,
+26,
+97,
+61
+],
+"home": [
+97,
+36,
+88,
+62
+]
+},
 "sets": [
 "23-25",
 "25-22",

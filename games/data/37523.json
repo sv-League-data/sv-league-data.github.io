@@ -1,4 +1,8 @@
 {
+"ac": "tsh",
+"date": "2026-11-29",
+"g": "women",
+"hc": "omv",
 "highlight": "https://www.youtube.com/watch?v=OxrIuFxyHM0",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "東レ滋賀"
 }
 ],
+"rally": {
+"away": [
+75,
+23,
+96,
+51
+],
+"home": [
+96,
+45,
+75,
+52
+]
+},
 "sets": [
 "22-25",
 "25-15",

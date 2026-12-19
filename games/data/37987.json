@@ -1,4 +1,8 @@
 {
+"ac": "skb",
+"date": "2026-11-01",
+"g": "men",
+"hc": "sun",
 "highlight": "https://www.youtube.com/watch?v=RXCDlB5oJps",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "日鉄堺BZ"
 }
 ],
+"rally": {
+"away": [
+93,
+28,
+85,
+66
+],
+"home": [
+85,
+19,
+93,
+65
+]
+},
 "sets": [
 "19-25",
 "17-25",

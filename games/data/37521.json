@@ -1,4 +1,8 @@
 {
+"ac": "him",
+"date": "2026-11-29",
+"g": "women",
+"hc": "aai",
 "highlight": "https://www.youtube.com/watch?v=7ICP_9MESiw",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "姫路"
 }
 ],
+"rally": {
+"away": [
+90,
+32,
+78,
+59
+],
+"home": [
+78,
+19,
+90,
+58
+]
+},
 "sets": [
 "20-25",
 "25-16",

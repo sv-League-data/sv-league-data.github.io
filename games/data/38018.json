@@ -1,4 +1,8 @@
 {
+"ac": "sun",
+"date": "2026-11-21",
+"g": "men",
+"hc": "hys",
 "highlight": "https://www.youtube.com/watch?v=DGpN1mLuqLU",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "サントリー"
 }
 ],
+"rally": {
+"away": [
+77,
+24,
+72,
+55
+],
+"home": [
+72,
+17,
+77,
+53
+]
+},
 "sets": [
 "22-25",
 "27-29",

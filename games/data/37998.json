@@ -1,4 +1,8 @@
 {
+"ac": "osb",
+"date": "2026-11-07",
+"g": "men",
+"hc": "tos",
 "highlight": "https://www.youtube.com/watch?v=3xIRMk7gBok",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "大阪Ｂ"
 }
 ],
+"rally": {
+"away": [
+73,
+24,
+60,
+51
+],
+"home": [
+60,
+9,
+73,
+49
+]
+},
 "sets": [
 "23-25",
 "16-25",

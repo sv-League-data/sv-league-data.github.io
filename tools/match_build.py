@@ -290,6 +290,7 @@ def game_page(g, x, det, T, P):
     for k, a, b in det['team']:
         out += '<tr><td>%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % (esc(k), esc(a), esc(b))
     out += '</table></div>'
+    out += rally_table(x, det)
     if det.get('highlight'):
         out += '<aside class="watch"><p>この試合のハイライト動画(公式YouTube)</p><a class="btn" href="%s" rel="noopener">ハイライトを見る</a></aside>' % esc(det['highlight'])
     out += '</div></section>\n'
@@ -314,6 +315,73 @@ def game_page(g, x, det, T, P):
         out += '</table></div></div></section>\n'
     out += '<section><div class="wrap"><p class="src">出典: <a href="%s/match/detail/%s/" rel="noopener">SV.LEAGUE公式 試合詳細</a></p></div></section>' % (B, x['id'])
     return out + foot()
+
+
+def rally_table(x, det):
+    """試合ページの「サーブ権ごとの得点」表。ライブスコアの記録がない試合は何も出さない"""
+    ra = det.get('rally')
+    if not ra or not ra['home'][0] or not ra['away'][0] or not ra['home'][2] or not ra['away'][2]:
+        return ''
+    h, a = ra['home'], ra['away']
+    rows = [('サイドアウト率(%)', 100.0 * h[3] / h[2], 100.0 * a[3] / a[2], '%d/%d' % (h[3], h[2]), '%d/%d' % (a[3], a[2])),
+            ('ブレイク率(%)', 100.0 * h[1] / h[0], 100.0 * a[1] / a[0], '%d/%d' % (h[1], h[0]), '%d/%d' % (a[1], a[0]))]
+    out = '<h3>サーブ権ごとの得点</h3><p class="lead">サイドアウト率=相手のサーブで点を取った割合、ブレイク率=自分のサーブで点を取った割合。公式ライブスコアの1点ごとの記録から集計。</p>'
+    out += '<div class="scroll"><table class="tbl"><tr><th>項目</th><th class="n">%s</th><th class="n">%s</th></tr>' % (esc(x['home']), esc(x['away']))
+    for lab, hv, av, hn, an in rows:
+        out += '<tr><td>%s</td><td class="n">%s%.1f</b> <small>%s</small></td><td class="n">%s%.1f</b> <small>%s</small></td></tr>' % (
+            lab, '<b>' if hv > av else '<b style="font-weight:400">', hv, hn, '<b>' if av > hv else '<b style="font-weight:400">', av, an)
+    return out + '</table></div>'
+
+
+def team_rally(T):
+    """チームページに今季のサイドアウト率・ブレイク率とリーグ内順位（<!--rally-->…<!--/rally-->）を入れる。
+    games/data/*.json に保存した1点ごとの集計（rally）を全部足す"""
+    short, full, league = T
+    tot, first = {}, {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'games', 'data', '*.json'))):
+        det = json.loads(rd(os.path.relpath(f, ROOT)))
+        ra = det.get('rally')
+        if not ra or 'hc' not in det:
+            continue
+        for side, c in (('home', det['hc']), ('away', det['ac'])):
+            t = tot.setdefault(c, [0, 0, 0, 0, 0])
+            for i in range(4):
+                t[i] += ra[side][i]
+            t[4] += 1
+        d0 = datetime.date.fromisoformat(det['date'])
+        first[det['g']] = min(first.get(det['g'], d0), d0)
+    rate = {}
+    for c, t in tot.items():
+        if t[0] and t[2]:
+            rate[c] = (100.0 * t[3] / t[2], 100.0 * t[1] / t[0], t[4])
+    n = 0
+    for pth in sorted(glob.glob(os.path.join(ROOT, 'teams', '*.html'))):
+        code = os.path.splitext(os.path.basename(pth))[0]
+        g = league.get(code)
+        if not g:
+            continue
+        rel = 'teams/%s.html' % code
+        t = rd(rel)
+        t = re.sub(r'\n?<!--rally-->.*?<!--/rally-->', '', t, flags=re.S)
+        if code in rate:
+            mates = [c for c in rate if league.get(c) == g]
+            so_rk = 1 + sum(1 for c in mates if rate[c][0] > rate[code][0])
+            br_rk = 1 + sum(1 for c in mates if rate[c][1] > rate[code][1])
+            so, br, gp = rate[code]
+            body = ('<section><div class="wrap"><h2>サーブ権ごとの得点</h2><p class="lead">%d月%d日以降の%d試合の集計。順位は%sの%dチーム中。'
+                    '公式ライブスコアの1点ごとの記録から、このサイトで独自に集計。</p>'
+                    '<div class="scroll"><table class="tbl"><tr><th>項目</th><th class="n">数値</th><th class="n">順位</th></tr>'
+                    '<tr><td>サイドアウト率(相手のサーブで点を取った割合)</td><td class="n v"><b>%.1f%%</b></td><td class="n">%d位</td></tr>'
+                    '<tr><td>ブレイク率(自分のサーブで点を取った割合)</td><td class="n v"><b>%.1f%%</b></td><td class="n">%d位</td></tr></table></div></div></section>') % (
+                first[g].month, first[g].day, gp, GJ[g], len(mates), so, so_rk, br, br_rk)
+            block = '\n<!--rally-->' + body + '<!--/rally-->'
+            k = '\n\n<aside class="ad" aria-label="広告"></aside>'
+            if k not in t:
+                continue
+            t = t.replace(k, block + k, 1)
+        if wr(rel, t):
+            n += 1
+    return n
 
 
 def game_li(x, T, prefix):
@@ -603,6 +671,17 @@ def main():
                 wr(cp, json.dumps(det, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
                 fetched += 1
                 time.sleep(0.5)
+            if 'rally' not in det or 'date' not in det:  # サイドアウト率・ブレイク率用。一度だけ取る（取れなければ None を保存して取り直さない）
+                try:
+                    if 'rally' not in det:
+                        det['rally'] = rally(x['id'])
+                        time.sleep(0.5)
+                    # チームページの通算に使う。data.json の期間から外れた試合も数えられるように保存しておく
+                    det['g'], det['hc'], det['ac'] = g, short[x['home']], short[x['away']]
+                    det['date'] = jdate(x)[0].isoformat()
+                    wr(cp, json.dumps(det, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
+                except Exception as e:
+                    print('rally skip', x['id'], e)
             wr('games/%s.html' % x['id'], game_page(g, x, det, T, P))
             by_key[(x['m'], x['d'], short[x['home']], short[x['away']])] = x['id']
             rels.append('games/%s.html' % x['id'])
@@ -616,6 +695,7 @@ def main():
             wr(g + '.html', t.replace(k, '<p><a class="more" href="%s-results.html">%sの全試合結果へ</a> <a class="more" href="%s-stats.html">' % (g, GJ[g], g), 1))
     standings_json(data, T)
     team_recent(data, T, set(by_key.values()))
+    team_rally(T)
     index_latest(data, T, set(by_key.values()))
     linked = link_scores(by_key)
     sitemap(rels)

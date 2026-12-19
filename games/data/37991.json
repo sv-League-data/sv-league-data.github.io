@@ -1,4 +1,8 @@
 {
+"ac": "hys",
+"date": "2026-11-01",
+"g": "men",
+"hc": "kag",
 "highlight": "https://www.youtube.com/watch?v=AYU2JnNsSUQ",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "北海道YS"
 }
 ],
+"rally": {
+"away": [
+100,
+31,
+92,
+70
+],
+"home": [
+92,
+22,
+100,
+69
+]
+},
 "sets": [
 "26-28",
 "20-25",
