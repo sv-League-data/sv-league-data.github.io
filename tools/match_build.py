@@ -419,6 +419,62 @@ def team_recent(data, T, ok_ids):
     return n
 
 
+
+def index_latest(data, T, ok_ids):
+    """トップページに「今日の結果」の欄（<!--latest-->…<!--/latest-->）を入れる。
+    今日（日本時間）に試合があれば今日、なければ結果が出ている最新の日を男女別に載せる。"""
+    short, _, _ = T
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+
+    def gday(x):
+        return datetime.date(x['y'], x['m'], x['d'])
+
+    cols, days = [], set()
+    for g in ('men', 'women'):
+        gs = [x for x in data[g]['games'] if x['home'] in short and x['away'] in short]
+        if any(gday(x) == today for x in gs):
+            day = today
+        else:
+            done = [gday(x) for x in gs if x.get('id') in ok_ids and gday(x) <= today]
+            day = max(done) if done else None
+        body = '<div><h3 class="lg">%sの結果</h3>' % GJ[g]
+        if day is None:
+            body += '<p class="mute">まだ結果はありません。</p></div>'
+            cols.append(body)
+            continue
+        days.add(day)
+        xs = [x for x in gs if gday(x) == day]
+        fin = [x for x in xs if x.get('id') in ok_ids]
+        live = [x for x in xs if x not in fin and x.get('live')]
+        rest = [x for x in xs if x not in fin and not x.get('live')]
+        note = ['%d試合終了' % len(fin)]
+        if live:
+            note.append('%d試合 試合中' % len(live))
+        if rest:
+            note.append('%d試合 これから' % len(rest))
+        body += '<h3 class="day">%d月%d日(%s)</h3> <small class="mute">%s</small><ul class="games">' % (day.month, day.day, WD[day.weekday()], ' ・ '.join(note))
+        for x in fin:
+            body += game_li(x, T, '')
+        for x in live + rest:
+            pill = '試合中 %s' % x['live'] if x.get('live') else (x.get('time') or '-')
+            body += ('<li class="game"><span class="t"><a href="teams/%s.html">%s</a></span><span class="sc tm">%s</span>'
+                     '<span class="t"><a href="teams/%s.html">%s</a></span><small>%s</small></li>') % (
+                short[x['home']], esc(x['home']), pill, short[x['away']], esc(x['away']), esc(x['venue']))
+        body += '</ul><p><a class="more" href="%s-results.html">%sの全試合結果へ</a></p></div>' % (g, GJ[g])
+        cols.append(body)
+    head = '今日の結果' if days == {today} else '最新の結果'
+    block = ('\n<!--latest--><section><div class="wrap">\n<h2>%s</h2><p class="lead">勝ったチームに「勝」の印。スコアを押すとセットごとの得点や選手の記録へ。</p>\n'
+             '<div class="cols">%s</div>\n</div></section><!--/latest-->') % (head, ''.join(cols))
+    t = rd('index.html')
+    t = re.sub(r'\n?<!--latest-->.*?<!--/latest-->\n?', '', t, flags=re.S)
+    k = '</div></section>\n\n<section><div class="wrap">\n<h2>次の試合</h2>'
+    if k not in t:
+        print('latest: anchor not found')
+        return False
+    t = t.replace(k, '</div></section>\n' + block + '\n\n<section><div class="wrap">\n<h2>次の試合</h2>', 1)
+    return wr('index.html', t)
+
+
 def sitemap(rels):
     p = 'sitemap.xml'
     t = rd(p)
@@ -486,6 +542,7 @@ def main():
             wr(g + '.html', t.replace(k, '<p><a class="more" href="%s-results.html">%sの全試合結果へ</a> <a class="more" href="%s-stats.html">' % (g, GJ[g], g), 1))
     standings_json(data, T)
     team_recent(data, T, set(by_key.values()))
+    index_latest(data, T, set(by_key.values()))
     linked = link_scores(by_key)
     sitemap(rels)
     print('match: %d games, fetched %d, skipped %d, pages linked %d' % (len(by_key), fetched, failed, linked))
