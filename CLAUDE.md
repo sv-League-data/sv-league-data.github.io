@@ -36,6 +36,7 @@
   ポジションは players.html のカードの `data-p` から読む。トップの「今日の結果」欄の下にもベスト7へのリンクがある。計算方法を変えたら best7.html の「計算方法」欄も直す。
 - 14日以内のこれからの試合には、同じ games/<id>.html に試合前データ（プレビュー、`tools/preview.py`）を match_build.py が毎回作る。試合が終わると結果ページに置き換わる。
   トップ・男子・女子・チームページの「次の試合」の時刻がプレビューへのリンクになる（update.py が作り直しても match_build.py が付け直す）。
+- チームページの「チームの特徴」（6項目の偏差値レーダー、`<!--style-->…<!--/style-->`）も preview.py の team_style を match_build.py から毎回呼んで作る。手で書き換えない。
 - トップページの「今日の結果」欄（`<!--latest-->…<!--/latest-->`）も match_build.py が毎回作り直す。今日（日本時間）に試合があれば今日、なければ最新の結果の日を男女別に出す。
   試合中の試合は fetch.py が `live`（例 "1-1"）に入れて hs/as_ を空にするので、結果としては扱われず「試合中」と表示される。
 - 順位シミュレーター（sim.html、sim/app.js）は、現在の順位 `sim/standings.json`（match_build.py が毎回作る）と今後の試合 `predict/games.json` を読み、
