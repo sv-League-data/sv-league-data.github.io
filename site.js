@@ -5,14 +5,51 @@
    - ADSENSE_SLOT:   広告ユニットのID（数字。ディスプレイ広告・レスポンシブで作成）
    - AD_MID:         本文の途中に足す広告の数（0〜2）。ページ下の1枠と合わせて最大3枠。
                      見づらいときは 0 にすれば、ページ下の1枠だけに戻る。
-                     本文の区切り（section の間）にだけ入れ、広告どうしの間には必ず1つ以上の section を挟む。 */
+                     本文の区切り（section の間）にだけ入れ、広告どうしの間には必ず1つ以上の section を挟む。
+   - X_ACCOUNT:      サイトのXアカウント（@なし。例: svdataleague）。書くと全ページに「Xでフォロー」が出る。
+                     空のあいだはシェアボタン（X・LINE）だけを出す。 */
 (function () {
   var SITE = {
     GA_ID: 'G-CFSDFNSC7S',
     ADSENSE_CLIENT: 'ca-pub-6685902407461823',
     ADSENSE_SLOT: '',
-    AD_MID: 2
+    AD_MID: 2,
+    X_ACCOUNT: ''
   };
+
+  // ページ下（広告枠の上）に「このページをシェア」と「Xでフォロー」を出す。about / contact / privacy は出さない
+  function addShare() {
+    var main = document.querySelector('main');
+    if (!main || /\/(about|contact|privacy)(\.html)?$/.test(location.pathname)) return;
+    var c = document.querySelector('link[rel="canonical"]');
+    var url = c ? c.href : location.href.split('#')[0];
+    var title = document.title.replace(/\s*\|\s*SVリーグ ファンデータ$/, '');
+    var tag = '#SVリーグ #バレーボール';
+    var box = document.createElement('aside');
+    box.className = 'share';
+    box.setAttribute('aria-label', 'シェア');
+    var h = '<div class="wrap"><div class="watch"><p>このページをシェア</p><span class="share-btns">' +
+      '<a class="btn" href="https://x.com/intent/post?text=' + encodeURIComponent(title + '\n' + tag + '\n') + '&url=' + encodeURIComponent(url) + '" rel="noopener" target="_blank">Xでシェア</a> ' +
+      '<a class="btn" href="https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '" rel="noopener" target="_blank">LINEで送る</a>';
+    if (SITE.X_ACCOUNT) {
+      h += ' <a class="btn o" href="https://x.com/' + encodeURIComponent(SITE.X_ACCOUNT) + '" rel="noopener" target="_blank">Xでフォロー</a>';
+    }
+    box.innerHTML = h + '</span></div></div>';
+    var ad = main.querySelector(':scope > aside.ad');
+    if (ad) main.insertBefore(box, ad); else main.appendChild(box);
+    if (SITE.X_ACCOUNT) {
+      var f = document.querySelector('footer .wrap p:last-child');
+      if (f) {
+        f.appendChild(document.createTextNode(' ・ '));
+        var a = document.createElement('a');
+        a.href = 'https://x.com/' + encodeURIComponent(SITE.X_ACCOUNT);
+        a.rel = 'noopener';
+        a.textContent = '公式X';
+        f.appendChild(a);
+      }
+    }
+  }
+  addShare();
 
   // 本文の途中に広告枠を足す（ページ下の広告枠があるページだけ。about / contact / privacy は対象外）
   function addMidSlots(n) {
