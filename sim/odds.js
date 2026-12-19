@@ -2,7 +2,7 @@
    - チームの強さ = 今季のセット取得率（sim/standings.json の sw / sl、少ない試合数のぶれを抑えるため10-10を足す）
    - 各セットの勝率 = 2チームの強さの差（ロジット）から出し、5セットマッチを1セットずつ回す
    - 日程がわかっている試合（predict/games.json の未消化分）は実際の相手、まだ出ていない分はリーグ内のランダムな相手
-   - 並び順はサイトの順位表と同じ(勝利数 → 勝点 → セット率)。男子は上位6チーム、女子は地区1位の確率を出す
+   - 並び順はサイトの順位表と同じ(勝利数 → 勝点 → セット率)。CS進出は男子が上位6、女子が各地区上位3＋残り8チームの上位2（計8）
    乱数は固定シードなので、データが同じなら何度開いても同じ数字になる。 */
 (function () {
   var TOTAL = {men: 44, women: 38};  // レギュラーシーズンの1チームあたり試合数
@@ -44,13 +44,16 @@
           play(i, j, false);
         }
       }
-      var groups = {};
+      var groups = {}, rest = [];
+      var cmp = function (x, y) { return (W[y] - W[x]) || (P[y] - P[x]) || (SW[y] / Math.max(SL[y], 1) - SW[x] / Math.max(SL[x], 1)); };
       for (i = 0; i < n; i++) { var c = rows[i].conf || ''; (groups[c] = groups[c] || []).push(i); wsum[i] += W[i]; }
       Object.keys(groups).forEach(function (c) {
-        var o = groups[c].sort(function (x, y) { return (W[y] - W[x]) || (P[y] - P[x]) || (SW[y] / Math.max(SL[y], 1) - SW[x] / Math.max(SL[x], 1)); });
+        var o = groups[c].sort(cmp);
         first[o[0]]++;
         if (g === 'men') for (var t = 0; t < 6 && t < o.length; t++) top[o[t]]++;
+        else { for (t = 0; t < o.length; t++) { if (t < 3) top[o[t]]++; else rest.push(o[t]); } }
       });
+      if (g === 'women') { rest.sort(cmp); for (var u = 0; u < 2 && u < rest.length; u++) top[rest[u]]++; }  // 各地区上位3 + 残りの上位2
     }
     return rows.map(function (r, i) {
       return {r: r, top: top[i] / N, first: first[i] / N, w: wsum[i] / N, sr: (r.sw + 10) / (r.sw + r.sl + 20)};
@@ -60,24 +63,24 @@
 
   function render() {
     var res = run(), html = '', groups = {}, keys = [];
-    res.sort(function (a, b) { return g === 'men' ? (b.top - a.top) || (b.first - a.first) || (b.w - a.w) : (b.first - a.first) || (b.w - a.w); });
+    res.sort(function (a, b) { return (b.top - a.top) || (b.first - a.first) || (b.w - a.w); });
     res.forEach(function (x) { var c = x.r.conf || ''; if (!groups[c]) { groups[c] = []; keys.push(c); } groups[c].push(x); });
     keys.forEach(function (c) {
       if (c) html += '<h3>' + esc(c) + '</h3>';
       html += '<div class="scroll"><table class="tbl"><tr><th>チーム</th><th class="n">勝-敗</th>' +
-        (g === 'men' ? '<th class="n">CS進出</th><th class="n">1位</th>' : '<th class="n">地区1位</th>') +
+        '<th class="n">CS進出</th><th class="n">' + (g === 'men' ? '1位' : '地区1位') + '</th>' +
         '<th class="n hide">予想勝利数</th></tr>';
       groups[c].forEach(function (x) {
-        var bar = g === 'men' ? x.top : x.first;
+        var bar = x.top;
         html += '<tr><td class="tm"><a href="teams/' + esc(x.r.code) + '.html">' + esc(x.r.name) + '</a></td><td class="n">' + x.r.w + '勝' + x.r.l + '敗</td>' +
           '<td class="n v"><b>' + pct(bar) + '</b><div class="wl"><i style="width:' + (bar * 100).toFixed(1) + '%"></i></div></td>' +
-          (g === 'men' ? '<td class="n">' + pct(x.first) + '</td>' : '') +
+          '<td class="n">' + pct(x.first) + '</td>' +
           '<td class="n hide">' + x.w.toFixed(1) + '</td></tr>';
       });
       html += '</table></div>';
     });
     document.getElementById('odds-table').innerHTML = html;
-    document.getElementById('odds-note').textContent = (g === 'men' ? '上位6チームに入る確率(CS進出)と1位になる確率。' : '各地区で1位になる確率。') +
+    document.getElementById('odds-note').textContent = (g === 'men' ? '上位6チームに入る確率(CS進出)と1位になる確率。' : 'CS進出(各地区上位3＋残り8チームのうち上位2)の確率と、地区1位になる確率。') +
       '1チーム' + TOTAL[g] + '試合として、残りの試合を' + N.toLocaleString() + '回シミュレーションした目安です。';
   }
 
