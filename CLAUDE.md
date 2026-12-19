@@ -24,3 +24,6 @@
 - 共有画像（OGP）と構造化データ（JSON-LD）は `python3 tools/seo_build.py` で全ページに入れる（何度実行しても同じ結果）。
   画像は `ogp/`（1200x630、選手・チーム・各ページ）、JSON-LD は head の `<!--ld-->…<!--/ld-->` の間。毎日の更新はこの部分に触らない。
   選手やチームのページを増やした・作り直したときに実行する。新しいページも head に og/twitter の meta があれば自動で対象になる。
+- 試合ごとの結果ページ（games/<id>.html）と結果一覧（men-results.html / women-results.html）は `python3 tools/match_build.py /tmp/svd/data.json` で作る。
+  update.py の最後から毎回呼ばれ、終わった試合の公式記録を取って games/data/<id>.json に保存する（一度取った試合は取り直さない）。
+  男子・女子・チームページの結果のスコアは試合ページへのリンクになる（update.py が作り直しても match_build.py が付け直す）。手で書き換えない。

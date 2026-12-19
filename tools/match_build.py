@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""試合ごとの結果ページを作る（何度実行しても同じ結果）。
+
+    python3 tools/match_build.py /tmp/svd/data.json
+
+- data.json の終了した試合について、公式の試合詳細（www.svleague.jp/match/detail/<id>/）から
+  セットスコア・チーム記録・個人記録を取り、games/data/<id>.json に保存する（一度取った試合は取り直さない）
+- games/<id>.html … 試合ページ（セットスコア、チーム記録、両チームの得点上位、ハイライト動画）
+- men-results.html / women-results.html … 今シーズンの全結果の一覧
+- 男子・女子・トップ・チームページの結果のスコアを試合ページへのリンクにする
+  （update.py が毎回作り直すので、update.py の最後から毎回呼ばれる）
+- sitemap.xml に試合ページと一覧ページを足す
+"""
+import datetime
+import glob
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = 'https://svdataleague.com/'
+SITE_NAME = 'SVリーグ ファンデータ'
+B = 'https://www.svleague.jp'
+GJ = {'men': '男子', 'women': '女子'}
+WD = '月火水木金土日'
+OG = {'men': 'ogp/men.png', 'women': 'ogp/women.png'}
+
+
+def rd(p):
+    with open(os.path.join(ROOT, p), encoding='utf-8') as f:
+        return f.read()
+
+
+def wr(p, t):
+    full = os.path.join(ROOT, p)
+    old = None
+    if os.path.exists(full):
+        with open(full, encoding='utf-8') as f:
+            old = f.read()
+    if old == t:
+        return False
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as f:
+        f.write(t)
+    print('wrote', p)
+    return True
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def text_of(s):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
+
+
+def norm(s):
+    return re.sub(r'[\s・･.．=＝\u3000]', '', s)
+
+
+def get(url):
+    for i in range(3):
+        r = subprocess.run(['curl', '-sL', '--max-time', '60', url], capture_output=True)
+        if r.returncode == 0 and r.stdout:
+            return r.stdout.decode('utf-8', 'replace')
+        time.sleep(2)
+    raise RuntimeError('fetch failed: ' + url)
+
+
+# ---------- teams & players on this site ----------
+def team_maps():
+    short, full, league = {}, {}, {}
+    for g in ('men', 'women'):
+        for c, s in re.findall(r'<a href="teams/(\w+)\.html">([^<]+)</a>', rd(g + '.html')):
+            short.setdefault(html.unescape(s), c)
+            league[c] = g
+    for p in glob.glob(os.path.join(ROOT, 'teams', '*.html')):
+        c = os.path.splitext(os.path.basename(p))[0]
+        m = re.search(r'<h1>(.*?)</h1>', rd('teams/%s.html' % c), re.S)
+        full[c] = text_of(m.group(1)) if m else c
+    return short, full, league
+
+
+def player_index():
+    idx = {}
+    for p in glob.glob(os.path.join(ROOT, 'players', '*.html')):
+        t = rd(os.path.relpath(p, ROOT))
+        m = re.search(r'<h1>(.*?)</h1>', t, re.S)
+        c = re.search(r'class="crumb">.*?<a href="\.\./teams/(\w+)\.html">', t)
+        if m and c:
+            name = text_of(re.sub(r'<span class="tag[^"]*">.*?</span>', '', m.group(1)))
+            idx[(c.group(1), norm(name))] = os.path.splitext(os.path.basename(p))[0]
+    return idx
+
+
+# ---------- official detail page ----------
+def rows(table):
+    body = table.split('<tbody>', 1)[-1]
+    out = []
+    for tr in re.findall(r'<tr>(.*?)</tr>', body, re.S):
+        cells = re.findall(r'<t([dh])([^>]*)>(.*?)</t[dh]>', tr, re.S)
+        out.append([(('set' in a), text_of(v)) for _, a, v in cells])
+    return out
+
+
+def num(s):
+    try:
+        return float(s) if '.' in s else int(s)
+    except ValueError:
+        return 0
+
+
+def parse_detail(src):
+    d = {}
+    m = re.search(r'<div class="date"><em>([\d.]+)</em>\((.)\)<em>([\d:]*)</em>', src)
+    d['time'] = m.group(3) if m else ''
+    sc = re.search(r'<div class="score">\s*<strong>(\d+)</strong>\s*<ul class="reset">(.*?)</ul>\s*<strong>(\d+)</strong>', src, re.S)
+    d['sets'] = re.findall(r'<li>(\d+-\d+)</li>', sc.group(2)) if sc else []
+    hl = re.search(r'<a href="(https://www\.youtube\.com/[^"]+)"[^>]*>Highlights</a>', src)
+    d['highlight'] = hl.group(1) if hl else ''
+    tt = re.search(r'<table class="team">(.*?)</table>', src, re.S)
+    d['team'] = []
+    if tt:
+        for tr in re.findall(r'<tr>\s*<td>(.*?)</td>\s*<th>(.*?)</th>\s*<td>(.*?)</td>\s*</tr>', tt.group(1), re.S):
+            d['team'].append([text_of(tr[1]), text_of(tr[0]), text_of(tr[2])])
+    d['players'] = []
+    for dt, dd in re.findall(r'<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', src.split('<dl class="player', 1)[-1], re.S):
+        tables = re.findall(r'<table>.*?</table>', dd, re.S)
+        if len(tables) < 4:
+            continue
+        team = text_of(dt)
+        ps = {}
+
+        def each(t):
+            for r in rows(t):
+                sets = [v for isset, v in r if isset]
+                vals = [v for isset, v in r if not isset]
+                if len(vals) < 2:
+                    continue
+                key = vals[0] + ' ' + vals[1]
+                p = ps.setdefault(key, {'no': vals[0], 'name': vals[1], 'sets': sum(1 for s in sets if s)})
+                yield p, vals[2:]
+        for p, v in each(tables[0]):
+            p['att'], p['att_ok'], p['att_err'] = num(v[0]), num(v[1]), num(v[2])
+        for p, v in each(tables[1]):
+            p['blk'] = num(v[0])
+        for p, v in each(tables[2]):
+            p['srv'], p['ace'], p['srv_err'] = num(v[0]), num(v[1]), num(v[2])
+        for p, v in each(tables[3]):
+            p['rcv'], p['rcv_ex'], p['rcv_gd'], p['rcv_err'] = num(v[0]), num(v[1]), num(v[2]), num(v[3])
+        d['players'].append({'team': team, 'list': list(ps.values())})
+    return d
+
+
+# ---------- page ----------
+def head(title, desc, rel, og, ld, prefix='../'):
+    url = SITE + rel
+    js = json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return '''<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-6685902407461823">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%(t)s</title>
+<meta name="description" content="%(d)s">
+<link rel="canonical" href="%(u)s">
+<meta property="og:type" content="website"><meta property="og:title" content="%(t)s">
+<meta property="og:description" content="%(d)s"><meta property="og:url" content="%(u)s">
+<meta property="og:site_name" content="%(s)s"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="%(site)s%(og)s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="%(p)sstyle.css">
+<!--ld--><script type="application/ld+json">%(ld)s</script><!--/ld-->
+<script src="/site.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="%(p)sindex.html">SV<span>DATA</span></a><nav class="scroll" aria-label="メニュー"><a href="%(p)sindex.html">ホーム</a><a href="%(p)smen.html">男子</a><a href="%(p)swomen.html">女子</a><a href="%(p)smen-stats.html">男子スタッツ</a><a href="%(p)swomen-stats.html">女子スタッツ</a><a href="%(p)splayers.html">選手名鑑</a><a href="%(p)spredict.html">勝敗予想</a></nav></div></header>
+<main>
+''' % {'t': esc(title), 'd': esc(desc), 'u': url, 's': SITE_NAME, 'site': SITE, 'og': og, 'p': prefix, 'ld': js}
+
+
+def foot(prefix='../'):
+    today = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)
+    return '''
+<aside class="ad" aria-label="広告"></aside>
+</main>
+<footer><div class="wrap">
+<p class="logo">SV<span>DATA</span></p>
+<p>非公式のファンサイトです。SV.LEAGUE・各クラブとは関係ありません。データは%d月%d日時点の公開記録をもとに集計しています。最新・正式な記録は<a href="https://www.svleague.jp/" rel="noopener">SV.LEAGUE公式サイト</a>で確認してください。</p>
+<p><a href="%sabout.html">このサイトについて</a> ・ <a href="%sprivacy.html">プライバシーポリシー</a> ・ <a href="%scontact.html">お問い合わせ</a></p>
+</div></footer>
+</body>
+</html>
+''' % (today.month, today.day, prefix, prefix, prefix)
+
+
+def crumbs_ld(items):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(items)]}
+
+
+def jdate(x):
+    d = datetime.date(x['y'], x['m'], x['d'])
+    return d, '%d年%d月%d日(%s)' % (d.year, d.month, d.day, WD[d.weekday()])
+
+
+def game_page(g, x, det, T, P):
+    short, full, _ = T
+    hc, ac = short[x['home']], short[x['away']]
+    H, A = full.get(hc, x['home']), full.get(ac, x['away'])
+    hs, as_ = int(x['hs']), int(x['as_'])
+    d, jd = jdate(x)
+    win = H if hs > as_ else A
+    rel = 'games/%s.html' % x['id']
+    title = '%s %d-%d %s 試合結果(%d/%d) | SVリーグ%s | %s' % (x['home'], hs, as_, x['away'], d.month, d.day, GJ[g], SITE_NAME)
+    tops = []
+    for side in det['players']:
+        if side['list']:
+            b = max(side['list'], key=lambda p: p.get('att_ok', 0) + p.get('blk', 0) + p.get('ace', 0))
+            tops.append('%s%d点' % (b['name'].replace(' ', ''), b.get('att_ok', 0) + b.get('blk', 0) + b.get('ace', 0)))
+    desc = 'SVリーグ%s 2026-27 %s %s。%s %d-%d %s、%sの勝利。セットスコア %s。%s' % (
+        GJ[g], jd, x['label'], H, hs, as_, A, win, ' / '.join(det['sets']),
+        ('チーム最多得点は' + '、'.join(tops) + '。') if tops else '')
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'SportsEvent', 'name': '%s vs %s' % (H, A), 'sport': 'バレーボール',
+         'startDate': d.isoformat() + ('T%s:00+09:00' % det['time'] if det.get('time') else ''),
+         'eventStatus': 'https://schema.org/EventScheduled',
+         'location': {'@type': 'Place', 'name': x['venue']},
+         'homeTeam': {'@type': 'SportsTeam', 'name': H, 'url': SITE + 'teams/%s.html' % hc},
+         'awayTeam': {'@type': 'SportsTeam', 'name': A, 'url': SITE + 'teams/%s.html' % ac},
+         'url': SITE + rel},
+        crumbs_ld([('ホーム', 'index.html'), (GJ[g], g + '.html'), ('試合結果一覧', g + '-results.html'), ('%s vs %s' % (x['home'], x['away']), rel)])]}
+    out = head(title, desc, rel, OG[g], ld)
+    out += '<section class="band"><div class="wrap"><p class="crumb"><a href="../%s.html">%s</a> / <a href="../%s-results.html">試合結果一覧</a></p>\n' % (g, GJ[g], g)
+    out += '<h1>%s %d-%d %s</h1><p>%s ・ %s%s ・ %s</p>\n' % (
+        esc(x['home']), hs, as_, esc(x['away']), jd, (det['time'] + ' ・ ') if det.get('time') else '', esc(x['label']), esc(x['venue']))
+    out += '<div class="stat-row">' + ''.join('<div><small>第%dセット</small><b>%s</b></div>' % (i + 1, s) for i, s in enumerate(det['sets'])) + '</div></div></section>\n'
+    # team stats
+    out += '<section><div class="wrap"><h2>チーム記録</h2><p class="lead"><a href="../teams/%s.html">%s</a>の勝利。得点の内訳。</p>' % (hc if hs > as_ else ac, esc(win))
+    out += '<div class="scroll"><table class="tbl"><tr><th>項目</th><th class="n">%s</th><th class="n">%s</th></tr>' % (esc(x['home']), esc(x['away']))
+    for k, a, b in det['team']:
+        out += '<tr><td>%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % (esc(k), esc(a), esc(b))
+    out += '</table></div>'
+    if det.get('highlight'):
+        out += '<aside class="watch"><p>この試合のハイライト動画(公式YouTube)</p><a class="btn" href="%s" rel="noopener">ハイライトを見る</a></aside>' % esc(det['highlight'])
+    out += '</div></section>\n'
+    # players
+    codes = [hc, ac]
+    for i, side in enumerate(det['players'][:2]):
+        code = codes[i] if i < 2 else ''
+        lst = [p for p in side['list'] if p.get('sets')]
+        lst.sort(key=lambda p: (-(p.get('att_ok', 0) + p.get('blk', 0) + p.get('ace', 0)), -p.get('att', 0)))
+        out += '<section><div class="wrap"><h2>%s の個人記録</h2><p class="lead">出場した選手を得点順に。得点=アタック決定+ブロック+サービスエース。</p>' % esc(side['team'])
+        out += '<div class="scroll"><table class="tbl"><tr><th>選手</th><th class="n">得点</th><th class="n">アタック</th><th class="n hide">決定率</th><th class="n">ブロック</th><th class="n">エース</th><th class="n hide">レセプション</th></tr>'
+        for p in lst:
+            pts = p.get('att_ok', 0) + p.get('blk', 0) + p.get('ace', 0)
+            pid = P.get((code, norm(p['name'])))
+            nm = esc(p['name'].replace(' ', ''))
+            nm = '<a href="../players/%s.html">%s</a>' % (pid, nm) if pid else nm
+            att = '%d/%d' % (p.get('att_ok', 0), p.get('att', 0)) if p.get('att') else '-'
+            rate = '%.1f%%' % (100.0 * p['att_ok'] / p['att']) if p.get('att') else '-'
+            rcv = '%d本' % p['rcv'] if p.get('rcv') else '-'
+            out += '<tr><td class="tm">#%s %s</td><td class="n v"><b>%d</b></td><td class="n">%s</td><td class="n hide">%s</td><td class="n">%d</td><td class="n">%d</td><td class="n hide">%s</td></tr>' % (
+                esc(p['no']), nm, pts, att, rate, p.get('blk', 0), p.get('ace', 0), rcv)
+        out += '</table></div></div></section>\n'
+    out += '<section><div class="wrap"><p class="src">出典: <a href="%s/match/detail/%s/" rel="noopener">SV.LEAGUE公式 試合詳細</a></p></div></section>' % (B, x['id'])
+    return out + foot()
+
+
+def game_li(x, T, prefix):
+    short, _, _ = T
+    hc, ac = short[x['home']], short[x['away']]
+    hw = 'w' if int(x['hs']) > int(x['as_']) else ''
+    aw = '' if hw else 'w'
+    return ('<li class="game"><span class="t %s"><a href="%steams/%s.html">%s</a></span><span class="sc"><a href="%sgames/%s.html">%s<i>-</i>%s</a></span>'
+            '<span class="t %s"><a href="%steams/%s.html">%s</a></span><small>%s</small></li>') % (
+        hw, prefix, hc, esc(x['home']), prefix, x['id'], x['hs'], x['as_'], aw, prefix, ac, esc(x['away']), esc(x['venue']))
+
+
+def results_page(g, done, T):
+    rel = '%s-results.html' % g
+    title = 'SVリーグ%s 試合結果一覧 2026-27 | %s' % (GJ[g], SITE_NAME)
+    desc = 'SVリーグ%s 2026-27シーズンの全試合結果(%d試合)。スコアから各試合のセットスコア・チーム記録・個人記録へ。' % (GJ[g], len(done))
+    ld = {'@context': 'https://schema.org', '@graph': [crumbs_ld([('ホーム', 'index.html'), (GJ[g], g + '.html'), ('試合結果一覧', rel)])]}
+    out = head(title, desc, rel, OG[g], ld, prefix='')
+    out += '<section class="band"><div class="wrap"><p class="crumb"><a href="%s.html">%s</a></p><h1>%s 試合結果一覧</h1><p>2026-27シーズン・%d試合。スコアを押すと試合の詳細へ。</p></div></section>\n' % (g, GJ[g], GJ[g], len(done))
+    out += '<section><div class="wrap">'
+    day = None
+    for x in sorted(done, key=lambda x: (-x['y'], -x['m'], -x['d'], x['id'])):
+        d, _ = jdate(x)
+        if d != day:
+            if day:
+                out += '</ul>'
+            day = d
+            out += '<h3 class="day">%d月%d日(%s)</h3><ul class="games">' % (d.month, d.day, WD[d.weekday()])
+        out += game_li(x, T, '')
+    if day:
+        out += '</ul>'
+    out += '</div></section>'
+    return out + foot(prefix='')
+
+
+# ---------- link scores on existing pages ----------
+LI = re.compile(r'(<li class="game"><span class="t[^"]*"><a href="((?:\.\./)?)teams/(\w+)\.html">[^<]*</a></span><span class="sc">)(?:<a href="[^"]*">)?(\d+<i>-</i>\d+)(?:</a>)?(</span><span class="t[^"]*"><a href="(?:\.\./)?teams/(\w+)\.html">)')
+
+
+def link_scores(by_key):
+    pages = ['men.html', 'women.html', 'index.html'] + ['teams/' + os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, 'teams', '*.html')))]
+    n = 0
+    for p in pages:
+        t = rd(p)
+        out = []
+        pos = 0
+        for day in re.finditer(r'<h3 class="day">(\d+)月(\d+)日\(.\)</h3><ul class="games">(.*?)</ul>', t, re.S):
+            mo, dd = int(day.group(1)), int(day.group(2))
+
+            def rep(m):
+                gid = by_key.get((mo, dd, m.group(3), m.group(6)))
+                if not gid:
+                    return m.group(1) + m.group(4) + m.group(5)
+                return '%s<a href="%sgames/%s.html">%s</a>%s' % (m.group(1), m.group(2), gid, m.group(4), m.group(5))
+            out.append(t[pos:day.start(3)])
+            out.append(LI.sub(rep, day.group(3)))
+            pos = day.end(3)
+        out.append(t[pos:])
+        if wr(p, ''.join(out)):
+            n += 1
+    return n
+
+
+def sitemap(rels):
+    p = 'sitemap.xml'
+    t = rd(p)
+    today = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)).date().isoformat()
+    add = ''
+    for rel in rels:
+        if '<loc>%s%s</loc>' % (SITE, rel) not in t:
+            add += '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, rel, today)
+    if add:
+        t = t.replace('</urlset>', add + '</urlset>')
+        wr(p, t)
+
+
+def main():
+    data = json.load(open(sys.argv[1], encoding='utf-8'))
+    T = team_maps()
+    P = player_index()
+    short = T[0]
+    by_key, rels, fetched, failed = {}, [], 0, 0
+    for g in ('men', 'women'):
+        done = [x for x in data[g]['games'] if x.get('hs') and x.get('as_') and x.get('id')
+                and x['home'] in short and x['away'] in short]
+        ok = []
+        for x in done:
+            cp = 'games/data/%s.json' % x['id']
+            if os.path.exists(os.path.join(ROOT, cp)):
+                det = json.loads(rd(cp))
+            else:
+                try:
+                    det = parse_detail(get('%s/match/detail/%s/' % (B, x['id'])))
+                except Exception as e:
+                    print('skip', x['id'], e)
+                    failed += 1
+                    continue
+                if not det['sets'] or len(det['players']) < 2:
+                    print('skip (no record yet)', x['id'])
+                    failed += 1
+                    continue
+                wr(cp, json.dumps(det, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
+                fetched += 1
+                time.sleep(0.5)
+            wr('games/%s.html' % x['id'], game_page(g, x, det, T, P))
+            by_key[(x['m'], x['d'], short[x['home']], short[x['away']])] = x['id']
+            rels.append('games/%s.html' % x['id'])
+            ok.append(x)
+        wr('%s-results.html' % g, results_page(g, ok, T))
+        rels.insert(0, '%s-results.html' % g)
+    for g in ('men', 'women'):  # 男子・女子ページの「最新の結果」の下に一覧へのリンク（一度だけ入れる）
+        t = rd(g + '.html')
+        k = '<p><a class="more" href="%s-stats.html">' % g
+        if 'href="%s-results.html"' % g not in t and k in t:
+            wr(g + '.html', t.replace(k, '<p><a class="more" href="%s-results.html">%sの全試合結果へ</a> <a class="more" href="%s-stats.html">' % (g, GJ[g], g), 1))
+    linked = link_scores(by_key)
+    sitemap(rels)
+    print('match: %d games, fetched %d, skipped %d, pages linked %d' % (len(by_key), fetched, failed, linked))
+
+
+if __name__ == '__main__':
+    main()
