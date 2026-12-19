@@ -17,6 +17,7 @@
 "rcv_gd": 0,
 "sets": 0,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -33,6 +34,7 @@
 "rcv_gd": 0,
 "sets": 3,
 "srv": 3,
+"srv_eff": 1,
 "srv_err": 2
 },
 {
@@ -49,6 +51,7 @@
 "rcv_gd": 0,
 "sets": 5,
 "srv": 21,
+"srv_eff": 8,
 "srv_err": 1
 },
 {
@@ -65,6 +68,7 @@
 "rcv_gd": 0,
 "sets": 5,
 "srv": 12,
+"srv_eff": 6,
 "srv_err": 2
 },
 {
@@ -81,6 +85,7 @@
 "rcv_gd": 9,
 "sets": 5,
 "srv": 29,
+"srv_eff": 11,
 "srv_err": 6
 },
 {
@@ -97,6 +102,7 @@
 "rcv_gd": 7,
 "sets": 5,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -113,6 +119,7 @@
 "rcv_gd": 0,
 "sets": 1,
 "srv": 2,
+"srv_eff": 0,
 "srv_err": 1
 },
 {
@@ -129,6 +136,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 10,
+"srv_eff": 4,
 "srv_err": 2
 },
 {
@@ -145,6 +153,7 @@
 "rcv_gd": 2,
 "sets": 5,
 "srv": 10,
+"srv_eff": 3,
 "srv_err": 4
 },
 {
@@ -161,6 +170,7 @@
 "rcv_gd": 0,
 "sets": 5,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -177,6 +187,7 @@
 "rcv_gd": 0,
 "sets": 1,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -193,6 +204,7 @@
 "rcv_gd": 0,
 "sets": 0,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -209,6 +221,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 16,
+"srv_eff": 5,
 "srv_err": 0
 },
 {
@@ -225,6 +238,7 @@
 "rcv_gd": 0,
 "sets": 2,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 }
 ],
@@ -246,6 +260,7 @@
 "rcv_gd": 0,
 "sets": 1,
 "srv": 1,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -262,6 +277,7 @@
 "rcv_gd": 2,
 "sets": 2,
 "srv": 4,
+"srv_eff": 3,
 "srv_err": 0
 },
 {
@@ -278,6 +294,7 @@
 "rcv_gd": 0,
 "sets": 5,
 "srv": 22,
+"srv_eff": 6,
 "srv_err": 3
 },
 {
@@ -294,6 +311,7 @@
 "rcv_gd": 1,
 "sets": 5,
 "srv": 10,
+"srv_eff": 3,
 "srv_err": 0
 },
 {
@@ -310,6 +328,7 @@
 "rcv_gd": 1,
 "sets": 5,
 "srv": 14,
+"srv_eff": 3,
 "srv_err": 5
 },
 {
@@ -326,6 +345,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 7,
+"srv_eff": 3,
 "srv_err": 0
 },
 {
@@ -342,6 +362,7 @@
 "rcv_gd": 0,
 "sets": 2,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -358,6 +379,7 @@
 "rcv_gd": 1,
 "sets": 5,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -374,6 +396,7 @@
 "rcv_gd": 6,
 "sets": 5,
 "srv": 18,
+"srv_eff": 8,
 "srv_err": 3
 },
 {
@@ -390,6 +413,7 @@
 "rcv_gd": 0,
 "sets": 0,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -406,6 +430,7 @@
 "rcv_gd": 0,
 "sets": 3,
 "srv": 3,
+"srv_eff": 2,
 "srv_err": 1
 },
 {
@@ -422,6 +447,7 @@
 "rcv_gd": 0,
 "sets": 2,
 "srv": 3,
+"srv_eff": 1,
 "srv_err": 1
 },
 {
@@ -438,12 +464,27 @@
 "rcv_gd": 5,
 "sets": 5,
 "srv": 14,
+"srv_eff": 7,
 "srv_err": 2
 }
 ],
 "team": "サントリー"
 }
 ],
+"rally": {
+"away": [
+96,
+33,
+103,
+64
+],
+"home": [
+103,
+39,
+96,
+63
+]
+},
 "sets": [
 "21-25",
 "25-18",

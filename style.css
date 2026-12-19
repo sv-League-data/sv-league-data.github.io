@@ -116,6 +116,14 @@ tr.cs td:first-child{box-shadow:inset 4px 0 0 var(--yel)}
 .sc.tm{font:700 17px/1 "Barlow Condensed",sans-serif;background:var(--bar);color:var(--bg);padding:8px 12px;border-radius:999px;letter-spacing:.03em}
 .game small{grid-column:1/-1;text-align:center;color:var(--mute);font-size:13px;border-top:1px dashed var(--line);padding-top:6px}
 .game small b{color:var(--org)}
+.game .gst{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:6px}
+.game .gst summary{cursor:pointer;text-align:center;font-size:13px;font-weight:700;color:var(--org)}
+.game .gst table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+.game .gst th{font-weight:400;color:var(--mute);text-align:center;padding:4px 6px;white-space:nowrap}
+.game .gst td{width:34%;font:700 18px/1.2 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--mute);padding:4px 6px}
+.game .gst td:first-child{text-align:start}.game .gst td:last-child{text-align:end}
+.game .gst td.hi{color:var(--org)}
+.game .gst tr+tr{border-top:1px solid var(--line)}
 
 /* bars */
 .bars{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
