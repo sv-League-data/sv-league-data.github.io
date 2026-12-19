@@ -1,0 +1,1392 @@
+{
+ "m002": {
+  "name": "ステファン・ボワイエ",
+  "en": "Stéphen Boyer",
+  "wikidata": "Q23829142"
+ },
+ "m003": {
+  "name": "ウルリック・ダール",
+  "en": "Ulrik Bo Dahl",
+  "wikidata": "Q130642562"
+ },
+ "m011": {
+  "name": "上條 レイモンド",
+  "en": "Raymond Kamijo",
+  "wikidata": "Q114830479"
+ },
+ "m015": {
+  "name": "甲斐 優斗",
+  "en": "Masato Kai",
+  "wikidata": "Q121354669"
+ },
+ "m017": {
+  "name": "西田 有志",
+  "en": "Yuji Nishida",
+  "wikidata": "Q55177894"
+ },
+ "m023": {
+  "name": "三好 佳介",
+  "en": "Keisuke Miyoshi",
+  "wikidata": "Q130642727"
+ },
+ "m028": {
+  "name": "前田 一誠",
+  "en": "Issei Maeda",
+  "wikidata": "Q24005156"
+ },
+ "m030": {
+  "name": "深津 英臣",
+  "en": "Hideomi Fukatsu",
+  "wikidata": "Q17209811"
+ },
+ "m032": {
+  "name": "古賀 太一郎",
+  "en": "Taichirō Koga",
+  "wikidata": "Q17130408"
+ },
+ "m034": {
+  "name": "山本 智大",
+  "en": "Tomohiro Yamamoto",
+  "wikidata": "Q106766522"
+ },
+ "m035": {
+  "name": "迫田 郭志",
+  "en": "Hiroshi Sakoda",
+  "wikidata": "Q105259123"
+ },
+ "m036": {
+  "name": "富田 将馬",
+  "en": "Shoma Tomita",
+  "wikidata": "Q112238347"
+ },
+ "m038": {
+  "name": "備 一真",
+  "en": "Kazuma Sonae",
+  "wikidata": "Q115165859"
+ },
+ "m040": {
+  "name": "藤中 颯志",
+  "en": "Sōshi Fujinaka",
+  "wikidata": "Q112238354"
+ },
+ "m044": {
+  "name": "井上仁",
+  "en": "Jin Inoue",
+  "wikidata": "Q115166539"
+ },
+ "m045": {
+  "name": "山岸隼",
+  "en": "Jun Yamagishi",
+  "wikidata": "Q115166260"
+ },
+ "m048": {
+  "name": "池田幸太",
+  "en": "Kota Ikeda",
+  "wikidata": "Q115164860"
+ },
+ "m049": {
+  "name": "外崎航平",
+  "en": "Kohei Tonozaki",
+  "wikidata": "Q123155189"
+ },
+ "m050": {
+  "name": "荒尾怜音",
+  "en": "Reon Arao",
+  "wikidata": "Q131901176"
+ },
+ "m056": {
+  "name": "柳北悠李",
+  "en": "Yuuri Yanakita",
+  "wikidata": "Q131901119"
+ },
+ "m057": {
+  "name": "樋口裕希",
+  "en": "Yūki Higuchi",
+  "wikidata": "Q106479805"
+ },
+ "m058": {
+  "name": "西村信",
+  "en": "Makoto Nishimura",
+  "wikidata": "Q115090684"
+ },
+ "m059": {
+  "name": "三輪大将",
+  "en": "Hiromasa Miwa",
+  "wikidata": "Q115165220"
+ },
+ "m062": {
+  "name": "新井雄大",
+  "en": "Yudai Arai",
+  "wikidata": "Q115067606"
+ },
+ "m065": {
+  "name": "坂下純也",
+  "en": "Junya Sakashita",
+  "wikidata": "Q115067272"
+ },
+ "m066": {
+  "name": "西本圭吾",
+  "en": "Keigo Nishimoto",
+  "wikidata": "Q114862079"
+ },
+ "m067": {
+  "name": "西知恕",
+  "en": "Chihiro Nishi",
+  "wikidata": "Q115112714"
+ },
+ "m068": {
+  "name": "金子聖輝",
+  "en": "Masaki Kaneko",
+  "wikidata": "Q98734457"
+ },
+ "m069": {
+  "name": "山本将平",
+  "en": "Shōhei Yamamoto",
+  "wikidata": "Q43423854"
+ },
+ "m070": {
+  "name": "阿部大樹",
+  "en": "Daiki Abe",
+  "wikidata": "Q115112731"
+ },
+ "m071": {
+  "name": "永露元稀",
+  "en": "Motoki Eiro",
+  "wikidata": "Q111463464"
+ },
+ "m075": {
+  "name": "安井恒介",
+  "en": "Kosuke Yasui",
+  "wikidata": "Q123056752"
+ },
+ "m077": {
+  "name": "森愛樹",
+  "en": "Aiki Mori",
+  "wikidata": "Q121084551"
+ },
+ "m078": {
+  "name": "高梨健太",
+  "en": "Kenta Takanashi",
+  "wikidata": "Q107208040"
+ },
+ "m079": {
+  "name": "秋間直人",
+  "en": "Naoto Akima",
+  "wikidata": "Q117673831"
+ },
+ "m080": {
+  "name": "大宅真樹",
+  "en": "Masaki Oya",
+  "wikidata": "Q106479158"
+ },
+ "m081": {
+  "name": "渡邉晃瑠",
+  "en": "Cole Watanabe",
+  "wikidata": "Q123056786"
+ },
+ "m083": {
+  "name": "江藤巧",
+  "en": "Takumi Eto",
+  "wikidata": "Q131901162"
+ },
+ "m084": {
+  "name": "上村琉乃介",
+  "en": "Ryunosuke Kamimura",
+  "wikidata": "Q124173307"
+ },
+ "m087": {
+  "name": "竹元裕太郎",
+  "en": "Yutaro Takemoto",
+  "wikidata": "Q115118140"
+ },
+ "m091": {
+  "name": "小野寺太志",
+  "en": "Taishi Onodera",
+  "wikidata": "Q43423863"
+ },
+ "m092": {
+  "name": "佐藤謙次",
+  "en": "Kenji Sato",
+  "wikidata": "Q108776567"
+ },
+ "m094": {
+  "name": "下川諒",
+  "en": "Ryo Shimokawa",
+  "wikidata": "Q115165668"
+ },
+ "m097": {
+  "name": "関田誠大",
+  "en": "Masahiro Sekita",
+  "wikidata": "Q24865917"
+ },
+ "m100": {
+  "name": "鬼木錬",
+  "en": "Ren Oniki",
+  "wikidata": "Q123053764"
+ },
+ "m101": {
+  "name": "喜入祥充",
+  "en": "Yoshimitsu Kiire",
+  "wikidata": "Q112239034"
+ },
+ "m102": {
+  "name": "甲斐孝太郎",
+  "en": "Kotaro Kai",
+  "wikidata": "Q124497688"
+ },
+ "m104": {
+  "name": "髙橋塁",
+  "en": "Rui Takahashi",
+  "wikidata": "Q113699276"
+ },
+ "m105": {
+  "name": "鍬田憲伸",
+  "en": "Kenshin Kuwada",
+  "wikidata": "Q112239332"
+ },
+ "m106": {
+  "name": "柏田樹",
+  "en": "Tatsuki Kashiwada",
+  "wikidata": "Q114825841"
+ },
+ "m109": {
+  "name": "アントワーヌ・ブリザール",
+  "en": "Antoine Brizard",
+  "wikidata": "Q29246384"
+ },
+ "m110": {
+  "name": "仲本賢優",
+  "en": "Kenyū Nakamoto",
+  "wikidata": "Q97961907"
+ },
+ "m111": {
+  "name": "山内晶大",
+  "en": "Akihiro Yamaguchi",
+  "wikidata": "Q22084878"
+ },
+ "m112": {
+  "name": "伊賀亮平",
+  "en": "Ryohei Iga",
+  "wikidata": "Q97658125"
+ },
+ "m113": {
+  "name": "西山大翔",
+  "en": "Hiroto Nishiyama",
+  "wikidata": "Q114804134"
+ },
+ "m114": {
+  "name": "西川馨太郎",
+  "en": "Keitaro Nishikawa",
+  "wikidata": "Q117472866"
+ },
+ "m115": {
+  "name": "ブライアン・バグナス",
+  "en": "Bryan Bagunas",
+  "wikidata": "Q83197015"
+ },
+ "m116": {
+  "name": "山田脩造",
+  "en": "Shūzō Yamada",
+  "wikidata": "Q43423838"
+ },
+ "m121": {
+  "name": "傳田亮太",
+  "en": "Ryōta Denda",
+  "wikidata": "Q24866597"
+ },
+ "m122": {
+  "name": "水町泰杜",
+  "en": "Taito Mizumachi",
+  "wikidata": "Q124330884"
+ },
+ "m123": {
+  "name": "宮浦健人",
+  "en": "Kento Miyaura",
+  "wikidata": "Q106811842"
+ },
+ "m126": {
+  "name": "山崎彰都",
+  "en": "Akito Yamazaki",
+  "wikidata": "Q111487372"
+ },
+ "m128": {
+  "name": "藤中優斗",
+  "en": "Yūto Fujinaka",
+  "wikidata": "Q105704406"
+ },
+ "m131": {
+  "name": "川口柊人",
+  "en": "Shuto Kawaguchi",
+  "wikidata": "Q123238442"
+ },
+ "m132": {
+  "name": "河東祐大",
+  "en": "Yūdai Kawahigashi",
+  "wikidata": "Q106479911"
+ },
+ "m134": {
+  "name": "藤中謙也",
+  "en": "Kenya Fujinaka",
+  "wikidata": "Q79017537"
+ },
+ "m135": {
+  "name": "藤原直也",
+  "en": "Naoya Fujiwara",
+  "wikidata": "Q124173344"
+ },
+ "m137": {
+  "name": "高橋和幸",
+  "en": "Kazuyuki Takahashi",
+  "wikidata": "Q112238350"
+ },
+ "m138": {
+  "name": "岩本大吾",
+  "en": "Daigo Iwamoto",
+  "wikidata": "Q123540889"
+ },
+ "m139": {
+  "name": "トリー・デファルコ",
+  "en": "Torey Defalco",
+  "wikidata": "Q22003947"
+ },
+ "m140": {
+  "name": "高橋慶帆",
+  "en": "Keihan Takahashi",
+  "wikidata": "Q122762337"
+ },
+ "m141": {
+  "name": "難波尭弘",
+  "en": "Takahiro Namba",
+  "wikidata": "Q113872440"
+ },
+ "m145": {
+  "name": "楠本岳",
+  "en": "Gaku Kusumoto",
+  "wikidata": "Q132635776"
+ },
+ "m149": {
+  "name": "重藤トビアス赳",
+  "en": "Tobias Takeshi Shigeto",
+  "wikidata": "Q117702431"
+ },
+ "m150": {
+  "name": "山田大貴",
+  "en": "Daiki Yamada",
+  "wikidata": "Q124386703"
+ },
+ "m151": {
+  "name": "テイラー・エイブリル",
+  "en": "Taylor Averill",
+  "wikidata": "Q21651732"
+ },
+ "m153": {
+  "name": "李博",
+  "en": "Haku Ri",
+  "wikidata": "Q38276566"
+ },
+ "m155": {
+  "name": "牧大晃",
+  "en": "Hiroaki Maki",
+  "wikidata": "Q112238343"
+ },
+ "m156": {
+  "name": "武田大周",
+  "en": "Taishu Takeda",
+  "wikidata": "Q124156955"
+ },
+ "m157": {
+  "name": "小野寺瑛輝",
+  "en": "Eiki Onodera",
+  "wikidata": "Q124736986"
+ },
+ "m158": {
+  "name": "松本慶彦",
+  "en": "Yoshihiko Matsumoto",
+  "wikidata": "Q11531092"
+ },
+ "m161": {
+  "name": "赤星伸城",
+  "en": "Shinjo Akahoshi",
+  "wikidata": "Q115122912"
+ },
+ "m162": {
+  "name": "藤原奨太",
+  "en": "Shota Fujiwara",
+  "wikidata": "Q115150108"
+ },
+ "m163": {
+  "name": "安原大",
+  "en": "Dai Yasuhara",
+  "wikidata": "Q131901146"
+ },
+ "m164": {
+  "name": "工藤有史",
+  "en": "Yuji Kudo",
+  "wikidata": "Q117726963"
+ },
+ "m168": {
+  "name": "伊藤洸貴",
+  "en": "Hiroki Ito",
+  "wikidata": "Q112238352"
+ },
+ "m169": {
+  "name": "佐藤隆哉",
+  "en": "Ryuya Sato",
+  "wikidata": "Q124605306"
+ },
+ "m173": {
+  "name": "安部翔大",
+  "en": "Shodai Abe",
+  "wikidata": "Q115133046"
+ },
+ "m174": {
+  "name": "伊藤吏玖",
+  "en": "Riku Ito",
+  "wikidata": "Q124262142"
+ },
+ "m175": {
+  "name": "深津旭弘",
+  "en": "Akihiro Fukatsu",
+  "wikidata": "Q11560143"
+ },
+ "m176": {
+  "name": "バルトシュ・クレク",
+  "en": "Bartosz Kurek",
+  "wikidata": "Q809573"
+ },
+ "m177": {
+  "name": "柳田将洋",
+  "en": "Masahiro Yanagida",
+  "wikidata": "Q20995556"
+ },
+ "m178": {
+  "name": "後藤陸翔",
+  "en": "Rikuto Goto",
+  "wikidata": "Q124047814"
+ },
+ "m179": {
+  "name": "村山豪",
+  "en": "Go Murayama",
+  "wikidata": "Q112238351"
+ },
+ "m180": {
+  "name": "大竹壱青",
+  "en": "Issei Ōtake",
+  "wikidata": "Q43153602"
+ },
+ "m185": {
+  "name": "川野琢磨",
+  "en": "Takuma Kawano",
+  "wikidata": "Q135284585"
+ },
+ "m191": {
+  "name": "長友優磨",
+  "en": "Yuma Nagatomo",
+  "wikidata": "Q108110502"
+ },
+ "m193": {
+  "name": "笠利真吾",
+  "en": "Shingo Kasari",
+  "wikidata": "Q115040009"
+ },
+ "m194": {
+  "name": "峯村雄大",
+  "en": "Yudai Minemura",
+  "wikidata": "Q114836048"
+ },
+ "m196": {
+  "name": "小森郁己",
+  "en": "Ikumi Komori",
+  "wikidata": "Q115033485"
+ },
+ "m197": {
+  "name": "山田大悟",
+  "en": "Daigo Yamada",
+  "wikidata": "Q113872443"
+ },
+ "m207": {
+  "name": "山田滉太",
+  "en": "Kota Yamada",
+  "wikidata": "Q115129356"
+ },
+ "m208": {
+  "name": "池田颯太",
+  "en": "Sota Ikeda",
+  "wikidata": "Q115164884"
+ },
+ "m209": {
+  "name": "重留日向",
+  "en": "Hyuga Shigetome",
+  "wikidata": "Q115122895"
+ },
+ "m212": {
+  "name": "本澤凌斗",
+  "en": "Ryoto Honzawa",
+  "wikidata": "Q123156006"
+ },
+ "m213": {
+  "name": "早坂心之介",
+  "en": "Shinnosuke Hayasaka",
+  "wikidata": "Q130642720"
+ },
+ "m214": {
+  "name": "都築仁",
+  "en": "Jin Tsuzuki",
+  "wikidata": "Q112238898"
+ },
+ "w002": {
+  "name": "カミーラ・ミンガルディ",
+  "en": "Camilla Mingardi",
+  "wikidata": "Q23939218"
+ },
+ "w003": {
+  "name": "マルタ・ラヴィンスカ",
+  "en": "Marta Levinska",
+  "wikidata": "Q130241801"
+ },
+ "w006": {
+  "name": "若泉 佳穂",
+  "en": "Kaho Wakaizumi",
+  "wikidata": "Q133502350"
+ },
+ "w007": {
+  "name": "ジョバンナ・デイ",
+  "en": "Giovanna Milana",
+  "wikidata": "Q125171642"
+ },
+ "w008": {
+  "name": "ジョセフィーン・オボッサ",
+  "en": "Josephine Obossa",
+  "wikidata": "Q85863363"
+ },
+ "w009": {
+  "name": "廣田 あい",
+  "en": "Ai Hirota",
+  "wikidata": "Q117729287"
+ },
+ "w010": {
+  "name": "リンジー・ラディンズ",
+  "en": "Lindsey Ruddins",
+  "wikidata": "Q96090730"
+ },
+ "w013": {
+  "name": "タットダオ・ヌクジャン",
+  "en": "Thatdao Nuekjang",
+  "wikidata": "Q14933232"
+ },
+ "w015": {
+  "name": "ヨバナ・ステバノビッチ",
+  "en": "Jovana Stevanović",
+  "wikidata": "Q11728662"
+ },
+ "w017": {
+  "name": "荒木 彩花",
+  "en": "Ayaka Araki",
+  "wikidata": "Q108110360"
+ },
+ "w019": {
+  "name": "渡邊 彩",
+  "en": "Aya Watanabe",
+  "wikidata": "Q11562701"
+ },
+ "w020": {
+  "name": "ボジャナ・ブティガン",
+  "en": "Božana Butigan",
+  "wikidata": "Q60835166"
+ },
+ "w021": {
+  "name": "山口 真季",
+  "en": "Maki Yamaguchi",
+  "wikidata": "Q115231232"
+ },
+ "w022": {
+  "name": "ブリオンヌ・バトラー",
+  "en": "Brionne Butler",
+  "wikidata": "Q112219895"
+ },
+ "w024": {
+  "name": "横田 真未",
+  "en": "Mami Yokota",
+  "wikidata": "Q105704271"
+ },
+ "w025": {
+  "name": "アナスタシア・リャシュコ",
+  "en": "Anastasia Lyashko",
+  "wikidata": "Q120268919"
+ },
+ "w026": {
+  "name": "ダニエル・カッティーノ",
+  "en": "Danielle Cuttino",
+  "wikidata": "Q59215854"
+ },
+ "w027": {
+  "name": "古市 梨乃",
+  "en": "Rino Furuichi",
+  "wikidata": "Q115228030"
+ },
+ "w028": {
+  "name": "ラウラ・クンズラー",
+  "en": "Laura Künzler",
+  "wikidata": "Q42294825"
+ },
+ "w029": {
+  "name": "大﨑 琴未",
+  "en": "Kotomi Ōsaki",
+  "wikidata": "Q108109787"
+ },
+ "w030": {
+  "name": "龔 翔宇",
+  "en": "Gong Xiangyu",
+  "wikidata": "Q26444255"
+ },
+ "w031": {
+  "name": "鴫原 ひなた",
+  "en": "Hinata Shigihara",
+  "wikidata": "Q108110570"
+ },
+ "w032": {
+  "name": "ヴェロニカ・シュラゴウスカ",
+  "en": "Weronika Szlagowska",
+  "wikidata": "Q106223484"
+ },
+ "w033": {
+  "name": "中村 悠",
+  "en": "Haruka Nakamura",
+  "wikidata": "Q133249330"
+ },
+ "w034": {
+  "name": "德本 歩未香",
+  "en": "Amika Tokumoto",
+  "wikidata": "Q117769548"
+ },
+ "w035": {
+  "name": "西村 弥菜美",
+  "en": "Minami Nishimura",
+  "wikidata": "Q97901120"
+ },
+ "w036": {
+  "name": "野中 瑠衣",
+  "en": "Rui Nonaka",
+  "wikidata": "Q108110459"
+ },
+ "w037": {
+  "name": "西崎 愛菜",
+  "en": "Mana Nishizaki",
+  "wikidata": "Q108777231"
+ },
+ "w038": {
+  "name": "舩田 璃々香",
+  "en": "Ririka Funada",
+  "wikidata": "Q124498270"
+ },
+ "w039": {
+  "name": "目黒 優佳",
+  "en": "Yuka Meguro",
+  "wikidata": "Q48764579"
+ },
+ "w040": {
+  "name": "川畑 遥奈",
+  "en": "Haruna Kawabata",
+  "wikidata": "Q117745089"
+ },
+ "w041": {
+  "name": "田中 瑞稀",
+  "en": "Mizuki Tanaka",
+  "wikidata": "Q16860951"
+ },
+ "w044": {
+  "name": "志摩美古都",
+  "en": "Mikoto Shima",
+  "wikidata": "Q108109958"
+ },
+ "w045": {
+  "name": "工藤真帆",
+  "en": "Maho Kudo",
+  "wikidata": "Q123337232"
+ },
+ "w046": {
+  "name": "仁井田桃子",
+  "en": "Momoko Niida",
+  "wikidata": "Q108109558"
+ },
+ "w047": {
+  "name": "大友萌加",
+  "en": "Moka Otomo",
+  "wikidata": "Q133249348"
+ },
+ "w048": {
+  "name": "中野康羽",
+  "en": "Yasuha Nakano",
+  "wikidata": "Q133249399"
+ },
+ "w049": {
+  "name": "髙相みな実",
+  "en": "Minami Takaso",
+  "wikidata": "Q98734312"
+ },
+ "w050": {
+  "name": "山下遥香",
+  "en": "Haruka Yamashita",
+  "wikidata": "Q97901049"
+ },
+ "w051": {
+  "name": "オリビア・ロジャンスキ",
+  "en": "Olivia Różański",
+  "wikidata": "Q55389799"
+ },
+ "w053": {
+  "name": "堤亜里菜",
+  "en": "Arina Tsutsumi",
+  "wikidata": "Q117790099"
+ },
+ "w055": {
+  "name": "ジャン・ティ・タン・トゥイー",
+  "en": "Trần Thị Thanh Thuý",
+  "wikidata": "Q18415897"
+ },
+ "w056": {
+  "name": "新井三寿希",
+  "en": "Mizuki Arai",
+  "wikidata": "Q133249333"
+ },
+ "w060": {
+  "name": "門田湖都",
+  "en": "Koto Monta",
+  "wikidata": "Q133249319"
+ },
+ "w062": {
+  "name": "北窓絢音",
+  "en": "Ayane Kitamado",
+  "wikidata": "Q120292308"
+ },
+ "w063": {
+  "name": "中島咲愛",
+  "en": "Sae Nakajima",
+  "wikidata": "Q115206868"
+ },
+ "w064": {
+  "name": "深澤めぐみ",
+  "en": "Megumi Fukazawa",
+  "wikidata": "Q115206896"
+ },
+ "w065": {
+  "name": "平山詩嫣",
+  "en": "Shion Hirayama",
+  "wikidata": "Q108109934"
+ },
+ "w066": {
+  "name": "万代真奈美",
+  "en": "Manami Mandai",
+  "wikidata": "Q115498389"
+ },
+ "w067": {
+  "name": "籾井あき",
+  "en": "Aki Momii",
+  "wikidata": "Q105704380"
+ },
+ "w068": {
+  "name": "栄絵里香",
+  "en": "Erika Sakae",
+  "wikidata": "Q11535737"
+ },
+ "w069": {
+  "name": "ハッタヤ・バムルンスック",
+  "en": "Hattaya Bamrungsuk",
+  "wikidata": "Q9286740"
+ },
+ "w070": {
+  "name": "吉武美佳",
+  "en": "Mika Yoshitake",
+  "wikidata": "Q115206936"
+ },
+ "w074": {
+  "name": "井上未唯奈",
+  "en": "Miina Inoue",
+  "wikidata": "Q133249311"
+ },
+ "w075": {
+  "name": "高橋葵",
+  "en": "Aoi Takahashi",
+  "wikidata": "Q131901188"
+ },
+ "w077": {
+  "name": "濱田真友",
+  "en": "Mayu Hamada",
+  "wikidata": "Q115253833"
+ },
+ "w078": {
+  "name": "佐伯亜魅加",
+  "en": "Amika Saiki",
+  "wikidata": "Q115253703"
+ },
+ "w079": {
+  "name": "小松原凜香",
+  "en": "Rinka Komatsubara",
+  "wikidata": "Q123986095"
+ },
+ "w082": {
+  "name": "宮川絢花",
+  "en": "Ayaha Miyagawa",
+  "wikidata": "Q133470832"
+ },
+ "w083": {
+  "name": "髙柳有里",
+  "en": "Yuri Takayanagi",
+  "wikidata": "Q108110563"
+ },
+ "w084": {
+  "name": "甲斐理香菜",
+  "en": "Rikana Kai",
+  "wikidata": "Q115253884"
+ },
+ "w085": {
+  "name": "城戸陽菜",
+  "en": "Hina Kido",
+  "wikidata": "Q117788810"
+ },
+ "w086": {
+  "name": "妹尾紗香",
+  "en": "Sayaka Seo",
+  "wikidata": "Q115499518"
+ },
+ "w087": {
+  "name": "川端梨沙",
+  "en": "Risa Kawabata",
+  "wikidata": "Q133249385"
+ },
+ "w089": {
+  "name": "新名優花",
+  "en": "Yūka Niina",
+  "wikidata": "Q132432384"
+ },
+ "w093": {
+  "name": "岡野亜依",
+  "en": "Ai Okano",
+  "wikidata": "Q123992037"
+ },
+ "w094": {
+  "name": "長瀨そら",
+  "en": "Sora Nagase",
+  "wikidata": "Q98734337"
+ },
+ "w095": {
+  "name": "和田実久",
+  "en": "Miku Wada",
+  "wikidata": "Q133249388"
+ },
+ "w096": {
+  "name": "永井知佳",
+  "en": "Tomoka Nagai",
+  "wikidata": "Q132432385"
+ },
+ "w097": {
+  "name": "松本舞佳",
+  "en": "Maika Matsumoto",
+  "wikidata": "Q123992047"
+ },
+ "w098": {
+  "name": "中本柚朱",
+  "en": "Yuzu Nakamoto",
+  "wikidata": "Q108109506"
+ },
+ "w099": {
+  "name": "櫻井美樹",
+  "en": "Miki Sakurai",
+  "wikidata": "Q106994757"
+ },
+ "w100": {
+  "name": "田中咲希",
+  "en": "Saki Tanaka",
+  "wikidata": "Q98083032"
+ },
+ "w101": {
+  "name": "佐々木千紘",
+  "en": "Chihiro Sasaki",
+  "wikidata": "Q95163150"
+ },
+ "w102": {
+  "name": "伊藤麻緒",
+  "en": "Mao Ito",
+  "wikidata": "Q117790734"
+ },
+ "w103": {
+  "name": "井上芙香",
+  "en": "Fuka Inoue",
+  "wikidata": "Q117744755"
+ },
+ "w105": {
+  "name": "河俣心海",
+  "en": "Kokomi Kawamata",
+  "wikidata": "Q133470503"
+ },
+ "w106": {
+  "name": "麻野七奈未",
+  "en": "Nanami Asano",
+  "wikidata": "Q115207585"
+ },
+ "w107": {
+  "name": "福留慧美",
+  "en": "Satomi Fukudome",
+  "wikidata": "Q108110304"
+ },
+ "w109": {
+  "name": "山本侑奈",
+  "en": "Yuna Yamamoto",
+  "wikidata": "Q136562785"
+ },
+ "w113": {
+  "name": "青柳京古",
+  "en": "Kyoko Aoyagi",
+  "wikidata": "Q20038403"
+ },
+ "w114": {
+  "name": "林琴奈",
+  "en": "Kotona Hayashi",
+  "wikidata": "Q52083743"
+ },
+ "w116": {
+  "name": "塩出仁美",
+  "en": "Hitomi Shiode",
+  "wikidata": "Q115202708"
+ },
+ "w117": {
+  "name": "成瀬ももか",
+  "en": "Momoka Naruse",
+  "wikidata": "Q117741717"
+ },
+ "w118": {
+  "name": "東美奈",
+  "en": "Mina Higashi",
+  "wikidata": "Q115202720"
+ },
+ "w119": {
+  "name": "大山遼",
+  "en": "Haruka Oyama",
+  "wikidata": "Q130642701"
+ },
+ "w121": {
+  "name": "赤星七星",
+  "en": "Nanase Akahoshi",
+  "wikidata": "Q123225034"
+ },
+ "w124": {
+  "name": "福村心優美",
+  "en": "Koyumi Fukumura",
+  "wikidata": "Q133842495"
+ },
+ "w126": {
+  "name": "松岡芽生",
+  "en": "Mei Matsuoka",
+  "wikidata": "Q124268631"
+ },
+ "w127": {
+  "name": "樫村まどか",
+  "en": "Madoka Kashimura",
+  "wikidata": "Q109596239"
+ },
+ "w128": {
+  "name": "中島未来",
+  "en": "Miku Nakashima",
+  "wikidata": "Q27917939"
+ },
+ "w129": {
+  "name": "花岡千聡",
+  "en": "Chisato Hanaoka",
+  "wikidata": "Q133249403"
+ },
+ "w130": {
+  "name": "深澤つぐみ",
+  "en": "Tsugumi Fukazawa",
+  "wikidata": "Q113566625"
+ },
+ "w131": {
+  "name": "小川愛里奈",
+  "en": "Erina Ogawa",
+  "wikidata": "Q43425243"
+ },
+ "w132": {
+  "name": "川副華笑",
+  "en": "Kaede Kawazoe",
+  "wikidata": "Q124478242"
+ },
+ "w133": {
+  "name": "渡邉かや",
+  "en": "Kaya Watanabe",
+  "wikidata": "Q106994809"
+ },
+ "w135": {
+  "name": "本田凜",
+  "en": "Rin Honda",
+  "wikidata": "Q135089591"
+ },
+ "w137": {
+  "name": "林田愛佳",
+  "en": "Aika Hayashida",
+  "wikidata": "Q115243309"
+ },
+ "w138": {
+  "name": "結束美南",
+  "en": "Minami Kessoku",
+  "wikidata": "Q133249405"
+ },
+ "w139": {
+  "name": "塩崎葵葉",
+  "en": "Aoba Shiozaki",
+  "wikidata": "Q133249381"
+ },
+ "w140": {
+  "name": "髙佐風梨",
+  "en": "Furi Kousa",
+  "wikidata": "Q123151736"
+ },
+ "w141": {
+  "name": "笠井季璃",
+  "en": "Riri Kasai",
+  "wikidata": "Q124497915"
+ },
+ "w142": {
+  "name": "横田紗椰香",
+  "en": "Sayaka Yokota",
+  "wikidata": "Q115212528"
+ },
+ "w143": {
+  "name": "舟根綾菜",
+  "en": "Ayana Funane",
+  "wikidata": "Q115243362"
+ },
+ "w144": {
+  "name": "佐藤彩乃",
+  "en": "Ayano Sato",
+  "wikidata": "Q115231303"
+ },
+ "w145": {
+  "name": "吉永有希",
+  "en": "Yūki Yoshinaga",
+  "wikidata": "Q117801988"
+ },
+ "w146": {
+  "name": "ヌットサラ・トムコム",
+  "en": "Nootsara Tomkom",
+  "wikidata": "Q4918945"
+ },
+ "w147": {
+  "name": "立石優華",
+  "en": "Yuuka Tateishi",
+  "wikidata": "Q101200406"
+ },
+ "w150": {
+  "name": "岩島由佳",
+  "en": "Yūka Iwashima",
+  "wikidata": "Q117802012"
+ },
+ "w155": {
+  "name": "倉田朱里",
+  "en": "Shuri Kurata",
+  "wikidata": "Q117769541"
+ },
+ "w156": {
+  "name": "川﨑鈴奈",
+  "en": "Reina Kawasaki",
+  "wikidata": "Q123991755"
+ },
+ "w157": {
+  "name": "大村季色",
+  "en": "Kiiro Omura",
+  "wikidata": "Q117750344"
+ },
+ "w158": {
+  "name": "細沼綾",
+  "en": "Aya Hosonuma",
+  "wikidata": "Q76283273"
+ },
+ "w159": {
+  "name": "大熊紀妙",
+  "en": "Kisa Okuma",
+  "wikidata": "Q124286645"
+ },
+ "w160": {
+  "name": "川添美優",
+  "en": "Miyu Kawazoe",
+  "wikidata": "Q124387753"
+ },
+ "w161": {
+  "name": "長友真由",
+  "en": "Mayu Nagatomo",
+  "wikidata": "Q132432464"
+ },
+ "w162": {
+  "name": "松井珠己",
+  "en": "Tamaki Matsui",
+  "wikidata": "Q106994695"
+ },
+ "w163": {
+  "name": "上村杏菜",
+  "en": "Anna Uemura",
+  "wikidata": "Q130619254"
+ },
+ "w164": {
+  "name": "西川有喜",
+  "en": "Yuki Nishikawa",
+  "wikidata": "Q97178679"
+ },
+ "w166": {
+  "name": "ジャーリー・ウィンタース",
+  "en": "Jaali Winters",
+  "wikidata": "Q115971709"
+ },
+ "w167": {
+  "name": "金田莉実",
+  "en": "Rimi Kaneda",
+  "wikidata": "Q109595794"
+ },
+ "w169": {
+  "name": "安田美南",
+  "en": "Minami Yasuda",
+  "wikidata": "Q108109811"
+ },
+ "w170": {
+  "name": "畑葵",
+  "en": "Aoi Hata",
+  "wikidata": "Q133575576"
+ },
+ "w171": {
+  "name": "田邉彩七",
+  "en": "Ayana Tanabe",
+  "wikidata": "Q124387821"
+ },
+ "w172": {
+  "name": "依田茉衣子",
+  "en": "Maiko Yoda",
+  "wikidata": "Q117769734"
+ },
+ "w174": {
+  "name": "中川美柚",
+  "en": "Miyu Nakagawa",
+  "wikidata": "Q108109503"
+ },
+ "w177": {
+  "name": "浦山絢妃",
+  "en": "Ayami Urayama",
+  "wikidata": "Q130642739"
+ },
+ "w178": {
+  "name": "稲田心蕗",
+  "en": "Kokoro Inada",
+  "wikidata": "Q133575582"
+ },
+ "w180": {
+  "name": "中山夏菜子",
+  "en": "Kanako Nakayama",
+  "wikidata": "Q115231442"
+ },
+ "w181": {
+  "name": "山田二千華",
+  "en": "Nichika Yamada",
+  "wikidata": "Q106104275"
+ },
+ "w182": {
+  "name": "大工園彩夏",
+  "en": "Sayaka Daikuzono",
+  "wikidata": "Q123241915"
+ },
+ "w184": {
+  "name": "甲萌香",
+  "en": "Moeka Kinoe",
+  "wikidata": "Q109596240"
+ },
+ "w185": {
+  "name": "野嶋華澄",
+  "en": "Kasumi Nojima",
+  "wikidata": "Q105259138"
+ },
+ "w187": {
+  "name": "中川つかさ",
+  "en": "Tsukasa Nakagawa",
+  "wikidata": "Q117317189"
+ },
+ "w188": {
+  "name": "古谷ちなみ",
+  "en": "Chinami Furuya",
+  "wikidata": "Q98758031"
+ },
+ "w189": {
+  "name": "佐々木遥子",
+  "en": "Haruko Sasaki",
+  "wikidata": "Q130619276"
+ },
+ "w202": {
+  "name": "山中宏予",
+  "en": "Hiroyo Yamanaka",
+  "wikidata": "Q112238290"
+ },
+ "w203": {
+  "name": "岩崎こよみ",
+  "en": "Koyomi Iwasaki",
+  "wikidata": "Q11395125"
+ },
+ "w204": {
+  "name": "濵松明日香",
+  "en": "Asuka Hamamatsu",
+  "wikidata": "Q60229800"
+ },
+ "w205": {
+  "name": "目黒安希",
+  "en": "Aki Meguro",
+  "wikidata": "Q108110250"
+ },
+ "w206": {
+  "name": "井上奈々朱",
+  "en": "Nanami Inoue",
+  "wikidata": "Q6962408"
+ },
+ "w207": {
+  "name": "山地梨菜",
+  "en": "Rina Yamaji",
+  "wikidata": "Q133249315"
+ },
+ "w209": {
+  "name": "金田修佳",
+  "en": "Syuka Kaneda",
+  "wikidata": "Q22124736"
+ },
+ "w210": {
+  "name": "入澤まい",
+  "en": "Mai Irisawa",
+  "wikidata": "Q48761958"
+ },
+ "w211": {
+  "name": "オクム大庭冬美ハウィ",
+  "en": "Fuyumi Hawi Okumu Oba",
+  "wikidata": "Q47581509"
+ },
+ "w213": {
+  "name": "鎌田咲希",
+  "en": "Saki Kamata",
+  "wikidata": "Q108110494"
+ },
+ "w214": {
+  "name": "権田寛奈",
+  "en": "Hirona Gonda",
+  "wikidata": "Q109603941"
+ },
+ "w216": {
+  "name": "岳野ひかる",
+  "en": "Hikaru Takeno",
+  "wikidata": "Q115202141"
+ },
+ "w219": {
+  "name": "上坂瑠子",
+  "en": "Ruriko Uesaka",
+  "wikidata": "Q100454066"
+ },
+ "w222": {
+  "name": "佐藤黎香",
+  "en": "Reika Sato",
+  "wikidata": "Q117769792"
+ },
+ "w223": {
+  "name": "生井澤美海華",
+  "en": "Mimika Namaizawa",
+  "wikidata": "Q123246900"
+ },
+ "w224": {
+  "name": "石盛めるも",
+  "en": "Merumo Ishimori",
+  "wikidata": "Q123224161"
+ },
+ "w225": {
+  "name": "岡部詩音",
+  "en": "Shion Okabe",
+  "wikidata": "Q133249373"
+ },
+ "w228": {
+  "name": "佐藤にじ",
+  "en": "Niji Sato",
+  "wikidata": "Q133288541"
+ },
+ "w229": {
+  "name": "江藤綾香",
+  "en": "Ayaka Eto",
+  "wikidata": "Q133249366"
+ },
+ "w232": {
+  "name": "忠願寺風來",
+  "en": "Kaera Chuganji",
+  "wikidata": "Q136821208"
+ },
+ "w235": {
+  "name": "ロザマリア・モンチベレル",
+  "en": "Rosamaria Montibeller",
+  "wikidata": "Q20723829"
+ },
+ "w236": {
+  "name": "山下晴奈",
+  "en": "Haruna Yamashita",
+  "wikidata": "Q123242026"
+ },
+ "w238": {
+  "name": "福本眸",
+  "en": "Hitomi Fukumoto",
+  "wikidata": "Q115231403"
+ },
+ "w239": {
+  "name": "中元南",
+  "en": "Minami Nakamoto",
+  "wikidata": "Q106994267"
+ },
+ "w240": {
+  "name": "石倉沙姫",
+  "en": "Saki Ishikura",
+  "wikidata": "Q124262239"
+ },
+ "w243": {
+  "name": "山崎のの花",
+  "en": "Nonoka Yamazaki",
+  "wikidata": "Q105704165"
+ },
+ "w245": {
+  "name": "イェーモンミャ",
+  "en": "Yee Mon Myat",
+  "wikidata": "Q136693672"
+ },
+ "w246": {
+  "name": "山上有紀",
+  "en": "Yuki Yamagami",
+  "wikidata": "Q48763222"
+ },
+ "w249": {
+  "name": "瀬戸杏華",
+  "en": "Kyoka Seto",
+  "wikidata": "Q97901086"
+ },
+ "w250": {
+  "name": "大元朱菜",
+  "en": "Shuna Ohmoto",
+  "wikidata": "Q98082759"
+ },
+ "w253": {
+  "name": "加地春花",
+  "en": "Haruka Kaji",
+  "wikidata": "Q109604061"
+ },
+ "w256": {
+  "name": "川釣奈津",
+  "en": "Natsu Kawatsuri",
+  "wikidata": "Q132432386"
+ },
+ "w257": {
+  "name": "田中麻帆",
+  "en": "Maho Tanaka",
+  "wikidata": "Q133470633"
+ },
+ "w266": {
+  "name": "有村涼美",
+  "en": "Suzumi Arimura",
+  "wikidata": "Q123401602"
+ },
+ "w268": {
+  "name": "ウィモンラット・タナパン",
+  "en": "Wimonrat Thanapan",
+  "wikidata": "Q123189552"
+ }
+}
