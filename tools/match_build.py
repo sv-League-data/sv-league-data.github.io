@@ -23,6 +23,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I でも同じフォルダの rating.py を読む
 import rating as RT  # noqa: E402
+import preview as PV  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://svdataleague.com/'
@@ -377,6 +378,41 @@ def best7_page(T, P):
             '<p class="mute">ディグ(スパイクレシーブ)など公式記録にないプレーは入りません。ポジションは選手名鑑の登録をもとにしています。</p></div></section>')
     wr(rel, out + foot(prefix=''))
     return rel
+
+
+def previews(data, T, P):
+    """これからの試合（14日以内）のプレビューページ games/<id>.html を作り、各ページの「次の試合」の時刻からリンクする"""
+    short, full, _ = T
+    today = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)).date()
+    team, ply, games = PV.season(rd, RT.rate, pos_map(), P, norm)
+    votes = {}
+    try:
+        for v in json.loads(rd('predict/games.json')).get('games', []):
+            votes[v['id']] = v.get('votes')
+    except Exception:
+        pass
+    H = {'head': head, 'foot': foot, 'esc': esc, 'crumbs_ld': crumbs_ld, 'jdate': jdate, 'GJ': GJ, 'OG': OG,
+         'SITE': SITE, 'SITE_NAME': SITE_NAME, 'WD': WD, 'name': lambda c: short_name(T, c)}
+    rels, by_key = [], {}
+    for g in ('men', 'women'):
+        st = [dict(s, code=short.get(s['team'], '')) for s in data[g]['standings']]
+        recent = {}
+        for c in set(short.values()):
+            mine = sorted([gm for gm in games if c in (gm[1], gm[2])], reverse=True)[:5]
+            recent[c] = ''.join('○' if (gm[3] > gm[4]) == (gm[1] == c) else '●' for gm in mine) or '-'
+        for x in data[g]['games']:
+            if x.get('hs') or x.get('live') or not x.get('id') or x['home'] not in short or x['away'] not in short:
+                continue
+            d, _ = jdate(x)
+            if not (today <= d <= today + datetime.timedelta(days=14)):
+                continue
+            codes = (short[x['home']], short[x['away']])
+            wr('games/%s.html' % x['id'], PV.page(x, g, codes, T, st, team, ply, games, votes.get(x['id']), recent, H))
+            rels.append('games/%s.html' % x['id'])
+            by_key[((d.month, d.day), codes[0], codes[1])] = x['id']
+    n = PV.link_upcoming(rd, wr, by_key)
+    print('preview: %d pages, linked on %d pages' % (len(rels), n))
+    return rels
 
 
 def short_name(T, code):
@@ -766,6 +802,7 @@ def main():
     team_recent(data, T, set(by_key.values()))
     team_rally(T)
     rels.insert(0, best7_page(T, P))
+    rels += previews(data, T, P)
     index_latest(data, T, set(by_key.values()))
     linked = link_scores(by_key)
     sitemap(rels)
