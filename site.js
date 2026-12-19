@@ -6,7 +6,7 @@
 (function () {
   var SITE = {
     GA_ID: 'G-CFSDFNSC7S',
-    ADSENSE_CLIENT: '',
+    ADSENSE_CLIENT: 'ca-pub-6685902407461823',
     ADSENSE_SLOT: ''
   };
 
