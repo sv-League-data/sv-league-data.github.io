@@ -14,7 +14,7 @@
     ADSENSE_CLIENT: 'ca-pub-6685902407461823',
     ADSENSE_SLOT: '',
     AD_MID: 2,
-    X_ACCOUNT: ''
+    X_ACCOUNT: 'SVfandata'
   };
 
   // ページ下（広告枠の上）に「このページをシェア」と「Xでフォロー」を出す。about / contact / privacy は出さない
