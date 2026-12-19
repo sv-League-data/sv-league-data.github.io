@@ -150,6 +150,7 @@ def parse_detail(src):
             p['blk'] = num(v[0])
         for p, v in each(tables[2]):
             p['srv'], p['ace'], p['srv_err'] = num(v[0]), num(v[1]), num(v[2])
+            p['srv_eff'] = num(v[3]) if len(v) > 3 else 0
         for p, v in each(tables[3]):
             p['rcv'], p['rcv_ex'], p['rcv_gd'], p['rcv_err'] = num(v[0]), num(v[1]), num(v[2]), num(v[3])
         d['players'].append({'team': team, 'list': list(ps.values())})
@@ -420,6 +421,78 @@ def team_recent(data, T, ok_ids):
 
 
 
+def rally(gid):
+    """公式のライブスコア（1点ごとの記録）から、サーブ側ごとの得点を数える。
+    戻り値 {'home': [サーブ数, ブレイク, 受けた数, サイドアウト], 'away': [...]}"""
+    src = get('%s/match/detail/%s/?tab=live' % (B, gid))
+    r = {'home': [0, 0, 0, 0], 'away': [0, 0, 0, 0]}
+    for side, body in re.findall(r'<dd class="(home|away) [a-z]+">(.*?)</dd>', src, re.S):
+        li = re.search(r'<li class="(home|away)">.*?<em>(.*?)</em>', body, re.S)
+        if not li or li.group(2) not in ('サーブ', 'サーブミス', 'サービスエース'):
+            continue  # サーブの記録がない点は数えない
+        srv = li.group(1)
+        rec = 'away' if srv == 'home' else 'home'
+        r[srv][0] += 1
+        r[rec][2] += 1
+        if side == srv:
+            r[srv][1] += 1
+        else:
+            r[rec][3] += 1
+    return r if r['home'][0] + r['away'][0] else None
+
+
+def game_stats(gid):
+    """トップページ用のチームスタッツ。サーブ効果とライブスコアが無い保存データは一度だけ取り直して足す"""
+    cp = 'games/data/%s.json' % gid
+    det = json.loads(rd(cp))
+    if 'rally' not in det or any('srv_eff' not in p for t in det['players'] for p in t['list']):
+        try:
+            new = parse_detail(get('%s/match/detail/%s/' % (B, gid)))
+            if len(new['players']) == 2:
+                det['players'] = new['players']
+            det['rally'] = rally(gid)
+            wr(cp, json.dumps(det, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
+            time.sleep(0.5)
+        except Exception as e:
+            print('stats skip', gid, e)
+    if len(det.get('players', [])) != 2:
+        return ''
+    team = {r[0]: (num(r[1]), num(r[2])) for r in det.get('team', [])}
+    vals = []
+    for i, side in enumerate(('home', 'away')):
+        ps = det['players'][i]['list']
+        att = sum(p.get('att', 0) for p in ps)
+        ok = sum(p.get('att_ok', 0) for p in ps)
+        rcv = sum(p.get('rcv', 0) for p in ps)
+        rg = sum(p.get('rcv_ex', 0) + p.get('rcv_gd', 0) * 0.5 for p in ps)
+        srv = sum(p.get('srv', 0) for p in ps)
+        se = sum(p.get('ace', 0) * 100 + p.get('srv_eff', 0) * 25 - p.get('srv_err', 0) * 25 for p in ps)
+        ra = (det.get('rally') or {}).get(side)
+        vals.append([
+            100.0 * ok / att if att else None,
+            team.get('ブロック', (None, None))[i],
+            team.get('サーブ', (None, None))[i],
+            team.get('相手のミス', (None, None))[i],
+            100.0 * rg / rcv if rcv else None,
+            se / srv if srv and all('srv_eff' in p for p in ps) else None,
+            100.0 * ra[3] / ra[2] if ra and ra[2] else None,
+            100.0 * ra[1] / ra[0] if ra and ra[0] else None,
+        ])
+    labs = [('アタック決定率', 1), ('ブロック', 0), ('サーブ得点', 0), ('相手のミス', 0),
+            ('サーブレシーブ成功率', 1), ('サーブ効果率', 1), ('サイドアウト率', 1), ('ブレイク率', 1)]
+    rows = ''
+    for k, (lab, pct) in enumerate(labs):
+        a, b = vals[0][k], vals[1][k]
+        if a is None or b is None:
+            continue
+        f = (lambda v: '%.1f' % v) if pct else (lambda v: '%d' % v)
+        rows += '<tr><td%s>%s</td><th>%s%s</th><td%s>%s</td></tr>' % (
+            ' class="hi"' if a > b else '', f(a), lab, '(%)' if pct else '', ' class="hi"' if b > a else '', f(b))
+    if not rows:
+        return ''
+    return '<details class="gst"><summary>チームスタッツ</summary><table>%s</table></details>' % rows
+
+
 def index_latest(data, T, ok_ids):
     """トップページに「今日の結果」の欄（<!--latest-->…<!--/latest-->）を入れる。
     今日（日本時間）に試合があれば今日、なければ結果が出ている最新の日を男女別に載せる。"""
@@ -454,7 +527,8 @@ def index_latest(data, T, ok_ids):
             note.append('%d試合 これから' % len(rest))
         body += '<h3 class="day">%d月%d日(%s)</h3> <small class="mute">%s</small><ul class="games">' % (day.month, day.day, WD[day.weekday()], ' ・ '.join(note))
         for x in fin:
-            body += game_li(x, T, '')
+            li = game_li(x, T, '')
+            body += li[:-len('</li>')] + game_stats(x['id']) + '</li>'
         for x in live + rest:
             pill = '試合中 %s' % x['live'] if x.get('live') else (x.get('time') or '-')
             body += ('<li class="game"><span class="t"><a href="teams/%s.html">%s</a></span><span class="sc tm">%s</span>'
@@ -463,7 +537,7 @@ def index_latest(data, T, ok_ids):
         body += '</ul><p><a class="more" href="%s-results.html">%sの全試合結果へ</a></p></div>' % (g, GJ[g])
         cols.append(body)
     head = '今日の結果' if days == {today} else '最新の結果'
-    block = ('\n<!--latest--><section><div class="wrap">\n<h2>%s</h2><p class="lead">勝ったチームに「勝」の印。スコアを押すとセットごとの得点や選手の記録へ。</p>\n'
+    block = ('\n<!--latest--><section><div class="wrap">\n<h2>%s</h2><p class="lead">勝ったチームに「勝」の印。スコアを押すとセットごとの得点や選手の記録へ。「チームスタッツ」を開くと両チームの比較。</p>\n'
              '<div class="cols">%s</div>\n</div></section><!--/latest-->') % (head, ''.join(cols))
     t = rd('index.html')
     t = re.sub(r'\n?<!--latest-->.*?<!--/latest-->\n?', '', t, flags=re.S)
