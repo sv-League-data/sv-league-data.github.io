@@ -291,3 +291,9 @@ aside.ad:empty{display:none}
 .cp td.n small{display:block;font-size:11px;color:var(--mute);font-weight:400}
 .cp td.win{background:var(--hi)!important}.cp td.win b{color:var(--org)}
 @media(max-width:600px){.cp-pick{grid-template-columns:1fr}}
+
+/* シェア欄（site.js が入れる） */
+.share .watch{margin:0 0 28px}
+.share-btns{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.share .btn{min-height:44px;padding:8px 20px}
+.share .btn.o{background:transparent;color:#fff}
