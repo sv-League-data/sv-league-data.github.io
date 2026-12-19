@@ -240,7 +240,7 @@ def main():
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
         with open(p, encoding='utf-8') as f:
             src = f.read()
-        if '</head>' not in src:
+        if '</head>' not in src or rel.endswith('-results.html'):  # 試合結果一覧は match_build.py が作る
             continue
         img, lds = build(rel, src, images)
         out = patch(src, img, lds)
