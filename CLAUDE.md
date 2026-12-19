@@ -10,3 +10,6 @@
 - 勝敗予想（predict.html、predict/）は Firebase で予想を保存し、毎日の更新で
   `python3 tools/predict_build.py /tmp/svd/data.json` を実行して predict/games.json と predict/ranking.json を作る。
   手順と初回セットアップは predict/README.md、Firestore のルールは firestore.rules。
+- 選手名鑑のカードと選手ページのヒーロー欄に、選手本人のインスタ・Xを載せている（`<p class="sns">` / `<div class="sns">…<!--/sns-->`）。
+  データは `tools/player_sns.json`（チーム公式サイトの選手紹介に載っているアカウントだけ。なりすまし防止のため推測で足さない）。
+  毎日の更新はこの欄に触らない。JSONを直したときや選手ページを作り直したときは `python3 tools/player_sns.py` を実行する（何度実行しても同じ結果）。
