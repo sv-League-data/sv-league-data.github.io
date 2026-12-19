@@ -20,3 +20,6 @@
   全ページの `</head>` 直前に `<script src="/site.js" defer>`、`</main>` 直前に広告枠 `<aside class="ad" aria-label="広告"></aside>` がある
   （about / contact / privacy には広告枠を置かない）。新しいページを作るときも同じ2行を入れる。広告は1ページ1枠まで。
 - プライバシーポリシーは `privacy.html`。外部サービスを増やしたら「外部送信について」の表にも足す。
+- 共有画像（OGP）と構造化データ（JSON-LD）は `python3 tools/seo_build.py` で全ページに入れる（何度実行しても同じ結果）。
+  画像は `ogp/`（1200x630、選手・チーム・各ページ）、JSON-LD は head の `<!--ld-->…<!--/ld-->` の間。毎日の更新はこの部分に触らない。
+  選手やチームのページを増やした・作り直したときに実行する。新しいページも head に og/twitter の meta があれば自動で対象になる。
