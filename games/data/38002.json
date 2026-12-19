@@ -1,4 +1,8 @@
 {
+"ac": "hth",
+"date": "2026-11-07",
+"g": "men",
+"hc": "skb",
 "highlight": "https://www.youtube.com/watch?v=HU41joEGED8",
 "players": [
 {
@@ -428,6 +432,20 @@
 "team": "広島TH"
 }
 ],
+"rally": {
+"away": [
+97,
+41,
+81,
+57
+],
+"home": [
+81,
+24,
+97,
+56
+]
+},
 "sets": [
 "14-25",
 "25-23",

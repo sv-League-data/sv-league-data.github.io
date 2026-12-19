@@ -1,4 +1,8 @@
 {
+"ac": "aai",
+"date": "2026-11-21",
+"g": "women",
+"hc": "gun",
 "highlight": "https://www.youtube.com/watch?v=MdOy_v1UUPs",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "A愛知"
 }
 ],
+"rally": {
+"away": [
+90,
+35,
+83,
+56
+],
+"home": [
+83,
+27,
+90,
+55
+]
+},
 "sets": [
 "25-16",
 "18-25",

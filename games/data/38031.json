@@ -1,4 +1,8 @@
 {
+"ac": "osb",
+"date": "2026-11-29",
+"g": "men",
+"hc": "vor",
 "highlight": "https://www.youtube.com/watch?v=iDuAAyRxZNI",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "大阪Ｂ"
 }
 ],
+"rally": {
+"away": [
+108,
+31,
+114,
+76
+],
+"home": [
+114,
+38,
+108,
+77
+]
+},
 "sets": [
 "24-26",
 "37-35",

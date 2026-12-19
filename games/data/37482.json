@@ -1,4 +1,8 @@
 {
+"ac": "den",
+"date": "2026-11-07",
+"g": "women",
+"hc": "him",
 "highlight": "https://www.youtube.com/watch?v=_QobDGaZDGs",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "デンソー"
 }
 ],
+"rally": {
+"away": [
+91,
+27,
+98,
+62
+],
+"home": [
+98,
+36,
+91,
+64
+]
+},
 "sets": [
 "29-27",
 "21-25",

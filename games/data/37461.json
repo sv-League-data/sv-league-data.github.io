@@ -1,4 +1,8 @@
 {
+"ac": "ast",
+"date": "2026-11-01",
+"g": "women",
+"hc": "age",
 "highlight": "https://www.youtube.com/watch?v=KUC_TJEGdlM",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "Astemo"
 }
 ],
+"rally": {
+"away": [
+96,
+44,
+78,
+53
+],
+"home": [
+78,
+25,
+96,
+52
+]
+},
 "sets": [
 "19-25",
 "19-25",

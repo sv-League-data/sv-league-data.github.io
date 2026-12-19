@@ -1,4 +1,8 @@
 {
+"ac": "kag",
+"date": "2026-11-07",
+"g": "men",
+"hc": "vor",
 "highlight": "https://www.youtube.com/watch?v=pex03yEAP0A",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "F鹿児島"
 }
 ],
+"rally": {
+"away": [
+97,
+31,
+96,
+65
+],
+"home": [
+96,
+31,
+97,
+66
+]
+},
 "sets": [
 "20-25",
 "25-23",

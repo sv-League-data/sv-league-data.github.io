@@ -1,4 +1,8 @@
 {
+"ac": "ast",
+"date": "2026-11-08",
+"g": "women",
+"hc": "pfu",
 "highlight": "https://www.youtube.com/watch?v=8NogUQt8OdI",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "Astemo"
 }
 ],
+"rally": {
+"away": [
+108,
+35,
+106,
+72
+],
+"home": [
+106,
+34,
+108,
+73
+]
+},
 "sets": [
 "19-25",
 "21-25",

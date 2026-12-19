@@ -1,4 +1,8 @@
 {
+"ac": "hsm",
+"date": "2026-11-07",
+"g": "women",
+"hc": "omv",
 "highlight": "https://www.youtube.com/watch?v=tHPj-wafdxA",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "SAGA久光"
 }
 ],
+"rally": {
+"away": [
+104,
+39,
+100,
+65
+],
+"home": [
+100,
+35,
+104,
+65
+]
+},
 "sets": [
 "16-25",
 "19-25",

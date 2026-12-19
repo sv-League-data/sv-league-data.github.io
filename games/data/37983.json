@@ -1,4 +1,8 @@
 {
+"ac": "mtd",
+"date": "2026-11-01",
+"g": "men",
+"hc": "tos",
 "highlight": "https://www.youtube.com/watch?v=dxAKGuYtLJ4",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "松本TD"
 }
 ],
+"rally": {
+"away": [
+101,
+27,
+103,
+74
+],
+"home": [
+103,
+29,
+101,
+74
+]
+},
 "sets": [
 "25-20",
 "17-25",

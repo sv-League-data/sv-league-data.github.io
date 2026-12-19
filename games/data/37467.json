@@ -1,4 +1,8 @@
 {
+"ac": "gun",
+"date": "2026-11-01",
+"g": "women",
+"hc": "oka",
 "highlight": "https://www.youtube.com/watch?v=JlgpVAD1wT0",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "群馬"
 }
 ],
+"rally": {
+"away": [
+91,
+35,
+79,
+57
+],
+"home": [
+79,
+22,
+91,
+56
+]
+},
 "sets": [
 "25-17",
 "14-25",

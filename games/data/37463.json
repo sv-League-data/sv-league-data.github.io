@@ -1,4 +1,8 @@
 {
+"ac": "pfu",
+"date": "2026-11-01",
+"g": "women",
+"hc": "aai",
 "highlight": "https://www.youtube.com/watch?v=5efy0oPOKQU",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "PFU"
 }
 ],
+"rally": {
+"away": [
+80,
+29,
+96,
+50
+],
+"home": [
+96,
+46,
+80,
+51
+]
+},
 "sets": [
 "25-18",
 "22-25",

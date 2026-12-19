@@ -1,4 +1,8 @@
 {
+"ac": "nec",
+"date": "2026-11-22",
+"g": "women",
+"hc": "den",
 "highlight": "https://www.youtube.com/watch?v=wV_2I4Qw0mM",
 "players": [
 {
@@ -460,6 +464,20 @@
 "team": "NEC川崎"
 }
 ],
+"rally": {
+"away": [
+97,
+34,
+106,
+64
+],
+"home": [
+106,
+42,
+97,
+63
+]
+},
 "sets": [
 "23-25",
 "20-25",
