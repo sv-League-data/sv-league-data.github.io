@@ -333,3 +333,12 @@ aside.ad:empty{display:none}
 a.h2h-g:hover{box-shadow:0 0 0 2px var(--yel)}
 .h2h-all{margin-top:18px}
 .h2h-all summary{cursor:pointer;font-weight:900;color:var(--link);margin-bottom:8px}
+/* 試合ページの個人記録：選手名を折り返さず1行にし、横スクロールしても選手名の列を左に残す */
+.tbl.pl{overflow:clip}
+.tbl.pl th,.tbl.pl td{white-space:nowrap}
+.tbl.pl td.v{min-width:0}
+.tbl.pl th:first-child,.tbl.pl td:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line)}
+.tbl.pl th:first-child{background:var(--night)}
+.tbl.pl td:first-child{background:var(--card)}
+.tbl.pl tr:nth-child(odd) td:first-child{background:light-dark(#faf9f7,#141414)}
+.tbl.pl tr:hover td:first-child{background:var(--hi)}
