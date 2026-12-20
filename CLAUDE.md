@@ -56,3 +56,10 @@
 - 選手名のローマ字表記を選手ページの名前の下（`<p class="roma">…</p><!--/roma-->`）と選手名鑑の検索語（data-q の ` |` 以降）に入れている。
   データは `tools/player_roma.json`（Wikidata の英語ラベル。日本語版Wikipediaに記事があり、バレーボール選手で、記事に今のチーム名が出る選手だけ。推測で足さない）。
   作り直すときは `python3 tools/player_roma_lookup.py`（ja.wikipedia.org と www.wikidata.org に接続）→ `python3 tools/player_roma.py`（何度実行しても同じ結果）。毎日の更新はこの欄に触らない。
+- 観戦ガイド・チケット発売日（tickets.html）は `python3 tools/tickets.py` で作る（match_build.py の最後から毎回呼ばれる。失敗しても他の更新は止めない）。
+  `tools/tickets_fetch.py` がチケットV（ticket-v.jp、リーグ公式のチケット販売サイト）の各クラブのホームゲーム一覧と試合ごとの販売期間を取り、tickets/data.json に保存する
+  （試合IDは svleague.jp と同じ。取り直しは45日以内の試合が20時間ごと、それより先は70時間ごと）。
+  チケットVにまだ販売情報が出ていない試合は `tools/tickets_manual.json`（クラブ公式サイトで発表済みの発売日。手で調べて足す、推測で書かない）を使い、ページに※印を付ける。
+  クラブのチケット案内ページのリンクは `tools/tickets_clubs.json`。
+  tickets.py は、トップ・男子・女子・チームページの「配信・放送」の帯の下に次のチケット発売の帯（`<!--tk-->…<!--/tk-->`）を、試合前データの見出し欄に発売日・状態とチケットVへのリンクを入れる。手で書き換えない。
+  全ページのメニューに「観戦・チケット」がある（match_build.py のヘッダーにもある）。

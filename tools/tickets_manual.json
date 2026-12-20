@@ -1,0 +1,246 @@
+{
+ "note": "チケットVにまだ販売情報が出ていない試合の、クラブ公式サイトで発表済みの発売日（fc=ファンクラブ先行の最初の開始、gen=一般発売の開始）。手で調べて足す。推測で書かない。チケットVに販売情報が出ればそちらが優先される。",
+ "checked": "2026-12-20",
+ "games": [
+  {
+   "id": "37642",
+   "home": "age",
+   "date": "2027-02-20",
+   "fc": "2027-01-04T12:00",
+   "gen": "2027-01-12T12:00",
+   "src": "https://saitama-ageo-medics.com/ticket/"
+  },
+  {
+   "id": "37643",
+   "home": "age",
+   "date": "2027-02-21",
+   "fc": "2027-01-04T12:00",
+   "gen": "2027-01-12T12:00",
+   "src": "https://saitama-ageo-medics.com/ticket/"
+  },
+  {
+   "id": "37670",
+   "home": "age",
+   "date": "2027-03-13",
+   "fc": "2027-01-25T12:00",
+   "gen": "2027-02-01T12:00",
+   "src": "https://saitama-ageo-medics.com/ticket/"
+  },
+  {
+   "id": "37671",
+   "home": "age",
+   "date": "2027-03-14",
+   "fc": "2027-01-25T12:00",
+   "gen": "2027-02-01T12:00",
+   "src": "https://saitama-ageo-medics.com/ticket/"
+  },
+  {
+   "id": "37598",
+   "home": "gun",
+   "date": "2027-01-23",
+   "fc": "2026-12-24T12:00",
+   "gen": "2027-01-07T12:00",
+   "src": "https://gunmagreenwings.jp/tickets/"
+  },
+  {
+   "id": "37599",
+   "home": "gun",
+   "date": "2027-01-24",
+   "fc": "2026-12-24T12:00",
+   "gen": "2027-01-07T12:00",
+   "src": "https://gunmagreenwings.jp/tickets/"
+  },
+  {
+   "id": "37614",
+   "home": "gun",
+   "date": "2027-02-06",
+   "fc": "2027-01-14T12:00",
+   "gen": "2027-01-21T12:00",
+   "src": "https://gunmagreenwings.jp/tickets/"
+  },
+  {
+   "id": "37615",
+   "home": "gun",
+   "date": "2027-02-07",
+   "fc": "2027-01-14T12:00",
+   "gen": "2027-01-21T12:00",
+   "src": "https://gunmagreenwings.jp/tickets/"
+  },
+  {
+   "id": "37640",
+   "home": "gun",
+   "date": "2027-02-20",
+   "fc": "2027-01-28T12:00",
+   "gen": "2027-02-04T12:00",
+   "src": "https://gunmagreenwings.jp/tickets/"
+  },
+  {
+   "id": "37641",
+   "home": "gun",
+   "date": "2027-02-21",
+   "fc": "2027-01-28T12:00",
+   "gen": "2027-02-04T12:00",
+   "src": "https://gunmagreenwings.jp/tickets/"
+  },
+  {
+   "id": "37654",
+   "home": "gun",
+   "date": "2027-02-27",
+   "fc": "2027-02-04T12:00",
+   "gen": "2027-02-10T12:00",
+   "src": "https://gunmagreenwings.jp/tickets/"
+  },
+  {
+   "id": "37655",
+   "home": "gun",
+   "date": "2027-02-28",
+   "fc": "2027-02-04T12:00",
+   "gen": "2027-02-10T12:00",
+   "src": "https://gunmagreenwings.jp/tickets/"
+  },
+  {
+   "id": "37684",
+   "home": "gun",
+   "date": "2027-03-20",
+   "fc": "2027-02-25T12:00",
+   "gen": "2027-03-04T12:00",
+   "src": "https://gunmagreenwings.jp/tickets/"
+  },
+  {
+   "id": "37685",
+   "home": "gun",
+   "date": "2027-03-21",
+   "fc": "2027-02-25T12:00",
+   "gen": "2027-03-04T12:00",
+   "src": "https://gunmagreenwings.jp/tickets/"
+  },
+  {
+   "id": "37672",
+   "home": "nec",
+   "date": "2027-03-13",
+   "fc": "2027-01-16T10:00",
+   "gen": "2027-01-22T12:00",
+   "src": "https://red.necrockets.net/match/ticket/"
+  },
+  {
+   "id": "37673",
+   "home": "nec",
+   "date": "2027-03-14",
+   "fc": "2027-01-16T10:00",
+   "gen": "2027-01-22T12:00",
+   "src": "https://red.necrockets.net/match/ticket/"
+  },
+  {
+   "id": "37638",
+   "home": "den",
+   "date": "2027-02-20",
+   "fc": "2027-01-09T12:00",
+   "gen": "2027-01-11T12:00",
+   "src": "https://airybees.denso.com/ticket/2026/"
+  },
+  {
+   "id": "37639",
+   "home": "den",
+   "date": "2027-02-21",
+   "fc": "2027-01-09T12:00",
+   "gen": "2027-01-11T12:00",
+   "src": "https://airybees.denso.com/ticket/2026/"
+  },
+  {
+   "id": "37652",
+   "home": "den",
+   "date": "2027-02-27",
+   "fc": "2027-01-09T12:00",
+   "gen": "2027-01-11T12:00",
+   "src": "https://airybees.denso.com/ticket/2026/"
+  },
+  {
+   "id": "37653",
+   "home": "den",
+   "date": "2027-02-28",
+   "fc": "2027-01-09T12:00",
+   "gen": "2027-01-11T12:00",
+   "src": "https://airybees.denso.com/ticket/2026/"
+  },
+  {
+   "id": "38138",
+   "home": "stg",
+   "date": "2027-02-20",
+   "fc": "2027-01-15T12:00",
+   "gen": "2027-01-22T12:00",
+   "src": "https://www.jtekt-stings.jp/tickets/"
+  },
+  {
+   "id": "38139",
+   "home": "stg",
+   "date": "2027-02-21",
+   "fc": "2027-01-15T12:00",
+   "gen": "2027-01-22T12:00",
+   "src": "https://www.jtekt-stings.jp/tickets/"
+  },
+  {
+   "id": "38154",
+   "home": "stg",
+   "date": "2027-02-27",
+   "fc": "2027-01-22T12:00",
+   "gen": "2027-01-29T12:00",
+   "src": "https://www.jtekt-stings.jp/tickets/"
+  },
+  {
+   "id": "38155",
+   "home": "stg",
+   "date": "2027-02-28",
+   "fc": "2027-01-22T12:00",
+   "gen": "2027-01-29T12:00",
+   "src": "https://www.jtekt-stings.jp/tickets/"
+  },
+  {
+   "id": "38188",
+   "home": "stg",
+   "date": "2027-03-27",
+   "fc": "2027-02-12T12:00",
+   "gen": "2027-02-19T12:00",
+   "src": "https://www.jtekt-stings.jp/tickets/"
+  },
+  {
+   "id": "38189",
+   "home": "stg",
+   "date": "2027-03-28",
+   "fc": "2027-02-12T12:00",
+   "gen": "2027-02-19T12:00",
+   "src": "https://www.jtekt-stings.jp/tickets/"
+  },
+  {
+   "id": "38212",
+   "home": "stg",
+   "date": "2027-04-10",
+   "fc": "2027-02-26T12:00",
+   "gen": "2027-03-05T12:00",
+   "src": "https://www.jtekt-stings.jp/tickets/"
+  },
+  {
+   "id": "38213",
+   "home": "stg",
+   "date": "2027-04-11",
+   "fc": "2027-02-26T12:00",
+   "gen": "2027-03-05T12:00",
+   "src": "https://www.jtekt-stings.jp/tickets/"
+  },
+  {
+   "id": "38228",
+   "home": "stg",
+   "date": "2027-04-17",
+   "fc": "2027-03-05T12:00",
+   "gen": "2027-03-12T12:00",
+   "src": "https://www.jtekt-stings.jp/tickets/"
+  },
+  {
+   "id": "38229",
+   "home": "stg",
+   "date": "2027-04-18",
+   "fc": "2027-03-05T12:00",
+   "gen": "2027-03-12T12:00",
+   "src": "https://www.jtekt-stings.jp/tickets/"
+  }
+ ]
+}
