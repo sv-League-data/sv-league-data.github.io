@@ -306,8 +306,9 @@ def game_page(g, x, det, T, P):
         code = codes[i] if i < 2 else ''
         lst = [p for p in side['list'] if p.get('sets')]
         lst.sort(key=lambda p: (-(p.get('att_ok', 0) + p.get('blk', 0) + p.get('ace', 0)), -p.get('att', 0)))
-        out += '<section><div class="wrap"><h2>%s の個人記録</h2><p class="lead">出場した選手を得点順に。得点=アタック決定+ブロック+サービスエース。評価=このサイト独自の10点満点の採点(<a href="../best7.html#rating">計算方法</a>)。</p>' % esc(side['team'])
-        out += '<div class="scroll"><table class="tbl"><tr><th>選手</th><th class="n">得点</th><th class="n">評価</th><th class="n">アタック</th><th class="n hide">決定率</th><th class="n">ブロック</th><th class="n hide">エース</th><th class="n hide">レセプション</th></tr>'
+        out += ('<section><div class="wrap"><h2>%s の個人記録</h2><p class="lead">出場した選手を得点順に。得点=アタック決定+ブロック+サービスエース。評価=このサイト独自の10点満点の採点(<a href="../best7.html#rating">計算方法</a>)。'
+                'サーブ効果率=(エース×100+効果×25−ミス×25)÷打数(公式と同じ式)。レセプション=成功(優+良)の本数/受けた本数。</p>') % esc(side['team'])
+        out += '<div class="scroll"><table class="tbl"><tr><th>選手</th><th class="n">得点</th><th class="n">評価</th><th class="n">アタック</th><th class="n hide">決定率</th><th class="n">ブロック</th><th class="n hide">エース</th><th class="n hide">サーブ効果率</th><th class="n hide">レセプション</th></tr>'
         won = (hs > as_) if i == 0 else (as_ > hs)
         for p in lst:
             pts = p.get('att_ok', 0) + p.get('blk', 0) + p.get('ace', 0)
@@ -316,10 +317,12 @@ def game_page(g, x, det, T, P):
             nm = '<a href="../players/%s.html">%s</a>' % (pid, nm) if pid else nm
             att = '%d/%d' % (p.get('att_ok', 0), p.get('att', 0)) if p.get('att') else '-'
             rate = '%.1f%%' % (100.0 * p['att_ok'] / p['att']) if p.get('att') else '-'
-            rcv = '%d本' % p['rcv'] if p.get('rcv') else '-'
+            seff = serve_eff([p])
+            seff = '%.1f%%' % seff if seff is not None else '-'
+            rcv = '%d/%d' % (p.get('rcv_ex', 0) + p.get('rcv_gd', 0), p['rcv']) if p.get('rcv') else '-'
             rv = RT.rate(p, side['list'], won, pos_map().get(pid, ''), len(det['sets']))
-            out += '<tr><td class="tm">#%s %s</td><td class="n v"><b>%d</b></td><td class="n">%s</td><td class="n">%s</td><td class="n hide">%s</td><td class="n">%d</td><td class="n hide">%d</td><td class="n hide">%s</td></tr>' % (
-                esc(p['no']), nm, pts, ('<b>%.1f</b>' % rv) if rv is not None and rv >= 7.5 else ('%.1f' % rv if rv is not None else '-'), att, rate, p.get('blk', 0), p.get('ace', 0), rcv)
+            out += '<tr><td class="tm">#%s %s</td><td class="n v"><b>%d</b></td><td class="n">%s</td><td class="n">%s</td><td class="n hide">%s</td><td class="n">%d</td><td class="n hide">%d</td><td class="n hide">%s</td><td class="n hide">%s</td></tr>' % (
+                esc(p['no']), nm, pts, ('<b>%.1f</b>' % rv) if rv is not None and rv >= 7.5 else ('%.1f' % rv if rv is not None else '-'), att, rate, p.get('blk', 0), p.get('ace', 0), seff, rcv)
         out += '</table></div></div></section>\n'
     out += '<section><div class="wrap"><p class="src">出典: <a href="%s/match/detail/%s/" rel="noopener">SV.LEAGUE公式 試合詳細</a></p></div></section>' % (B, x['id'])
     return out + foot()
@@ -688,6 +691,29 @@ def rally(gid):
     return r if r['home'][0] + r['away'][0] else None
 
 
+def serve_eff(ps):
+    """サーブ効果率(%)。公式と同じ式：(エース×100＋効果×25−ミス×25)÷打数。打数0や効果の記録が無い保存データは None"""
+    srv = sum(p.get('srv', 0) for p in ps)
+    if not srv or not all('srv_eff' in p for p in ps):
+        return None
+    return sum(p.get('ace', 0) * 100 + p['srv_eff'] * 25 - p.get('srv_err', 0) * 25 for p in ps) / srv
+
+
+def add_srv_eff(gid, det):
+    """サーブ効果(srv_eff)が無い古い保存データは、公式の試合詳細から個人記録だけ一度取り直して保存する"""
+    if all('srv_eff' in p for t in det.get('players', []) for p in t['list']):
+        return det
+    try:
+        new = parse_detail(get('%s/match/detail/%s/' % (B, gid)))
+        if len(new['players']) == 2:
+            det['players'] = new['players']
+            wr('games/data/%s.json' % gid, json.dumps(det, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
+        time.sleep(0.5)
+    except Exception as e:
+        print('srv_eff skip', gid, e)
+    return det
+
+
 def game_stats(gid):
     """トップページ用のチームスタッツ。サーブ効果とライブスコアが無い保存データは一度だけ取り直して足す"""
     cp = 'games/data/%s.json' % gid
@@ -712,8 +738,6 @@ def game_stats(gid):
         ok = sum(p.get('att_ok', 0) for p in ps)
         rcv = sum(p.get('rcv', 0) for p in ps)
         rg = sum(p.get('rcv_ex', 0) + p.get('rcv_gd', 0) * 0.5 for p in ps)
-        srv = sum(p.get('srv', 0) for p in ps)
-        se = sum(p.get('ace', 0) * 100 + p.get('srv_eff', 0) * 25 - p.get('srv_err', 0) * 25 for p in ps)
         ra = (det.get('rally') or {}).get(side)
         vals.append([
             100.0 * ok / att if att else None,
@@ -721,7 +745,7 @@ def game_stats(gid):
             team.get('サーブ', (None, None))[i],
             team.get('相手のミス', (None, None))[i],
             100.0 * rg / rcv if rcv else None,
-            se / srv if srv and all('srv_eff' in p for p in ps) else None,
+            serve_eff(ps),
             100.0 * ra[3] / ra[2] if ra and ra[2] else None,
             100.0 * ra[1] / ra[0] if ra and ra[0] else None,
         ])
@@ -861,6 +885,7 @@ def main():
                     wr(cp, json.dumps(det, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
                 except Exception as e:
                     print('rally skip', x['id'], e)
+            det = add_srv_eff(x['id'], det)  # 個人記録のサーブ効果率用
             wr('games/%s.html' % x['id'], game_page(g, x, det, T, P))
             by_key[(x['m'], x['d'], short[x['home']], short[x['away']])] = x['id']
             rels.append('games/%s.html' % x['id'])
