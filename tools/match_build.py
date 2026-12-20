@@ -186,7 +186,7 @@ def head(title, desc, rel, og, ld, prefix='../'):
 <script src="/site.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="%(p)sindex.html">SV<span>DATA</span></a><nav class="scroll" aria-label="メニュー"><a href="%(p)sindex.html">ホーム</a><a href="%(p)smen.html">男子</a><a href="%(p)swomen.html">女子</a><a href="%(p)smen-stats.html">男子スタッツ</a><a href="%(p)swomen-stats.html">女子スタッツ</a><a href="%(p)splayers.html">選手名鑑</a><a href="%(p)spredict.html">勝敗予想</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="%(p)sindex.html">SV<span>DATA</span></a><nav class="scroll" aria-label="メニュー"><a href="%(p)sindex.html">ホーム</a><a href="%(p)smen.html">男子</a><a href="%(p)swomen.html">女子</a><a href="%(p)smen-stats.html">男子スタッツ</a><a href="%(p)swomen-stats.html">女子スタッツ</a><a href="%(p)splayers.html">選手名鑑</a><a href="%(p)spredict.html">勝敗予想</a><a href="%(p)stickets.html">観戦・チケット</a></nav></div></header>
 <main>
 ''' % {'t': esc(title), 'd': esc(desc), 'u': url, 's': SITE_NAME, 'site': SITE, 'og': og, 'p': prefix, 'ld': js}
 
@@ -878,6 +878,11 @@ def main():
     rels += previews(data, T, P)
     rels += extras_run(T, P)
     index_latest(data, T, set(by_key.values()))
+    try:  # 観戦ガイド・チケット発売日（チケットVから取得。失敗しても他の更新は止めない）
+        import tickets as TK
+        rels.insert(0, TK.build())
+    except Exception as e:
+        print('tickets skip', e)
     linked = link_scores(by_key)
     sitemap(rels)
     print('match: %d games, fetched %d, skipped %d, pages linked %d' % (len(by_key), fetched, failed, linked))
