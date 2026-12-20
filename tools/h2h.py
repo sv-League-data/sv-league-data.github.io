@@ -256,10 +256,10 @@ def short_of(T, code):
     return min(names, key=len) if names else code
 
 
-def build(rd, wr, esc, T, data, WD, game_li, today=None):
+def build(rd, wr, esc, T, data, WD, game_li, today=None, season=None):
     """全チームページの <!--h2h-->…<!--/h2h--> を作り直す。書き換えたページ数を返す"""
     today = today or (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date()
-    games = season_games(data, today)
+    games = season or season_games(data, today)
     short, full, league = T
     n = 0
     for p in sorted(glob.glob(os.path.join(ROOT, 'teams', '*.html'))):
