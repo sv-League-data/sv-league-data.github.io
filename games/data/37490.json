@@ -21,6 +21,7 @@
 "rcv_gd": 0,
 "sets": 0,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -37,6 +38,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 14,
+"srv_eff": 9,
 "srv_err": 0
 },
 {
@@ -53,6 +55,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 26,
+"srv_eff": 9,
 "srv_err": 1
 },
 {
@@ -69,6 +72,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 1,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -85,6 +89,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 17,
+"srv_eff": 9,
 "srv_err": 0
 },
 {
@@ -101,6 +106,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 12,
+"srv_eff": 4,
 "srv_err": 0
 },
 {
@@ -117,6 +123,7 @@
 "rcv_gd": 0,
 "sets": 3,
 "srv": 6,
+"srv_eff": 4,
 "srv_err": 1
 },
 {
@@ -133,6 +140,7 @@
 "rcv_gd": 0,
 "sets": 0,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -149,6 +157,7 @@
 "rcv_gd": 0,
 "sets": 2,
 "srv": 8,
+"srv_eff": 5,
 "srv_err": 0
 },
 {
@@ -165,6 +174,7 @@
 "rcv_gd": 1,
 "sets": 4,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -181,6 +191,7 @@
 "rcv_gd": 0,
 "sets": 0,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -197,6 +208,7 @@
 "rcv_gd": 6,
 "sets": 3,
 "srv": 7,
+"srv_eff": 1,
 "srv_err": 1
 },
 {
@@ -213,6 +225,7 @@
 "rcv_gd": 1,
 "sets": 4,
 "srv": 5,
+"srv_eff": 1,
 "srv_err": 1
 },
 {
@@ -229,6 +242,7 @@
 "rcv_gd": 0,
 "sets": 1,
 "srv": 1,
+"srv_eff": 0,
 "srv_err": 0
 }
 ],
@@ -250,6 +264,7 @@
 "rcv_gd": 14,
 "sets": 4,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -266,6 +281,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 8,
+"srv_eff": 2,
 "srv_err": 1
 },
 {
@@ -282,6 +298,7 @@
 "rcv_gd": 0,
 "sets": 3,
 "srv": 5,
+"srv_eff": 4,
 "srv_err": 0
 },
 {
@@ -298,6 +315,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 5,
+"srv_eff": 1,
 "srv_err": 0
 },
 {
@@ -314,6 +332,7 @@
 "rcv_gd": 0,
 "sets": 0,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -330,6 +349,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 10,
+"srv_eff": 2,
 "srv_err": 0
 },
 {
@@ -346,6 +366,7 @@
 "rcv_gd": 2,
 "sets": 4,
 "srv": 16,
+"srv_eff": 9,
 "srv_err": 1
 },
 {
@@ -362,6 +383,7 @@
 "rcv_gd": 0,
 "sets": 2,
 "srv": 2,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -378,6 +400,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 6,
+"srv_eff": 0,
 "srv_err": 2
 },
 {
@@ -394,6 +417,7 @@
 "rcv_gd": 3,
 "sets": 3,
 "srv": 4,
+"srv_eff": 0,
 "srv_err": 1
 },
 {
@@ -410,6 +434,7 @@
 "rcv_gd": 0,
 "sets": 3,
 "srv": 12,
+"srv_eff": 5,
 "srv_err": 0
 },
 {
@@ -426,6 +451,7 @@
 "rcv_gd": 2,
 "sets": 3,
 "srv": 5,
+"srv_eff": 1,
 "srv_err": 1
 },
 {
@@ -442,6 +468,7 @@
 "rcv_gd": 0,
 "sets": 3,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 },
 {
@@ -458,6 +485,7 @@
 "rcv_gd": 0,
 "sets": 0,
 "srv": 0,
+"srv_eff": 0,
 "srv_err": 0
 }
 ],
