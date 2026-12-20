@@ -308,7 +308,7 @@ def game_page(g, x, det, T, P):
         lst.sort(key=lambda p: (-(p.get('att_ok', 0) + p.get('blk', 0) + p.get('ace', 0)), -p.get('att', 0)))
         out += ('<section><div class="wrap"><h2>%s の個人記録</h2><p class="lead">出場した選手を得点順に。得点=アタック決定+ブロック+サービスエース。評価=このサイト独自の10点満点の採点(<a href="../best7.html#rating">計算方法</a>)。'
                 'サーブ効果率=(エース×100+効果×25−ミス×25)÷打数(公式と同じ式)。レセプション=成功(優+良)の本数/受けた本数。</p>') % esc(side['team'])
-        out += '<div class="scroll"><table class="tbl"><tr><th>選手</th><th class="n">得点</th><th class="n">評価</th><th class="n">アタック</th><th class="n hide">決定率</th><th class="n">ブロック</th><th class="n hide">エース</th><th class="n">サーブ効果率</th><th class="n">レセプション</th></tr>'
+        out += '<div class="scroll"><table class="tbl pl"><tr><th>選手</th><th class="n">得点</th><th class="n">評価</th><th class="n">アタック</th><th class="n hide">決定率</th><th class="n">ブロック</th><th class="n hide">エース</th><th class="n">サーブ効果率</th><th class="n">レセプション</th></tr>'
         won = (hs > as_) if i == 0 else (as_ > hs)
         for p in lst:
             pts = p.get('att_ok', 0) + p.get('blk', 0) + p.get('ace', 0)
@@ -321,7 +321,7 @@ def game_page(g, x, det, T, P):
             seff = '%.1f%%' % seff if seff is not None else '-'
             rcv = '%d/%d' % (p.get('rcv_ex', 0) + p.get('rcv_gd', 0), p['rcv']) if p.get('rcv') else '-'
             rv = RT.rate(p, side['list'], won, pos_map().get(pid, ''), len(det['sets']))
-            out += '<tr><td class="tm">#%s %s</td><td class="n v"><b>%d</b></td><td class="n">%s</td><td class="n">%s</td><td class="n hide">%s</td><td class="n">%d</td><td class="n hide">%d</td><td class="n">%s</td><td class="n">%s</td></tr>' % (
+            out += '<tr><td class="tm"><small>#%s</small>%s</td><td class="n v"><b>%d</b></td><td class="n">%s</td><td class="n">%s</td><td class="n hide">%s</td><td class="n">%d</td><td class="n hide">%d</td><td class="n">%s</td><td class="n">%s</td></tr>' % (
                 esc(p['no']), nm, pts, ('<b>%.1f</b>' % rv) if rv is not None and rv >= 7.5 else ('%.1f' % rv if rv is not None else '-'), att, rate, p.get('blk', 0), p.get('ace', 0), seff, rcv)
         out += '</table></div></div></section>\n'
     out += '<section><div class="wrap"><p class="src">出典: <a href="%s/match/detail/%s/" rel="noopener">SV.LEAGUE公式 試合詳細</a></p></div></section>' % (B, x['id'])
