@@ -646,7 +646,7 @@ def team_recent(data, T, ok_ids):
                 me, op = (int(x['hs']), int(x['as_'])) if home else (int(x['as_']), int(x['hs']))
                 res.append('○' if me > op else '●')
             w = res.count('○')
-            body = '<section><div class="wrap"><h2>直近5試合</h2><p class="lead">%s(新しい順) ・ %d勝%d敗。スコアを押すと試合の詳細へ。</p>' % (''.join(res), w, len(res) - w)
+            body = '<section><div class="wrap"><h2>直近5試合</h2><p class="lead">%s(新しい順) ・ %d勝%d敗。スコアを押すと試合の詳細へ。「チームスタッツ」を開くと両チームの比較。</p>' % (''.join(res), w, len(res) - w)
             day = None
             for x in last:
                 dd, _ = jdate(x)
@@ -655,7 +655,8 @@ def team_recent(data, T, ok_ids):
                         body += '</ul>'
                     day = dd
                     body += '<h3 class="day">%d月%d日(%s)</h3><ul class="games">' % (dd.month, dd.day, WD[dd.weekday()])
-                body += game_li(x, T, '../')
+                li = game_li(x, T, '../')
+                body += li[:-len('</li>')] + game_stats(x['id']) + '</li>'
             body += '</ul><p><a class="more" href="../%s-results.html">%sの全試合結果へ</a></p></div></section>' % (g, GJ[g])
             block = '\n<!--recent-->' + body + '<!--/recent-->'
             k = '\n\n<aside class="ad" aria-label="広告"></aside>'
@@ -828,8 +829,17 @@ def main():
     P = player_index()
     short = T[0]
     by_key, rels, fetched, failed = {}, [], 0, 0
+    try:  # 今季の全日程（data.json に無い10月などの試合も試合ページを作る。tools/h2h.py が games/season.json に保存）
+        season = H2.season_games(data, (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date())
+    except Exception as e:
+        print('season skip', e)
+        season = None
     for g in ('men', 'women'):
-        done = [x for x in data[g]['games'] if x.get('hs') and x.get('as_') and x.get('id')
+        games = list(data[g]['games'])
+        if season:
+            have = set(x.get('id') for x in games)
+            games += [x for x in season[g] if x.get('id') and x['id'] not in have]
+        done = [x for x in games if x.get('hs') and x.get('as_') and x.get('id')
                 and x['home'] in short and x['away'] in short]
         ok = []
         for x in done:
@@ -876,7 +886,7 @@ def main():
     team_recent(data, T, set(by_key.values()))
     team_rally(T)
     try:  # チームページの「今季の対戦成績」（今季の全日程を games/season.json に保存。失敗しても他の更新は止めない）
-        print('h2h: %d team pages' % H2.build(rd, wr, esc, T, data, WD, game_li))
+        print('h2h: %d team pages' % H2.build(rd, wr, esc, T, data, WD, game_li, season=season))
     except Exception as e:
         print('h2h skip', e)
     rels.insert(0, best7_page(T, P))
