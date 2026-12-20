@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I で
 import rating as RT  # noqa: E402
 import preview as PV  # noqa: E402
 import extras as EX  # noqa: E402
+import h2h as H2  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://svdataleague.com/'
@@ -874,6 +875,10 @@ def main():
     standings_json(data, T)
     team_recent(data, T, set(by_key.values()))
     team_rally(T)
+    try:  # チームページの「今季の対戦成績」（今季の全日程を games/season.json に保存。失敗しても他の更新は止めない）
+        print('h2h: %d team pages' % H2.build(rd, wr, esc, T, data, WD, game_li))
+    except Exception as e:
+        print('h2h skip', e)
     rels.insert(0, best7_page(T, P))
     rels += previews(data, T, P)
     rels += extras_run(T, P)
