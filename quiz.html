@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-6685902407461823">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVリーグ選手クイズ | SVリーグ ファンデータ</title>
+<meta name="description" content="SVリーグの選手に絞った4択クイズ。男子・女子・男女ミックスと初級・中級・上級から選んで10問。正解数からSV知識レベルを判定し、結果をXでシェアできます。">
+<link rel="canonical" href="https://svdataleague.com/quiz.html">
+<meta property="og:type" content="website"><meta property="og:title" content="SVリーグ選手クイズ | SVリーグ ファンデータ">
+<meta property="og:description" content="SVリーグの選手に絞った4択クイズ。男子・女子・男女ミックスと初級・中級・上級から選んで10問。正解数からSV知識レベルを判定し、結果をXでシェアできます。"><meta property="og:url" content="https://svdataleague.com/quiz.html">
+<meta property="og:site_name" content="SVリーグ ファンデータ"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://svdataleague.com/ogp/quiz.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.qz{max-width:760px;margin:0 auto}
+.pickr{margin-top:24px}
+.lbl{font-weight:900;color:#fff;margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #444;background:transparent;color:#ddd;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}.mode{min-height:64px}}
+.mode[aria-pressed=true]{background:var(--yel);color:#111;border-color:var(--yel)}.mode[aria-pressed=true] small{color:#3b3420}
+.go{margin-top:22px;min-height:56px;font-size:18px;padding-inline:34px}
+.mode{font:inherit;text-align:start;cursor:pointer;min-height:96px;padding:16px 18px;border-radius:14px;border:1px solid #333;background:#151515;color:#fff;transition:transform .15s,border-color .15s}
+.mode:hover{transform:translateY(-2px);border-color:var(--yel)}
+.mode b{display:block;font-size:20px;font-weight:900}
+.mode small{color:#bdb8ad;font-size:13px}
+
+.play{padding-top:clamp(28px,4vw,44px)}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);font-weight:700}
+.prog .trk{flex:1;height:8px;border-radius:9px;background:var(--trk);overflow:hidden}
+.prog .trk i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);margin-top:16px;box-shadow:var(--shadow)}
+.qcat{font-size:13px;font-weight:700;color:var(--org)}
+.qtext{font-size:clamp(20px,3.4vw,26px);font-weight:900;line-height:1.4;margin:6px 0 20px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-size:17px;font-weight:700;text-align:start;min-height:56px;padding:12px 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:12px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:#1f8a4c;background:light-dark(#e6f5ec,#10301e)}
+.opt.ng{border-color:#c4353a;background:light-dark(#fbe9ea,#3a1416)}
+.opt .mk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:#fff}
+.opt.ok .mk{background:#1f8a4c}.opt.ok .mk::before{content:"○"}
+.opt.ng .mk{background:#c4353a}.opt.ng .mk::before{content:"×"}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--hi)}
+.fb b{font-size:18px}.fb p{margin:4px 0 0}
+.fb a{font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn2{font:inherit;font-weight:900;min-height:50px;padding:10px 24px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center}
+.btn2.y{background:var(--yel);color:#111}
+.btn2.ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+
+.res{background:var(--night);color:#fff;border-radius:20px;padding:clamp(24px,5vw,44px);text-align:center;border-bottom:4px solid var(--yel)}
+.res small{color:#bdb8ad;font-weight:700}
+.res .big{font-family:"Barlow Condensed","Noto Sans JP",sans-serif;font-weight:800;font-size:clamp(64px,14vw,110px);line-height:1;margin:8px 0 2px}
+.res .big span{font-size:.4em;color:#bdb8ad}
+.res .lv{font-size:clamp(24px,4.6vw,34px);font-weight:900;color:var(--yel);margin:6px 0}
+.res p{color:#d7d3c9;margin:6px auto 0;max-width:34em}
+.res .row{justify-content:center}
+.res .btn2{background:#fff;color:#111}.res .btn2.y{background:var(--yel)}
+.res .btn2.ln{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #555}
+.rev{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px}
+.rev li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.rev .mk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;margin-top:2px}
+.rev .o .mk{background:#1f8a4c}.rev .x .mk{background:#c4353a}
+.rev p{margin:0;font-weight:700;line-height:1.45}.rev small{color:var(--mute);display:block;margin-top:2px}
+</style>
+<script src="quiz/app.js" defer></script>
+<!--ld--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://svdataleague.com/index.html"},{"@type":"ListItem","position":2,"name":"SVリーグ選手クイズ","item":"https://svdataleague.com/quiz.html"}]}</script><!--/ld-->
+<script src="/site.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">SV<span>DATA</span></a><nav class="scroll" aria-label="メニュー"><a href="index.html">ホーム</a><a href="men.html">男子</a><a href="women.html">女子</a><a href="men-stats.html">男子スタッツ</a><a href="women-stats.html">女子スタッツ</a><a href="players.html">選手名鑑</a><a href="predict.html">勝敗予想</a><a href="tickets.html">観戦・チケット</a></nav></div></header>
+<main>
+
+<section class="band" id="start"><div class="wrap">
+<h1>SVリーグ選手クイズ</h1>
+<p>SVリーグの選手だけから出題する4択クイズ。リーグと難易度を選んで10問に答えると、あなたのSV知識レベルを判定します。</p>
+<div class="pickr">
+<p class="lbl">リーグ</p>
+<div class="chips" id="gsel" role="group" aria-label="リーグ"><button data-v="mix" aria-pressed="true">男女ミックス</button><button data-v="men" aria-pressed="false">男子</button><button data-v="women" aria-pressed="false">女子</button></div>
+<p class="lbl">難易度</p>
+<div class="modes" id="dsel" role="group" aria-label="難易度">
+<button class="mode" data-v="1" aria-pressed="true"><b>初級</b><small>五輪・代表の主力と得点上位の選手だけ</small></button>
+<button class="mode" data-v="2" aria-pressed="false"><b>中級</b><small>レギュラー選手の所属・ポジション・国籍</small></button>
+<button class="mode" data-v="3" aria-pressed="false"><b>上級</b><small>出身高校、背番号、身長比べ</small></button>
+</div>
+<button class="btn2 y go" id="go">10問に挑戦する</button>
+</div>
+<p class="note" style="color:#a8a49b;margin-top:16px">問題は<a href="players.html">選手名鑑</a>のデータから毎日作り直しています。遊ぶたびに問題と選択肢の順番が変わります。</p>
+</div></section>
+
+<section class="play" id="game" hidden><div class="wrap qz" id="play" hidden>
+<div class="prog"><span id="pn">1 / 10</span><div class="trk"><i id="pb" style="width:10%"></i></div><span id="ps">正解 0</span></div>
+<div class="qcard">
+<div class="qcat" id="qc"></div>
+<div class="qtext" id="qt"></div>
+<div class="opts" id="qo"></div>
+<div class="fb" id="fb" hidden></div>
+<div class="row" id="nx" hidden><button class="btn2 y" id="next">次の問題へ</button></div>
+</div>
+</div>
+<div class="wrap qz" id="result" hidden>
+<div class="res">
+<small id="rm"></small>
+<div class="big" id="rs">0<span> / 10</span></div>
+<div class="lv" id="rl"></div>
+<p id="rd"></p>
+<div class="row"><a class="btn2 y" id="share" href="#" rel="noopener">結果をXでシェア</a><button class="btn2" id="copy">結果をコピー</button><button class="btn2 ln" id="again">もう一度</button></div>
+<p class="note" id="cm" style="color:#bdb8ad;min-height:1.4em"></p>
+</div>
+<h2 style="margin-top:36px;font-size:24px">答え合わせ</h2>
+<ul class="rev" id="rv"></ul>
+<div class="row"><a class="btn2 ln" href="players.html">選手名鑑を見る</a><a class="btn2 ln" href="men-stats.html">男子スタッツ</a><a class="btn2 ln" href="women-stats.html">女子スタッツ</a></div>
+</div></section>
+
+<aside class="ad" aria-label="広告"></aside>
+</main>
+<footer><div class="wrap">
+<p class="logo">SV<span>DATA</span></p>
+<p>非公式のファンサイトです。SV.LEAGUE・各クラブとは関係ありません。クイズの問題は選手名鑑のデータ（公開記録）から作っています。最新・正式な記録は<a href="https://www.svleague.jp/" rel="noopener">SV.LEAGUE公式サイト</a>で確認してください。</p>
+<p><a href="about.html">このサイトについて</a> ・ <a href="privacy.html">プライバシーポリシー</a> ・ <a href="contact.html">お問い合わせ</a></p>
+</div></footer>
+</body>
+</html>

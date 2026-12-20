@@ -923,6 +923,11 @@ def main():
         rels.insert(0, TK.build())
     except Exception as e:
         print('tickets skip', e)
+    try:  # 選手クイズの問題 quiz.json（players.html から作る。失敗しても他の更新は止めない）
+        import quiz_build as QZ
+        print('quiz: %d questions' % len(QZ.build()))
+    except Exception as e:
+        print('quiz skip', e)
     linked = link_scores(by_key)
     sitemap(rels)
     print('match: %d games, fetched %d, skipped %d, pages linked %d' % (len(by_key), fetched, failed, linked))
