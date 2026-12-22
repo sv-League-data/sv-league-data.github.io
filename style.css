@@ -342,3 +342,9 @@ a.h2h-g:hover{box-shadow:0 0 0 2px var(--yel)}
 .tbl.pl td:first-child{background:var(--card)}
 .tbl.pl tr:nth-child(odd) td:first-child{background:light-dark(#faf9f7,#141414)}
 .tbl.pl tr:hover td:first-child{background:var(--hi)}
+/* 率の下の「成功/本数」 */
+.cnt{display:block;font:400 11px/1.35 "Noto Sans JP",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;word-break:keep-all}
+.val .cnt{margin-top:2px;max-width:12.5em;margin-inline-start:auto}
+.tbl td .cnt{margin-top:3px}.tbl td.v .cnt{max-width:12.5em;margin-inline-start:auto}
+.tbl th .cnt{font-size:10px;color:inherit;margin:0}
+.pc li:has(.cnt){flex-wrap:wrap}.pc li .cnt{flex-basis:100%;text-align:end;margin-top:-6px}

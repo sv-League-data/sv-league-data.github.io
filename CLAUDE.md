@@ -7,6 +7,9 @@
 - 選手ページ（players/*.html）の「スタッツ」欄は、公式の個人ランキング全18項目の順位を載せている。
   手で書き換えず、リポジトリのルートで `python3 tools/player_ranks.py` を実行して更新する
   （公式サイト www.svleague.jp から全項目を取得し、全選手ページを書き換える）。
+- 個人スタッツの率の下に「成功/本数」を小さく出している（`<small class="cnt">`）。文字は `tools/stat_counts.py` で作り、選手ページは player_ranks.py、
+  スタッツランキングと選手名鑑は update.py、もっとランキングのアタック効果率は extras.py、試合ページのサーブ効果率は match_build.py が毎回入れる。手で書き換えない。
+  アタック決定率だけ「決定/打数」。サーブ効果率とサーブレシーブ成功率は単純な割り算ではないので「○本中 エース・効果・失点」「○本中 優・良」と内訳で出す（合計/本数にすると率と合わない）。
 - 勝敗予想（predict.html、predict/）は Firebase で予想を保存し、毎日の更新で
   `python3 tools/predict_build.py /tmp/svd/data.json` を実行して predict/games.json と predict/ranking.json を作る。
   手順と初回セットアップは predict/README.md、Firestore のルールは firestore.rules。
@@ -47,7 +50,7 @@
 - 順位シミュレーターの「チャンピオンシップ進出確率」（sim/odds.js）は、同じ sim/standings.json と predict/games.json をブラウザで読み、残り試合を1万回シミュレーションする（CS進出は男子が上位6、女子が各地区上位3＋残り8チームの上位2。ほかに1位・地区1位の確率）。
   1チームの試合数は odds.js 先頭の `TOTAL`（男子44・女子38）。毎日の更新は不要。
 - 選手比較（compare.html、compare/app.js）は players.html と players/<id>.html をブラウザで読んで並べるだけ（専用データなし、毎日の更新は不要）。
-  選手ページの `.stat-row` と `.bar`（`.pos` / `.who b` / `.val`）の形を変えると比較が壊れるので注意。`?a=<ID>&b=<ID>` で共有できる。
+  選手ページの `.stat-row` と `.bar`（`.pos` / `.who b` / `.val` / `.val .cnt`）の形を変えると比較が壊れるので注意。`?a=<ID>&b=<ID>` で共有できる。
 - match_build.py は `tools/extras.py` も毎回呼ぶ。選手ページの「最近の試合」（`<!--games-->…<!--/games-->`、直近10試合）、
   men-more.html / women-more.html（1セットあたり得点・アタック効果率などのランキング、stats ページからリンク）、
   predict.html の「サイトの予想 vs みんなの予想」（`<!--model-->`、翌日までの試合のサイト予想を predict/model.json に記録し上書きしない）、
