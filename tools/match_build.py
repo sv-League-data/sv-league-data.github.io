@@ -4,7 +4,8 @@
     python3 tools/match_build.py /tmp/svd/data.json
 
 - data.json の終了した試合について、公式の試合詳細（www.svleague.jp/match/detail/<id>/）から
-  セットスコア・チーム記録・個人記録を取り、games/data/<id>.json に保存する（一度取った試合は取り直さない）
+  セットスコア・チーム記録・個人記録を取り、games/data/<id>.json に保存する
+- 保存済みの試合も公式の記録と照合し、訂正があれば取り直す（recheck。14日以内の試合は毎回、それより前は14日に1回）
 - games/<id>.html … 試合ページ（セットスコア、チーム記録、両チームの得点上位、ハイライト動画）
 - men-results.html / women-results.html … 今シーズンの全結果の一覧
 - 男子・女子・トップ・チームページの結果のスコアを試合ページへのリンクにする
@@ -20,6 +21,7 @@ import re
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I でも同じフォルダの rating.py を読む
 import rating as RT  # noqa: E402
@@ -218,7 +220,7 @@ def jdate(x):
 
 
 def game_image(g, x, det, T):
-    """ogp/games/<id>.png（スコア入りの共有画像）。結果は変わらないので一度だけ作る。作れなければ None"""
+    """ogp/games/<id>.png（スコア入りの共有画像）。一度だけ作る（セットスコアが訂正されたときは recheck が消して作り直す）。作れなければ None"""
     rel = 'ogp/games/%s.png' % x['id']
     if os.path.exists(os.path.join(ROOT, rel)):
         return rel
@@ -847,26 +849,77 @@ def standings_json(data, T):
     wr('sim/standings.json', json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
 
 
+RECHECK_DAYS = 14
+
+
+def recheck(done, today):
+    """保存済みの試合を公式の試合詳細と照合し、訂正があれば games/data/<id>.json を書き換える。
+    公式記録の訂正はほとんどが試合後数日以内なので、14日以内の試合は毎回、それより前は14日に1回ずつ見る。
+    取得できない・記録が欠けているときは保存済みのデータを残す。"""
+    def due(x):
+        if not os.path.exists(os.path.join(ROOT, 'games/data/%s.json' % x['id'])):
+            return False
+        return (today - jdate(x)[0]).days <= RECHECK_DAYS or (int(x['id']) + today.toordinal()) % RECHECK_DAYS == 0
+
+    def load(x):
+        try:
+            return x, parse_detail(get('%s/match/detail/%s/' % (B, x['id']))), None
+        except Exception as e:
+            return x, None, e
+
+    todo = [x for x in done if due(x)]
+    fixed, failed = [], 0
+    with ThreadPoolExecutor(4) as ex:
+        for x, new, err in ex.map(load, todo):
+            if err or not new['sets'] or len(new['players']) != 2 or not all(s['list'] for s in new['players']):
+                print('recheck skip', x['id'], err or 'no record')
+                failed += 1
+                continue
+            cp = 'games/data/%s.json' % x['id']
+            det = json.loads(rd(cp))
+            diff = [k for k in ('time', 'sets', 'team', 'players', 'highlight') if new[k] and new[k] != det.get(k)]
+            if not diff:
+                continue
+            if 'sets' in diff:  # スコア入りの共有画像も作り直す
+                img = os.path.join(ROOT, 'ogp', 'games', '%s.png' % x['id'])
+                if os.path.exists(img):
+                    os.remove(img)
+            det.update({k: new[k] for k in diff})
+            if 'rally' in det and set(diff) & {'sets', 'team', 'players'}:  # サーブ側ごとの集計も訂正後の記録から取り直す
+                try:
+                    det['rally'] = rally(x['id']) or det['rally']
+                except Exception as e:
+                    print('rally skip', x['id'], e)
+            wr(cp, json.dumps(det, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
+            if diff != ['highlight']:
+                fixed.append('%s(%s)' % (x['id'], ','.join(diff)))
+    print('recheck: %d games, corrected %d, skipped %d %s' % (len(todo), len(fixed), failed, ' '.join(fixed)))
+
+
 def main():
     data = json.load(open(sys.argv[1], encoding='utf-8'))
     T = team_maps()
     P = player_index()
     short = T[0]
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     by_key, rels, fetched, failed = {}, [], 0, 0
     try:  # 今季の全日程（data.json に無い10月などの試合も試合ページを作る。tools/h2h.py が games/season.json に保存）
-        season = H2.season_games(data, (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date())
+        season = H2.season_games(data, today)
     except Exception as e:
         print('season skip', e)
         season = None
+    done_by = {}
     for g in ('men', 'women'):
         games = list(data[g]['games'])
         if season:
             have = set(x.get('id') for x in games)
             games += [x for x in season[g] if x.get('id') and x['id'] not in have]
-        done = [x for x in games if x.get('hs') and x.get('as_') and x.get('id')
-                and x['home'] in short and x['away'] in short]
+        done_by[g] = [x for x in games if x.get('hs') and x.get('as_') and x.get('id')
+                      and x['home'] in short and x['away'] in short]
+    recheck(done_by['men'] + done_by['women'], today)
+    for g in ('men', 'women'):
         ok = []
-        for x in done:
+        for x in done_by[g]:
             cp = 'games/data/%s.json' % x['id']
             if os.path.exists(os.path.join(ROOT, cp)):
                 det = json.loads(rd(cp))

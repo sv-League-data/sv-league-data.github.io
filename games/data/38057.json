@@ -3,7 +3,7 @@
 "date": "2026-12-20",
 "g": "men",
 "hc": "mtd",
-"highlight": "",
+"highlight": "https://www.youtube.com/watch?v=qwUKeJTmQQ4",
 "players": [
 {
 "list": [
@@ -204,8 +204,8 @@
 "no": "20",
 "rcv": 3,
 "rcv_err": 0,
-"rcv_ex": 2,
-"rcv_gd": 1,
+"rcv_ex": 1,
+"rcv_gd": 2,
 "sets": 3,
 "srv": 12,
 "srv_eff": 2,

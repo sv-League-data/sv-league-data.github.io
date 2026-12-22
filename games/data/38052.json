@@ -3,7 +3,7 @@
 "date": "2026-12-19",
 "g": "men",
 "hc": "vor",
-"highlight": "",
+"highlight": "https://www.youtube.com/watch?v=5HRjaDZQQTY",
 "players": [
 {
 "list": [
@@ -63,7 +63,7 @@
 "att": 1,
 "att_err": 0,
 "att_ok": 1,
-"blk": 3,
+"blk": 2,
 "name": "山岸 隼",
 "no": "6",
 "rcv": 1,
@@ -233,7 +233,7 @@
 "att": 7,
 "att_err": 0,
 "att_ok": 5,
-"blk": 1,
+"blk": 2,
 "name": "ティモ・タンメマー",
 "no": "44",
 "rcv": 0,

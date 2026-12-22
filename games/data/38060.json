@@ -3,7 +3,7 @@
 "date": "2026-12-19",
 "g": "men",
 "hc": "osb",
-"highlight": "",
+"highlight": "https://www.youtube.com/watch?v=Gh5-00N0tPg",
 "players": [
 {
 "list": [
@@ -26,9 +26,9 @@
 },
 {
 "ace": 0,
-"att": 11,
+"att": 13,
 "att_err": 0,
-"att_ok": 6,
+"att_ok": 8,
 "blk": 2,
 "name": "富田 将馬",
 "no": "5",
@@ -94,9 +94,9 @@
 },
 {
 "ace": 2,
-"att": 23,
+"att": 21,
 "att_err": 0,
-"att_ok": 15,
+"att_ok": 13,
 "blk": 1,
 "name": "西田 有志",
 "no": "11",
@@ -128,9 +128,9 @@
 },
 {
 "ace": 1,
-"att": 19,
+"att": 20,
 "att_err": 4,
-"att_ok": 8,
+"att_ok": 9,
 "blk": 1,
 "name": "甲斐 優斗",
 "no": "15",
@@ -213,9 +213,9 @@
 },
 {
 "ace": 0,
-"att": 9,
+"att": 8,
 "att_err": 0,
-"att_ok": 5,
+"att_ok": 4,
 "blk": 2,
 "name": "エバデダン ラリー アイケー",
 "no": "23",
@@ -303,9 +303,9 @@
 },
 {
 "ace": 0,
-"att": 10,
+"att": 11,
 "att_err": 0,
-"att_ok": 4,
+"att_ok": 5,
 "blk": 2,
 "name": "三輪 大将",
 "no": "4",
@@ -314,8 +314,8 @@
 "rcv_ex": 1,
 "rcv_gd": 1,
 "sets": 3,
-"srv": 6,
-"srv_eff": 1,
+"srv": 7,
+"srv_eff": 2,
 "srv_err": 1
 },
 {
@@ -331,8 +331,8 @@
 "rcv_ex": 5,
 "rcv_gd": 5,
 "sets": 3,
-"srv": 13,
-"srv_eff": 3,
+"srv": 12,
+"srv_eff": 2,
 "srv_err": 2
 },
 {
@@ -405,9 +405,9 @@
 },
 {
 "ace": 0,
-"att": 1,
+"att": 0,
 "att_err": 0,
-"att_ok": 1,
+"att_ok": 0,
 "blk": 0,
 "name": "金子 聖輝",
 "no": "17",

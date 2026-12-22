@@ -3,7 +3,7 @@
 "date": "2026-12-19",
 "g": "women",
 "hc": "ara",
-"highlight": "",
+"highlight": "https://www.youtube.com/watch?v=1zSKIH16D64",
 "players": [
 {
 "list": [
@@ -55,7 +55,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 8,
-"srv_eff": 1,
+"srv_eff": 2,
 "srv_err": 2
 },
 {
@@ -67,9 +67,9 @@
 "name": "森田 茉莉",
 "no": "8",
 "rcv": 21,
-"rcv_err": 6,
+"rcv_err": 7,
 "rcv_ex": 6,
-"rcv_gd": 9,
+"rcv_gd": 8,
 "sets": 4,
 "srv": 0,
 "srv_eff": 0,
@@ -85,8 +85,8 @@
 "no": "9",
 "rcv": 9,
 "rcv_err": 4,
-"rcv_ex": 0,
-"rcv_gd": 5,
+"rcv_ex": 3,
+"rcv_gd": 2,
 "sets": 3,
 "srv": 4,
 "srv_eff": 1,
@@ -187,8 +187,8 @@
 "no": "27",
 "rcv": 26,
 "rcv_err": 7,
-"rcv_ex": 10,
-"rcv_gd": 9,
+"rcv_ex": 11,
+"rcv_gd": 8,
 "sets": 4,
 "srv": 17,
 "srv_eff": 4,
@@ -221,8 +221,8 @@
 "no": "29",
 "rcv": 2,
 "rcv_err": 1,
-"rcv_ex": 1,
-"rcv_gd": 0,
+"rcv_ex": 0,
+"rcv_gd": 1,
 "sets": 4,
 "srv": 8,
 "srv_eff": 2,
@@ -242,7 +242,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 9,
-"srv_eff": 3,
+"srv_eff": 4,
 "srv_err": 0
 }
 ],
@@ -293,9 +293,9 @@
 "name": "笠井 季璃",
 "no": "4",
 "rcv": 30,
-"rcv_err": 11,
+"rcv_err": 13,
 "rcv_ex": 8,
-"rcv_gd": 11,
+"rcv_gd": 9,
 "sets": 4,
 "srv": 15,
 "srv_eff": 1,
@@ -383,7 +383,7 @@
 "rcv_gd": 0,
 "sets": 4,
 "srv": 6,
-"srv_eff": 3,
+"srv_eff": 4,
 "srv_err": 0
 },
 {

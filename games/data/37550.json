@@ -3,7 +3,7 @@
 "date": "2026-12-19",
 "g": "women",
 "hc": "oka",
-"highlight": "",
+"highlight": "https://www.youtube.com/watch?v=SU_Vc1qwJbc",
 "players": [
 {
 "list": [
@@ -280,7 +280,7 @@
 "rcv_ex": 14,
 "rcv_gd": 19,
 "sets": 4,
-"srv": 15,
+"srv": 16,
 "srv_eff": 7,
 "srv_err": 0
 },
@@ -450,7 +450,7 @@
 "rcv_ex": 0,
 "rcv_gd": 0,
 "sets": 4,
-"srv": 14,
+"srv": 13,
 "srv_eff": 5,
 "srv_err": 6
 },

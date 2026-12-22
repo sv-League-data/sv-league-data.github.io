@@ -3,7 +3,7 @@
 "date": "2026-12-19",
 "g": "women",
 "hc": "den",
-"highlight": "",
+"highlight": "https://www.youtube.com/watch?v=YJLdjwmxT3I",
 "players": [
 {
 "list": [
@@ -63,7 +63,7 @@
 "att": 46,
 "att_err": 5,
 "att_ok": 19,
-"blk": 4,
+"blk": 5,
 "name": "ロザマリア・モンチベレル",
 "no": "7",
 "rcv": 0,
@@ -114,7 +114,7 @@
 "att": 52,
 "att_err": 2,
 "att_ok": 18,
-"blk": 2,
+"blk": 3,
 "name": "アマンダ・ダニエラ・コネオ・カルドナ",
 "no": "11",
 "rcv": 16,
@@ -148,7 +148,7 @@
 "att": 16,
 "att_err": 1,
 "att_ok": 6,
-"blk": 3,
+"blk": 0,
 "name": "柳 千嘉",
 "no": "15",
 "rcv": 0,
@@ -253,7 +253,7 @@
 {
 "ace": 0,
 "att": 32,
-"att_err": 2,
+"att_err": 3,
 "att_ok": 7,
 "blk": 0,
 "name": "古市 梨乃",
@@ -525,7 +525,7 @@
 ],
 [
 "ブロック",
-"9",
+"8",
 "2"
 ],
 [
@@ -535,7 +535,7 @@
 ],
 [
 "相手のミス",
-"27",
+"28",
 "18"
 ],
 [
