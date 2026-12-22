@@ -28,6 +28,7 @@ import rating as RT  # noqa: E402
 import preview as PV  # noqa: E402
 import extras as EX  # noqa: E402
 import h2h as H2  # noqa: E402
+import asset_version as AV  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://svdataleague.com/'
@@ -184,14 +185,14 @@ def head(title, desc, rel, og, ld, prefix='../'):
 <meta property="og:image" content="%(site)s%(og)s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="%(p)sstyle.css">
+<link rel="stylesheet" href="%(p)sstyle.css?v=%(cv)s">
 <!--ld--><script type="application/ld+json">%(ld)s</script><!--/ld-->
 <script src="/site.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="%(p)sindex.html">SV<span>DATA</span></a><nav class="scroll" aria-label="メニュー"><a href="%(p)sindex.html">ホーム</a><a href="%(p)smen.html">男子</a><a href="%(p)swomen.html">女子</a><a href="%(p)smen-stats.html">男子スタッツ</a><a href="%(p)swomen-stats.html">女子スタッツ</a><a href="%(p)splayers.html">選手名鑑</a><a href="%(p)spredict.html">勝敗予想</a><a href="%(p)stickets.html">観戦・チケット</a></nav></div></header>
 <main>
-''' % {'t': esc(title), 'd': esc(desc), 'u': url, 's': SITE_NAME, 'site': SITE, 'og': og, 'p': prefix, 'ld': js}
+''' % {'t': esc(title), 'd': esc(desc), 'u': url, 's': SITE_NAME, 'site': SITE, 'og': og, 'p': prefix, 'ld': js, 'cv': AV.ver('style.css')}
 
 
 def foot(prefix='../'):
@@ -985,6 +986,7 @@ def main():
         print('quiz skip', e)
     linked = link_scores(by_key)
     sitemap(rels)
+    AV.build()
     print('match: %d games, fetched %d, skipped %d, pages linked %d' % (len(by_key), fetched, failed, linked))
 
 
