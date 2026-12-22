@@ -18,8 +18,10 @@
       d.querySelectorAll('.bar').forEach(function (b) {
         var k = txt(b.querySelector('.who b'));
         if (!k) return;
+        var v = b.querySelector('.val'), c = v && v.querySelector('.cnt'), cnt = txt(c);
+        if (c) c.remove();
         order.push(k);
-        stats[k] = {pos: parseInt(txt(b.querySelector('.pos')), 10), val: txt(b.querySelector('.val')), sub: txt(b.querySelector('.who small'))};
+        stats[k] = {pos: parseInt(txt(b.querySelector('.pos')), 10), val: txt(v), cnt: cnt, sub: txt(b.querySelector('.who small'))};
       });
       return {id: id, name: txt(h1), team: (byId[id] || {}).team || '', prof: prof, stats: stats, order: order};
     });
@@ -60,7 +62,7 @@
         var aw = !neutral && xa && (!yb || xa < yb), bw = !neutral && yb && (!xa || yb < xa);
         if (aw) winsA++;
         if (bw) winsB++;
-        var f = function (s) { return s ? '<b>' + esc(s.val) + '</b><small>' + s.pos + '位</small>' : '-'; };
+        var f = function (s) { return s ? '<b>' + esc(s.val) + '</b>' + (s.cnt ? '<small>' + esc(s.cnt) + '</small>' : '') + '<small>' + s.pos + '位</small>' : '-'; };
         h += '<tr><td>' + esc(k) + '</td>' + cell(f(x), aw) + cell(f(y), bw) + '</tr>';
       });
       h += '</table></div>';

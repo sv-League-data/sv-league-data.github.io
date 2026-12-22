@@ -215,8 +215,9 @@ def more_rankings(wr, head, foot, esc, crumbs_ld, GJ, OG, stats, full, gp):
                     rk, prev = i + 1, v
                 nm = esc(s['name'].replace(' ', ''))
                 nm = '<a href="players/%s.html">%s</a>' % (s['pid'], nm) if s['pid'] else nm
-                out += '<tr><td><span class="rk">%d</span></td><td class="tm">%s<small><a href="teams/%s.html">%s</a></small></td><td class="n v"><b>%s</b></td><td class="n hide">%d</td></tr>' % (
-                    rk, nm, s['team'], esc(full.get(s['team'], s['team'])), fmt % v, s['games'])
+                out += '<tr><td><span class="rk">%d</span></td><td class="tm">%s<small><a href="teams/%s.html">%s</a></small></td><td class="n v"><b>%s</b>%s</td><td class="n hide">%d</td></tr>' % (
+                    rk, nm, s['team'], esc(full.get(s['team'], s['team'])), fmt % v,
+                    '<small class="cnt">%d本中 決定%d・<wbr>ミス%d</small>' % (s['att'], s['ok'], s['err']) if key == 'eff' else '', s['games'])
             out += '</table></div></div></section>\n'
         wr(rel, out + foot(prefix=''))
         rels.append(rel)

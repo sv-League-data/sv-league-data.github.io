@@ -3,6 +3,8 @@
 使い方: リポジトリのルートで python3 tools/player_ranks.py
 """
 import html, json, os, re, sys, unicodedata, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stat_counts as SC
 
 E = html.escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,7 +63,7 @@ def main():
         href = re.search(r'href="(players/[^"]+)"', m.group(2))
         if href:
             idx[(a['g'], norm(name))] = href.group(1)
-    ranks = {}  # href -> {cid: (pos, val, total, top)}
+    ranks = {}  # href -> {cid: (pos, val, total, top, 成功/本数)}
     for g in ('men', 'women'):
         for _, items in GROUPS:
             for cid, title, unit, _ in items:
@@ -73,7 +75,7 @@ def main():
                     k = ALIAS.get(norm(r[1]), norm(r[1]))
                     href = idx.get((g, k))
                     if href:
-                        ranks.setdefault(href, {})[cid] = (int(r[0]), r[3] + unit, len(rows), top)
+                        ranks.setdefault(href, {})[cid] = (int(r[0]), r[3] + unit, len(rows), top, SC.small(cid, r))
     n = 0
     for fn in sorted(os.listdir(os.path.join(ROOT, 'players'))):
         href = 'players/' + fn
@@ -88,12 +90,12 @@ def main():
             for cid, title, unit, hl in items:
                 if cid not in rk:
                     continue
-                pos, val, tot, top = rk[cid]
+                pos, val, tot, top, cnt = rk[cid]
                 w = num(val) / top * 100 if top else 0
                 cls = ' first' if hl and pos <= 10 else ''
                 bars.append(f'<div class="bar{cls}"><span class="pos">{pos}</span><div class="who"><b>{E(title)}</b>'
                             f'<small>{gj}{pos}位 / {tot}人中(1位比 {w:.0f}%)</small><div class="trk"><i style="width:{min(w,100):.1f}%"></i></div></div>'
-                            f'<span class="val">{E(val)}</span></div>')
+                            f'<span class="val">{E(val)}{cnt}</span></div>')
             if bars:
                 body.append(f'<h3 class="bgrp">{gname}</h3><div class="bars">{"".join(bars)}</div>')
         if body:
@@ -101,7 +103,8 @@ def main():
         else:
             inner = '<p class="note">今シーズンの公式ランキングにはまだ入っていません。</p>'
         sec = ('<section><div class="wrap"><h2>スタッツ</h2><p class="lead">公式記録の個人ランキング全項目での現在の順位。'
-               '棒は各項目の1位を100%とした比較で、金色はトップ10。率の項目は規定の本数に達した選手だけが対象。</p>'
+               '棒は各項目の1位を100%とした比較で、金色はトップ10。率の項目は規定の本数に達した選手だけが対象。'
+               f'{SC.FORMULA[SC.SERVE]}{SC.FORMULA[SC.RECEIVE]}</p>'
                f'{inner}</div></section>')
         if '<h2>スタッツ</h2>' in s:
             s2, c = re.subn(r'<section><div class="wrap"><h2>スタッツ</h2>.*?</div></section>(?=\s*<section|\s*<aside|\s*</main>|\s*<footer)',
