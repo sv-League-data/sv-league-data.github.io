@@ -12,7 +12,7 @@
   var SITE = {
     GA_ID: 'G-CFSDFNSC7S',
     ADSENSE_CLIENT: 'ca-pub-6685902407461823',
-    ADSENSE_SLOT: '',
+    ADSENSE_SLOT: '6555444562',
     AD_MID: 2,
     X_ACCOUNT: 'SVfandata'
   };
