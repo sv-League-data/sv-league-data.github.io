@@ -22,7 +22,7 @@ def positions():
     """選手ID -> ポジション(S/OH/MB/OP/L)。選手名鑑のカード（data-p と players/<id>.html のリンク）から読む"""
     t = open(os.path.join(ROOT, 'players.html'), encoding='utf-8').read()
     out = {}
-    for m in re.finditer(r'<article class="pc"[^>]*data-p="(\w+)"[^>]*>.*?href="players/(\w+)\.html"', t):
+    for m in re.finditer(r'<article class="pc"[^>]*data-p="(\w+)"[^>]*>(?:(?!</article>).)*?href="players/(\w+)\.html"', t):
         out.setdefault(m.group(2), m.group(1))
     return out
 

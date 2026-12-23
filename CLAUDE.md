@@ -78,3 +78,8 @@
 - 選手クイズ（quiz.html、quiz/app.js）は `quiz.json` を読み、リーグ（男女ミックス・男子・女子）と難易度（初級・中級・上級）で10問を出す（結果はXでシェア、端末には何も保存しない）。
   quiz.json は `python3 tools/quiz_build.py` が players.html の選手カードから作る（match_build.py の最後から毎回呼ばれる。失敗しても他の更新は止めない。何度実行しても同じ結果）。
   初級は五輪代表と総得点上位15人、中級は得点のある選手と外国籍選手の国籍、上級は控え選手・出身高校・背番号・チーム内の身長比べ。手で書き換えない。トップの「SVリーグ選手クイズ」欄からリンク。
+- 個人ページがない選手のページは `python3 tools/player_pages.py` で作る（名鑑のカードがチームページを指している選手が対象。何度実行しても同じ結果）。
+  プロフィールは `tools/player_profiles.json`（リーグ公式・クラブ公式の発表だけ。推測で足さない）。JSON に無い選手は作らずに名前を表示する。
+  新加入選手は、名鑑（players.html）とチームページの表に足す → JSON に書く → player_pages.py → player_ranks.py → 毎日の更新（update.py）→ player_sns.py → player_roma.py → seo_build.py の順。
+  公式記録の名前が名鑑と違う選手は JSON の `official` に公式の名前を書く（player_ranks.py・match_build.py・update.py が照合に使う）。
+  個人ページがない選手は、ランキングや試合ページでリンクが付かず、今週のベスト6の選考にも入らない。

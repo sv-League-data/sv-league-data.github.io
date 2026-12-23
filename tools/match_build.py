@@ -96,13 +96,17 @@ def team_maps():
 
 def player_index():
     idx = {}
+    prof = json.loads(rd('tools/player_profiles.json'))
     for p in glob.glob(os.path.join(ROOT, 'players', '*.html')):
         t = rd(os.path.relpath(p, ROOT))
         m = re.search(r'<h1>(.*?)</h1>', t, re.S)
         c = re.search(r'class="crumb">.*?<a href="\.\./teams/(\w+)\.html">', t)
         if m and c:
             name = text_of(re.sub(r'<span class="tag[^"]*">.*?</span>', '', m.group(1)))
-            idx[(c.group(1), norm(name))] = os.path.splitext(os.path.basename(p))[0]
+            pid = os.path.splitext(os.path.basename(p))[0]
+            idx[(c.group(1), norm(name))] = pid
+            if prof.get(pid, {}).get('official'):  # 公式記録での名前が名鑑と違う選手
+                idx[(c.group(1), norm(prof[pid]['official']))] = pid
     return idx
 
 

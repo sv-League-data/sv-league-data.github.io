@@ -117,6 +117,7 @@ def title_of(src):
 
 
 def player_info(src):
+    src = re.sub(r'<p class="roma"[^>]*>.*?</p><!--/roma-->', '', src)  # 名前の下のローマ字（player_roma.py）は飛ばす
     h1 = re.search(r'<h1>(.*?)</h1>\s*<p>(.*?)</p>', src, re.S)
     name = text_of(re.sub(r'<span class="tag[^"]*">.*?</span>', '', h1.group(1)))  # 「内定」などの札は除く
     parts = [p.strip() for p in text_of(h1.group(2)).split('・')]
@@ -244,7 +245,7 @@ def main():
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
         with open(p, encoding='utf-8') as f:
             src = f.read()
-        if '</head>' not in src or rel.endswith('-results.html'):  # 試合結果一覧は match_build.py が作る
+        if '</head>' not in src or rel.endswith(('-results.html', '-more.html')) or rel == 'best7.html':  # match_build.py が作るページ
             continue
         img, lds = build(rel, src, images)
         out = patch(src, img, lds)
