@@ -63,6 +63,11 @@ def main():
         href = re.search(r'href="(players/[^"]+)"', m.group(2))
         if href:
             idx[(a['g'], norm(name))] = href.group(1)
+    # 公式記録での名前が名鑑と違う選手（tools/player_profiles.json の official）
+    prof = json.load(open(os.path.join(ROOT, 'tools', 'player_profiles.json'), encoding='utf-8'))
+    for pid, e in prof.items():
+        if e.get('official'):
+            idx.setdefault(('men' if pid[0] == 'm' else 'women', norm(e['official'])), 'players/%s.html' % pid)
     ranks = {}  # href -> {cid: (pos, val, total, top, 成功/本数)}
     for g in ('men', 'women'):
         for _, items in GROUPS:
@@ -81,7 +86,7 @@ def main():
         href = 'players/' + fn
         path = os.path.join(ROOT, href)
         s = open(path, encoding='utf-8').read()
-        g = 'men' if '・ SVリーグ男子 ・' in s else 'women'
+        g = 'men' if fn.startswith('m') else 'women'  # 生年月日の無いページは見出しの並びが違うので、IDの頭文字で見る
         gj = '男子' if g == 'men' else '女子'
         rk = ranks.get(href, {})
         body = []
