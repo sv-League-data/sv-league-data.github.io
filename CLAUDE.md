@@ -21,6 +21,7 @@
 - お問い合わせ（contact.html、contact/app.js）は同じ Firebase の `contacts` コレクションに保存する（書き込みのみ、読むのは Firebase コンソール）。
   全ページのフッターに「お問い合わせ」リンクがある。
 - アクセス解析（GA4）と広告（アドセンス）は `site.js` の先頭の `SITE` に ID を書くだけで有効になる（空なら何も読み込まない。広告は ADSENSE_CLIENT と ADSENSE_SLOT の両方が必要）。
+  自動操作のブラウザ（navigator.webdriver、HeadlessChrome）と、`?notrack=1` で除外した端末（localStorage `svd_notrack`、`?notrack=0` で解除）では GA4 も広告も読み込まない。
   アドセンスのサイト確認用に全ページの head に `google-adsense-account` の meta タグ、ルートに `ads.txt` がある（消さない）。
   全ページの `</head>` 直前に `<script src="/site.js" defer>`、`</main>` 直前に広告枠 `<aside class="ad" aria-label="広告"></aside>` がある
   （about / contact / privacy には広告枠を置かない）。新しいページを作るときも同じ2行を入れる。
