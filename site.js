@@ -144,6 +144,18 @@
     document.head.appendChild(s);
   }
 
+  // 自動操作のブラウザ（動作確認やスクショ用のツール）と、運営者が自分の端末で除外したときは、
+  // アクセス解析も広告も読み込まない（数字を正しくし、広告の無効なインプレッションを防ぐ）。
+  // 自分の端末を除外するには一度 ?notrack=1 を付けて開く（?notrack=0 で元に戻す）。端末の localStorage にだけ保存。
+  var skip = false;
+  try {
+    var nt = /[?&]notrack=([01])/.exec(location.search);
+    if (nt) { if (nt[1] === '1') localStorage.setItem('svd_notrack', '1'); else localStorage.removeItem('svd_notrack'); }
+    skip = localStorage.getItem('svd_notrack') === '1';
+  } catch (e) {}
+  if (navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent)) skip = true;
+  if (skip) return;
+
   if (SITE.GA_ID) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
