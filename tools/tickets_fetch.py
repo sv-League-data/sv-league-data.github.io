@@ -7,6 +7,7 @@ tickets/data.json に保存する。
   試合IDは www.svleague.jp の試合IDと同じ。
 - 試合ページ（ticket-v.jp/ticket/?id=<試合ID>）から販売の枠（「ファンクラブ限定販売」「一般発売」などのラベル・名前・販売期間・状態）を読む。
   チケットVに販売情報がまだ出ていない試合は windows が空になる（その場合は tools/tickets_manual.json のクラブ発表の日程を使う）。
+- 終わった販売枠はチケットVのページから消えるため、前回の tickets/data.json にあった分を残す（keep_ended）。
 - 一度取った試合ページは FRESH（45日より先の試合は FRESH_FAR）以内なら取り直さない（全試合を毎回取ると約5分かかるため）。
 """
 import datetime
@@ -91,6 +92,17 @@ def windows(gid):
     return out
 
 
+def keep_ended(new, prev, now):
+    """チケットVは終わった販売枠（ファンクラブ一次先行など）をページから消すので、前回の記録にあった終了済みの枠を残す。
+    消えたままにすると「FC先行」の最初の開始日が後ろにずれる。同じ種別・名前の枠が今もあれば（日時の訂正を含む）今のページを優先する。"""
+    if not new:
+        return new
+    names = {(w['kind'], w['title']) for w in new}
+    t = now.strftime('%Y-%m-%dT%H:%M')
+    ended = [dict(w, state='終了') for w in prev if w.get('end') and w['end'] <= t and (w['kind'], w['title']) not in names]
+    return sorted(ended + new, key=lambda w: w['start']) if ended else new
+
+
 def main():
     old = {}
     if os.path.exists(OUT):
@@ -125,7 +137,9 @@ def main():
                 g['windows'], g['fetched'] = prev.get('windows', []), prev['fetched']
             else:
                 try:
-                    g['windows'] = windows(x['id'])
+                    # 日程が変わった試合は販売も組み直されるので、前の枠は引き継がない
+                    past = prev.get('windows', []) if prev.get('date') == x['date'] else []
+                    g['windows'] = keep_ended(windows(x['id']), past, now)
                     g['fetched'] = now.strftime('%Y-%m-%dT%H:%M')
                     fetched += 1
                     time.sleep(0.3)
