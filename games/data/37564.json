@@ -106,7 +106,7 @@
 "rcv_gd": 5,
 "sets": 5,
 "srv": 20,
-"srv_eff": 7,
+"srv_eff": 8,
 "srv_err": 1
 },
 {
@@ -259,9 +259,9 @@
 "name": "鴫原 ひなた",
 "no": "1",
 "rcv": 29,
-"rcv_err": 10,
+"rcv_err": 11,
 "rcv_ex": 13,
-"rcv_gd": 6,
+"rcv_gd": 5,
 "sets": 5,
 "srv": 17,
 "srv_eff": 6,
