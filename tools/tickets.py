@@ -24,6 +24,7 @@ TV = 'https://ticket-v.jp'
 WD = '月火水木金土日'
 SOON_DAYS = 31     # 「これから発売」に出す期間
 ONSALE_DAYS = 14   # 「発売中」に出す試合の期間
+GAME_HOURS = 3     # 結果がまだ入っていなくても、開始からこの時間が過ぎたら終わった試合とみなす
 
 
 def rd(p):
@@ -106,6 +107,23 @@ def summarize(g, man, now):
     return {'fc': fc, 'gen': gen, 'state': st, 'src': src}
 
 
+def finished_ids():
+    """公式の結果が入っている試合のID（games/season.json は tickets.py の前に h2h.py が更新する）"""
+    try:
+        season = json.loads(rd('games/season.json'))
+    except (OSError, ValueError):
+        return set()
+    return {g['id'] for lg in ('men', 'women') for gs in season.get(lg, {}).values() for g in gs
+            if g.get('id') and g.get('hs') and g.get('as_')}
+
+
+def is_over(gid, g, done, now):
+    """終わった試合か。チケットVは試合が終わると販売枠を消すので、載せたままだと「未発表」と誤って出る"""
+    if gid in done:
+        return True
+    return bool(g.get('time')) and now >= dt('%sT%s' % (g['date'], g['time'].zfill(5))) + datetime.timedelta(hours=GAME_HOURS)
+
+
 def load(now):
     data = json.loads(rd('tickets/data.json'))
     man = {}
@@ -117,8 +135,9 @@ def load(now):
     byname = {nk(v[1]): c for c, v in T.items()}
     out = []
     today = now.date().isoformat()
+    done = finished_ids()
     for gid, g in data['games'].items():
-        if g['date'] < today or g['home'] not in T:
+        if g['date'] < today or g['home'] not in T or is_over(gid, g, done, now):
             continue
         x = dict(g, id=gid, away_code=byname.get(nk(g['away']), ''))
         x.update(summarize(g, man.get(gid), now))
