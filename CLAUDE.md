@@ -25,6 +25,7 @@
   アドセンスのサイト確認用に全ページの head に `google-adsense-account` の meta タグ、ルートに `ads.txt` がある（消さない）。
   全ページの `</head>` 直前に `<script src="/site.js" defer>`、`</main>` 直前に広告枠 `<aside class="ad" aria-label="広告"></aside>` がある
   （about / contact / privacy には広告枠を置かない）。新しいページを作るときも同じ2行を入れる。
+  選手比較・クイズ・順位シミュレーター・勝敗予想・試合前データ（プレビュー）のページには `site.js` が広告を出さない（`noAdPage`、HTMLの広告枠は目印として残す）。
   広告は1ページ3枠まで: ページ下の1枠に加え、`site.js` が本文の section の間に最大2枠を足す（`SITE.AD_MID`、0にすると下の1枠だけに戻る）。HTMLに広告枠を手で増やさない。
 - 全ページの本文の下（広告枠の上）に「このページをシェア」（X・LINE）を `site.js` が入れる（about / contact / privacy は除く）。
   サイトのXアカウントを `SITE.X_ACCOUNT` に書くと「Xでフォロー」ボタンとフッターの「公式X」リンクも出る。フッターの「公式X」は全ページに出る。HTMLには手で足さない。

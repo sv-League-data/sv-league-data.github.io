@@ -164,7 +164,15 @@
     load('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(SITE.GA_ID));
   }
 
-  if (SITE.ADSENSE_CLIENT && SITE.ADSENSE_SLOT) {
+  // 広告を出さないページ：読み込み前の中身が少ない道具のページ（選手比較・クイズ・順位シミュレーター・勝敗予想）と、
+  // 試合前データ（プレビュー）のページ。アドセンスの「有用性の低いコンテンツ」対策。広告枠の aside は各ツールの目印なので HTML からは消さない
+  function noAdPage() {
+    if (/\/(compare|quiz|sim|predict)(\.html)?$/.test(location.pathname)) return true;
+    var crumb = document.querySelector('main .crumb');
+    return !!(crumb && crumb.textContent.indexOf('試合前データ') >= 0);
+  }
+
+  if (SITE.ADSENSE_CLIENT && SITE.ADSENSE_SLOT && !noAdPage()) {
     addMidSlots(Math.max(0, Math.min(2, SITE.AD_MID | 0)));
     var slots = document.querySelectorAll('aside.ad');
     if (!slots.length) return;
