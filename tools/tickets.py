@@ -5,6 +5,7 @@
 
 match_build.py の最後から毎回呼ばれる（何度実行しても同じ結果）。作るもの:
 - tickets.html の <!--tk-soon-->…<!--/tk-soon-->（これから発売）、<!--tk-onsale-->（発売中）、<!--tk-teams-->（チーム別）
+  （男女の切り替えボタンは tickets.html に手で書いてあり、ここで付ける data-g / data-only の印を見て CSS で出し分ける）
 - トップ・男子・女子ページの「配信・放送」の帯の下の <!--tk-->…<!--/tk-->（次に発売されるチケットと発売日一覧へのリンク）
 - チームページの「次の試合」欄の帯の下の <!--tk-->…<!--/tk-->（そのチームの次の発売と、発売日一覧のチーム欄へのリンク）
 - 試合前データ（games/<id>.html のプレビュー）の見出し欄の <!--tk-->…<!--/tk-->（発売日・状態とチケットVへのリンク）
@@ -22,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TV = 'https://ticket-v.jp'
 WD = '月火水木金土日'
+LG = (('men', '男子'), ('women', '女子'))
 SOON_DAYS = 31     # 「これから発売」に出す期間
 ONSALE_DAYS = 14   # 「発売中」に出す試合の期間
 GAME_HOURS = 3     # 結果がまだ入っていなくても、開始からこの時間が過ぎたら終わった試合とみなす
@@ -198,22 +200,35 @@ def days_of(xs):
     return '・'.join(jd(x['d'], False) for x in xs)
 
 
+def lg_attr(T, xs):
+    """男女切り替え用の印。xs（試合の並び）が男子だけ・女子だけなら data-g を付ける（混ざっていれば付けない＝常に表示）"""
+    gs = {T[x['home']][2] for x in xs}
+    return ' data-g="%s"' % gs.pop() if len(gs) == 1 else ''
+
+
+def none_html(games, T, text):
+    """片方だけ0件のとき、その側に切り替えた場合だけ出す文（data-only）。text の %s に 男子 / 女子 が入る"""
+    has = {T[x['home']][2] for x in games}
+    return ''.join('<p class="mute" data-only="%s">%s</p>' % (g, text % gl) for g, gl in LG if g not in has)
+
+
 def soon_html(games, T, now):
     rows = group_events(events(games, now, SOON_DAYS))
     if not rows:
         return '<p class="mute">これから%d日以内に発売が始まるチケットはありません。</p>' % SOON_DAYS
-    out, cur = '', None
+    out, cur = none_html([xs[0] for _, _, xs in rows], T, '%%sで、これから%d日以内に発売が始まるチケットはありません。' % SOON_DAYS), None
     for t, label, xs in rows:
         day = t.date()
         if day != cur:
             if cur:
-                out += '</ul>'
+                out += '</ul></div>'
             cur = day
-            out += '<h3 class="day">%d月%d日(%s)</h3><ul class="tk-list">' % (day.month, day.day, WD[day.weekday()])
+            out += '<div%s><h3 class="day">%d月%d日(%s)</h3><ul class="tk-list">' % (
+                lg_attr(T, [r[2][0] for r in rows if r[0].date() == day]), day.month, day.day, WD[day.weekday()])
         x = xs[0]
-        out += '<li><span class="tk-when">%d:%02d<b class="%s">%s</b></span><span class="tk-what"><b>%s</b><small>%s ・ %s</small></span>%s</li>' % (
-            t.hour, t.minute, 'tk-fc' if label == 'FC先行' else 'tk-on', label, card(x, T), days_of(xs), esc(x['venue']), tv_link(x))
-    return out + '</ul>'
+        out += '<li%s><span class="tk-when">%d:%02d<b class="%s">%s</b></span><span class="tk-what"><b>%s</b><small>%s ・ %s</small></span>%s</li>' % (
+            lg_attr(T, xs), t.hour, t.minute, 'tk-fc' if label == 'FC先行' else 'tk-on', label, card(x, T), days_of(xs), esc(x['venue']), tv_link(x))
+    return out + '</ul></div>'
 
 
 def onsale_html(games, T, now):
@@ -221,18 +236,19 @@ def onsale_html(games, T, now):
     xs = [x for x in games if x['d'] <= end]
     if not xs:
         return '<p class="mute">これから%d日以内の試合はありません。</p>' % ONSALE_DAYS
-    out = '<div class="scroll"><table class="tbl tk-tbl"><thead><tr><th>試合日</th><th>試合</th><th class="hide">会場</th><th>一般発売</th><th>状態</th><th></th></tr></thead><tbody>'
+    out = none_html(xs, T, '%%sで、これから%d日以内の試合はありません。' % ONSALE_DAYS)
+    out += '<div class="scroll"%s><table class="tbl tk-tbl"><thead><tr><th>試合日</th><th>試合</th><th class="hide">会場</th><th>一般発売</th><th>状態</th><th></th></tr></thead><tbody>' % lg_attr(T, xs)
     for x in xs:
-        out += '<tr><td>%s%s</td><td class="tm">%s</td><td class="hide">%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-            jd(x['d'], False), (' ' + x['time']) if x.get('time') else '', card(x, T), esc(x['venue']),
+        out += '<tr%s><td>%s%s</td><td class="tm">%s</td><td class="hide">%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+            lg_attr(T, [x]), jd(x['d'], False), (' ' + x['time']) if x.get('time') else '', card(x, T), esc(x['venue']),
             jd(x['gen']) if x['gen'] else '-', state_html(x), tv_link(x, '購入'))
     return out + '</tbody></table></div>'
 
 
 def teams_html(games, T, now, club_pages):
     out = ''
-    for g, gl in (('men', '男子'), ('women', '女子')):
-        out += '<h3 class="lg">%s</h3>' % gl
+    for g, gl in LG:
+        out += '<div data-g="%s"><h3 class="lg">%s</h3>' % (g, gl)
         for c in sorted([c for c in T if T[c][2] == g], key=lambda c: T[c][3]):
             mine = [x for x in games if x['home'] == c]
             nxt = next((e for e in events(mine, now, 400)), None)
@@ -253,6 +269,7 @@ def teams_html(games, T, now, club_pages):
                         '<sup>※</sup>' if x['src'] == 'club' else '', tv_link(x, '購入'))
                 out += '</tbody></table></div>'
             out += '</details>'
+        out += '</div>'
     return out
 
 
