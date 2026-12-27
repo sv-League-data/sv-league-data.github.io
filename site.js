@@ -52,7 +52,20 @@
       }
     }
   }
+  // フッターに「データの見方」リンク（全ページ。guide.html 自身は除く）
+  function addFooterGuide() {
+    var f = document.querySelector('footer .wrap p:last-child');
+    if (!f || /\/guide(\.html)?$/.test(location.pathname)) return;
+    var first = f.querySelector('a');
+    var a = document.createElement('a');
+    a.href = '/guide.html';
+    a.textContent = 'データの見方・計算方法';
+    var ref = first ? first.nextSibling : null;  // 「このサイトについて」の直後に入れる
+    f.insertBefore(document.createTextNode(' ・ '), ref);
+    f.insertBefore(a, ref);
+  }
   addShare();
+  addFooterGuide();
   addFooterX();
 
   // 推しチーム：チームページで登録（端末の localStorage にだけ保存）すると、トップに次の試合と最新の結果を出す

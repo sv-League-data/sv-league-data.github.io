@@ -86,3 +86,5 @@
   新加入選手は、名鑑（players.html）とチームページの表に足す → JSON に書く → player_pages.py → player_ranks.py → 毎日の更新（update.py）→ player_sns.py → player_roma.py → seo_build.py の順。
   公式記録の名前が名鑑と違う選手は JSON の `official` に公式の名前を書く（player_ranks.py・match_build.py・update.py が照合に使う）。
   個人ページがない選手は、ランキングや試合ページでリンクが付かず、今週のベスト6の選考にも入らない。
+- データの見方・計算方法（guide.html）は、独自の数字（サイドアウト率・ブレイク率、レーティング、ベスト6、勝つ確率、CS進出確率、チームの特徴）の解説ページ。手で書いた読み物で、毎日の更新は触らない。
+  計算方法を変えたら、best7.html の「計算方法」欄と一緒にこのページも直す。フッターの「データの見方・計算方法」リンクは `site.js` が全ページに入れる。
