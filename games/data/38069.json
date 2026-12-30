@@ -43,7 +43,7 @@
 },
 {
 "ace": 0,
-"att": 18,
+"att": 19,
 "att_err": 2,
 "att_ok": 7,
 "blk": 2,
@@ -77,7 +77,7 @@
 },
 {
 "ace": 0,
-"att": 14,
+"att": 13,
 "att_err": 1,
 "att_ok": 8,
 "blk": 0,
@@ -263,15 +263,15 @@
 "rcv_ex": 0,
 "rcv_gd": 0,
 "sets": 3,
-"srv": 1,
+"srv": 0,
 "srv_eff": 0,
 "srv_err": 0
 },
 {
 "ace": 0,
-"att": 7,
+"att": 6,
 "att_err": 0,
-"att_ok": 7,
+"att_ok": 6,
 "blk": 1,
 "name": "中谷 薫",
 "no": "2",
@@ -371,9 +371,9 @@
 },
 {
 "ace": 0,
-"att": 16,
+"att": 17,
 "att_err": 1,
-"att_ok": 8,
+"att_ok": 9,
 "blk": 0,
 "name": "重留 日向",
 "no": "12",
@@ -382,7 +382,7 @@
 "rcv_ex": 1,
 "rcv_gd": 2,
 "sets": 3,
-"srv": 5,
+"srv": 6,
 "srv_eff": 1,
 "srv_err": 1
 },
