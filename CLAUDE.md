@@ -89,5 +89,8 @@
   新加入選手は、名鑑（players.html）とチームページの表に足す → JSON に書く → player_pages.py → player_ranks.py → 毎日の更新（update.py）→ player_sns.py → player_roma.py → seo_build.py の順。
   公式記録の名前が名鑑と違う選手は JSON の `official` に公式の名前を書く（player_ranks.py・match_build.py・update.py が照合に使う）。
   個人ページがない選手は、ランキングや試合ページでリンクが付かず、今週のベスト6の選考にも入らない。
+- 選手ページの title・description・og/twitter の title と description は `python3 tools/player_meta.py` がヒーロー欄（チーム・背番号・ポジション・身長・最高到達点）から作る
+  （「選手名(チーム略称) 身長○cm・ポジション・成績」。検索で「選手名 身長」「選手名 成績」と探されるため。日々変わる数字は入れない。何度実行しても同じ結果。player_pages.py の最後からも呼ばれる）。
+  体重は公式の発表がないので載せない。手で書き換えない。
 - データの見方・計算方法（guide.html）は、独自の数字（サイドアウト率・ブレイク率、レーティング、ベスト6、勝つ確率、CS進出確率、チームの特徴）の解説ページ。手で書いた読み物で、毎日の更新は触らない。
   計算方法を変えたら、best7.html の「計算方法」欄と一緒にこのページも直す。フッターの「データの見方・計算方法」リンクは `site.js` が全ページに入れる。
