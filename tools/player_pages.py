@@ -226,6 +226,8 @@ def main():
             sm = sm.replace('</urlset>', '  <url>%s<lastmod>%s</lastmod></url>\n</urlset>' % (loc, today))
     if sm != t:
         wr('sitemap.xml', sm)
+    import player_meta  # 検索結果向けのタイトルと説明を全選手ページでそろえる
+    player_meta.main()
     print('player_pages: made %d' % len(made) + (' / プロフィールが無く作れない: ' + '、'.join(missing) if missing else ''))
 
 
