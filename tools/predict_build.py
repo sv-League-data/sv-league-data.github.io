@@ -36,6 +36,14 @@ for p in ['men.html', 'women.html', 'index.html']:
     for code, s in re.findall(r'<a href="teams/(\w+)\.html">([^<]+)</a>', rd(p)):
         if s != TEAM[code]['full']:
             TEAM[code]['short'] = s
+# 直近・次の試合欄に出ていないチームは略称が拾えないので、predict/games.json の略称で補う
+try:
+    for x in json.load(open(os.path.join(OUT, 'games.json'), encoding='utf-8'))['games']:
+        for code, s in ((x['h'], x['hn']), (x['a'], x['an'])):
+            if code in TEAM and not TEAM[code]['short'] and s != TEAM[code]['full']:
+                TEAM[code]['short'] = s
+except FileNotFoundError:
+    pass
 BY = {nf(v['full']): k for k, v in TEAM.items()}
 BY.update({nf(v['short']): k for k, v in TEAM.items() if v['short']})
 

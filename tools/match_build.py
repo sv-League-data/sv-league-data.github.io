@@ -87,6 +87,13 @@ def team_maps():
         for c, s in re.findall(r'<a href="teams/(\w+)\.html">([^<]+)</a>', rd(g + '.html')):
             short.setdefault(html.unescape(s), c)
             league[c] = g
+    # 直近・次の試合欄に出ていないチームは略称が拾えないので、predict/games.json の略称で補う
+    try:
+        for x in json.loads(rd('predict/games.json'))['games']:
+            short.setdefault(x['hn'], x['h'])
+            short.setdefault(x['an'], x['a'])
+    except FileNotFoundError:
+        pass
     for p in glob.glob(os.path.join(ROOT, 'teams', '*.html')):
         c = os.path.splitext(os.path.basename(p))[0]
         m = re.search(r'<h1>(.*?)</h1>', rd('teams/%s.html' % c), re.S)

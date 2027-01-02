@@ -70,6 +70,14 @@ def teams():
                 short[c] = s
             lg[c] = g
             order.setdefault(c, len(order))
+    # 直近・次の試合欄に出ていないチームは略称が拾えないので、predict/games.json の略称で補う
+    try:
+        for x in json.loads(rd('predict/games.json'))['games']:
+            for c, s in ((x['h'], x['hn']), (x['a'], x['an'])):
+                if c not in short or len(s) < len(short[c]):
+                    short[c] = s
+    except FileNotFoundError:
+        pass
     for f in os.listdir(os.path.join(ROOT, 'teams')):
         if f.endswith('.html'):
             m = re.search(r'<h1>(.*?)</h1>', rd('teams/' + f), re.S)
